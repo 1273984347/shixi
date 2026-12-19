@@ -1,0 +1,64 @@
+{
+  "_comment": "科目专属的节点归属规则（v3.82.0 接考研）。通用关键词词表在 data/node-map.json；本文件承载**不能靠题干关键词表达**的规则：源文件名→模块、文件正则→题号区间、题干前缀→模块。分类器 lib/course-classify.js 判定顺序：源文件模块 → 文件区间 → 题干前缀 → 通用词表 → review。改本文件必须同步跑 tests/course-registry-test.js。",
+  "101": {
+    "_note": "考研思想政治理论。真题按公开大纲题号分段（整卷单选1-16+多选17-33连续编号，分析题34-38为主观题不入单选池）；非真题题源按源文件名分模块（死记硬背题/灵活应用题/教材整理 下的模块同名 md）。",
+    "sourceModules": {
+      "马原.md": "ma-yuan",
+      "毛中特.md": "mao-zhong-te",
+      "史纲.md": "shi-gang",
+      "思修.md": "si-xiu-fazhi",
+      "时政.md": "shi-zheng",
+      "01_马克思主义基本原理概论.md": "ma-yuan",
+      "02_毛泽东思想和中国特色社会主义理论体系概论.md": "mao-zhong-te",
+      "03_中国近现代史纲要.md": "shi-gang",
+      "04_思想道德与法治.md": "si-xiu",
+      "05_形势与政策及当代世界经济与政治.md": "shi-zheng"
+    },
+    "fileRanges": {
+      "_note": "键是**正则**（匹配源文件名 basename）。⚠️ v3.82.0 实测后的**准确口径**：101 的历年真题**单选/多选**在跨卷去重时被『背诵题库版』取代（fp 去括号后同题同指纹，去重保留信息更全的一份）⇒ 主库里 101 的真题单选为 0 题，src 只有背诵/补充题库 ⇒ 单选侧**不能**按题号区间归属（且真题各模块的单选题号并非固定区间，史纲题散在 11-15 之间）。但**分析题（34-38）是严格按模块排列**的（34 马原 / 35 毛中特 / 36 思修法治 / 37-38 时政），且真题分析题在主库中保留（材料题题干各不相同，不被去重吃掉）⇒ 只对分析题用区间规则，可靠。",
+      "真题及答案\\.md$": [
+        { "from": 34, "to": 34, "node": "ma-yuan" },
+        { "from": 35, "to": 35, "node": "mao-zhong-te" },
+        { "from": 36, "to": 36, "node": "si-xiu-fazhi" },
+        { "from": 37, "to": 38, "node": "shi-zheng" }
+      ]
+    },
+    "prefixModules": {
+      "_note": "题干前缀标签（非真题题源常见，如「唯物史观-社会意识相对独立性」「政经-货币职能」）。按最长前缀优先匹配。",
+      "马原原理": "ma-yuan",
+      "政治经济学": "ma-yuan",
+      "历史唯物主义": "ma-yuan",
+      "唯物辩证": "ma-yuan",
+      "唯物史观": "ma-yuan",
+      "辩证法": "ma-yuan",
+      "认识论": "ma-yuan",
+      "政经": "ma-yuan",
+      "马原": "ma-yuan",
+      "毛泽东思想": "mao-zhong-te",
+      "新时代": "mao-zhong-te",
+      "毛中特": "mao-zhong-te",
+      "党史": "mao-zhong-te",
+      "近代史": "shi-gang",
+      "史纲": "shi-gang",
+      "思想道德": "si-xiu-fazhi",
+      "思修": "si-xiu-fazhi",
+      "法治": "si-xiu-fazhi",
+      "形势与政策": "shi-zheng",
+      "时政": "shi-zheng"
+    }
+  },
+  "201": {
+    "_note": "考研英语（一）。真题按 Section 分段（完形/阅读A/新题型B/翻译C/写作），题号整卷内连续；逐年区间表由 tools 脚本从真题文件的二级标题实测生成后写入 fileRanges。",
+    "sourceModules": {
+      "01_历年真题高频词汇汇总.md": "vocab-grammar",
+      "02_长难句精选100句.md": "long-sentence",
+      "03_作文模板与万能句型.md": "writing",
+      "04_翻译技巧与必背搭配.md": "translation",
+      "05_完形填空高频固定搭配表.md": "cloze",
+      "06_真题题型话题索引.md": "review",
+      "07_高频考点与易错点总结.md": "review"
+    },
+    "fileRanges": {},
+    "prefixModules": {}
+  }
+}

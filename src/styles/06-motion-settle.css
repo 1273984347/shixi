@@ -1,0 +1,35 @@
+/* ========== 结算层动效（GSAP 编排） ========== */
+/* v3.99.0：结算弹层的星星逐颗弹入改由 GSAP 时间轴编排（src/js/25-settle-motion.js）
+   ⇒ 关掉 .modal-stars .star 上的 CSS animation。
+   摘掉的声明（原本在 src/styles/03-views-quiz.css）：
+     .modal-stars .star { animation: starPop .5s cubic-bezier(.2,.9,.3,1.3) backwards; }
+     .modal-stars .star:nth-child(1) { animation-delay: .1s; }   ← 硬编码延迟（曾致验收误判）
+     .modal-stars .star:nth-child(2) { animation-delay: .25s; }
+     .modal-stars .star:nth-child(3) { animation-delay: .4s; }
+   ⚠️ **只摘 .modal-stars .star 这一族**：
+     · @keyframes starPop / bounce 的**定义本身保留**（src/styles/04-views-profile.css，未动）；
+     · .modal-emoji 的 animation: bounce ... 一个字都没动（仍在 src/styles/03-views-quiz.css）；
+     · .quiz-option 的 .no-gsap 兜底（bounce / shake）也未动。
+   ⚠️ 本文件必须排在 03-views-quiz.css **之后**（src/manifest.json 的 styles 数组顺序），
+      否则同优先级下 03 的规则会盖回来。
+   ⚠️ 若本文件没进 manifest ⇒ JS 侧会检测到「CSS 仍在驱动星星」并主动放弃星星的 GSAP 动画
+      （绝不与 CSS animation 双抢 transform），只保留数字滚动。 */
+.modal-stars .star {
+  animation: none;
+}
+/* GSAP 缺席（vendor 缺失 / 脚本加载失败 ⇒ html.no-gsap）时回退到原 keyframes 动效：
+   观感降级但功能不破（与 .quiz-option 的 .no-gsap 兜底同款处理）。
+   ⚠️ 这里的硬编码 delay 是**兜底路径**专有（无 GSAP 时没有时间轴可编排），
+      正常路径的节奏由 GSAP 时间轴控制，不再依赖 CSS delay。 */
+.no-gsap .modal-stars .star {
+  animation: starPop .5s cubic-bezier(.2,.9,.3,1.3) backwards;
+}
+.no-gsap .modal-stars .star:nth-child(1) { animation-delay: .1s; }
+.no-gsap .modal-stars .star:nth-child(2) { animation-delay: .25s; }
+.no-gsap .modal-stars .star:nth-child(3) { animation-delay: .4s; }
+/* 数字滚动时的宽度抖动：统计数字改用等宽数字（tabular-nums），
+   位数变化时不再左右跳。⚠️ 只改数字形态，不改 DOM 结构、不改字号。 */
+.modal-stat-value,
+.result-ring > span {
+  font-variant-numeric: tabular-nums;
+}

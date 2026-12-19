@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>时习（shixi） · 课程卡片封面素材（7 张成套）</title>
+<style>
+  :root{ --green:#58cc02; --green-deep:#317d00; --blue:#1cb0f6; --orange:#ff9600;
+         --ink:#1f2b17; --muted:#5a6b4a; --paper:#f7faf3; --line:#dde7d6; }
+  *{box-sizing:border-box}
+  body{margin:0;background:#eef3ea;color:var(--ink);
+       font-family:"PingFang SC","Microsoft YaHei",-apple-system,"Segoe UI",sans-serif;}
+  header{max-width:1280px;margin:0 auto;padding:40px 32px 0}
+  h1{font-size:26px;margin:0 0 10px;letter-spacing:-.01em}
+  .sub{color:var(--muted);font-size:14px;line-height:1.85;margin:0 0 18px}
+  .toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:22px}
+  .btn{display:inline-flex;align-items:center;background:#fff;border:1px solid var(--line);
+       border-radius:999px;padding:8px 16px;font-size:13px;color:var(--ink);cursor:pointer;user-select:none}
+  .btn.on{background:var(--green);border-color:var(--green);color:#fff}
+  .grid{max-width:1280px;margin:0 auto;padding:0 32px 56px;display:grid;gap:24px;
+        grid-template-columns:repeat(auto-fill,minmax(300px,1fr))}
+  .card{background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden;
+        box-shadow:0 1px 3px rgba(31,43,23,.05)}
+  .stage{position:relative;width:100%;background:var(--paper);aspect-ratio:1}
+  .stage img{display:block;width:100%;height:100%;object-fit:cover}
+  .overlay{position:absolute;left:0;right:0;bottom:0;padding:0 8% 6%;
+           display:flex;flex-direction:column;justify-content:flex-end;text-align:left}
+  .overlay h2{margin:0 0 6px;font-size:clamp(17px,2vw,26px);line-height:1.2;letter-spacing:-.01em}
+  .overlay p{margin:0;font-size:clamp(11px,1.1vw,14px);color:var(--muted)}
+  body.hide-overlay .overlay{display:none}
+  .band{position:absolute;left:0;right:0;bottom:0;height:25%;background:rgba(255,196,0,.20);
+        border-top:2px dashed rgba(217,119,6,.6);display:none}
+  body.show-band .band{display:block}
+  .meta{display:flex;justify-content:space-between;align-items:center;gap:12px;
+        padding:12px 16px;border-top:1px solid var(--line);font-size:12.5px;color:var(--muted);flex-wrap:wrap}
+  .meta b{color:var(--ink);font-weight:600}
+  .meta a{color:var(--green-deep);text-decoration:none;border-bottom:1px solid rgba(49,125,0,.32)}
+  .meta a:hover{border-color:var(--green-deep)}
+  .sw{display:inline-block;width:11px;height:11px;border-radius:3px;vertical-align:-1px;margin:0 5px 0 12px}
+  footer{max-width:1280px;margin:0 auto;padding:0 32px 48px;color:var(--muted);font-size:12.5px;line-height:1.95}
+  footer b{color:var(--ink)}
+  code{background:#fff;border:1px solid var(--line);border-radius:5px;padding:1px 6px;font-size:12px}
+</style>
+</head>
+<body>
+<header>
+  <h1>时习（shixi） · 课程卡片封面素材（7 张成套）</h1>
+  <p class="sub">
+    用途：应用内课程 / 牌组入口方图封面 · 画幅 1:1（1024×1024，JPG）· 风格：项目自有「纸感轻 3D」——圆润无尖角、非写实、哑光微磨砂、柔和顶光 + 极短软投影。<br>
+    色板：<span class="sw" style="background:#58cc02"></span>#58cc02 主绿
+    <span class="sw" style="background:#317d00"></span>#317d00 深绿
+    <span class="sw" style="background:#1cb0f6"></span>#1cb0f6 天蓝
+    <span class="sw" style="background:#ff9600"></span>#ff9600 暖橙（仅点缀）|
+    底色：冷调奶白纸感 #fbfdf8 → #f1f8ec。<br>
+    七张背景几何块位置<b>逐项完全一致</b>（深绿圆角矩形 + 左上蓝圆 + 右侧橙圆与深绿弧）——先出 1 张风格锚点，再以锚点作参考图批量生成其余 6 张，不靠逐张碰运气。
+  </p>
+  <div class="toolbar">
+    <button class="btn" id="toggle">隐藏标题层</button>
+    <button class="btn" id="band">显示文字安全区</button>
+    <span style="color:var(--muted);font-size:12.5px">标题层即叠在底部 1/4 纯净带上的实际效果预览</span>
+  </div>
+</header>
+
+<div class="grid">
+  <article class="card">
+    <div class="stage">
+      <img src="zk-card-shigang.jpg" alt="地球仪、系橙带的卷轴与一本深红厚书组成的插画簇" loading="lazy">
+      <div class="band"></div>
+      <div class="overlay"><h2>史纲</h2><p>中国近现代史纲要</p></div>
+    </div>
+    <div class="meta"><span><b>史纲</b> — 地球仪 + 卷轴 + 深红厚书</span>
+      <span class="links"><a href="zk-card-shigang.jpg">1024×1024</a></span></div>
+  </article>
+  <article class="card">
+    <div class="stage">
+      <img src="zk-card-mayuan.jpg" alt="天平、蓝橙咬合齿轮与一本深蓝厚书组成的插画簇" loading="lazy">
+      <div class="band"></div>
+      <div class="overlay"><h2>马原</h2><p>马克思主义基本原理</p></div>
+    </div>
+    <div class="meta"><span><b>马原</b> — 天平 + 咬合齿轮 + 深蓝厚书</span>
+      <span class="links"><a href="zk-card-mayuan.jpg">1024×1024</a></span></div>
+  </article>
+  <article class="card">
+    <div class="stage">
+      <img src="zk-card-xigai.jpg" alt="指南针、插红旗的山峰与摊开的地图组成的插画簇" loading="lazy">
+      <div class="band"></div>
+      <div class="overlay"><h2>习概</h2><p>新时代中国特色社会主义思想概论</p></div>
+    </div>
+    <div class="meta"><span><b>习概</b> — 指南针 + 山峰红旗 + 地图</span>
+      <span class="links"><a href="zk-card-xigai.jpg">1024×1024</a></span></div>
+  </article>
+  <article class="card">
+    <div class="stage">
+      <img src="zk-card-sizheng.jpg" alt="五角星、两枚咬合齿轮与一本青绿厚书组成的插画簇" loading="lazy">
+      <div class="band"></div>
+      <div class="overlay"><h2>思政</h2><p>思想政治理论</p></div>
+    </div>
+    <div class="meta"><span><b>思政</b> — 五角星 + 齿轮 + 青绿厚书</span>
+      <span class="links"><a href="zk-card-sizheng.jpg">1024×1024</a></span></div>
+  </article>
+  <article class="card">
+    <div class="stage">
+      <img src="zk-card-yishi.jpg" alt="调色盘、装着抽象色块的画框与两本绿皮画册组成的插画簇" loading="lazy">
+      <div class="band"></div>
+      <div class="overlay"><h2>艺史</h2><p>艺术史综合</p></div>
+    </div>
+    <div class="meta"><span><b>艺史</b> — 调色盘 + 画框 + 画册</span>
+      <span class="links"><a href="zk-card-yishi.jpg">1024×1024</a></span></div>
+  </article>
+  <article class="card">
+    <div class="stage">
+      <img src="zk-card-yigai.jpg" alt="紫柄画笔、圆柱球锥三件几何构成体与调色盘组成的插画簇" loading="lazy">
+      <div class="band"></div>
+      <div class="overlay"><h2>艺概</h2><p>艺术概论</p></div>
+    </div>
+    <div class="meta"><span><b>艺概</b> — 几何构成体 + 画笔 + 调色盘</span>
+      <span class="links"><a href="zk-card-yigai.jpg">1024×1024</a></span></div>
+  </article>
+  <article class="card">
+    <div class="stage">
+      <img src="zk-card-yingyu.jpg" alt="小地球、三枚字母积木与一本琥珀词典组成的插画簇" loading="lazy">
+      <div class="band"></div>
+      <div class="overlay"><h2>英一</h2><p>英语（一）</p></div>
+    </div>
+    <div class="meta"><span><b>英一</b> — 小地球 + 字母积木 + 词典</span>
+      <span class="links"><a href="zk-card-yingyu.jpg">1024×1024</a></span></div>
+  </article>
+</div>
+
+<footer>
+  <b>规格</b>：7 张 1024×1024 JPG（1:1），单张 156–208 KB，共约 1.13 MB。
+  <br>
+  <b>留白</b>：底部 25% 为文字带，实测饱和像素占比 0.00%、强边缘占比 0.00%（7 张全 PASS）⇒ 可直接叠标题文字。
+  <br>
+  <b>主体</b>：七张的主体包围盒逐项相同（左 9.4% / 右 89.8% / 上 27.0%），主体下缘 69.9%–71.1% ⇒ 底部留出约 1/3。
+  <br>
+  <b>底色</b>：七张底边采样 max-min 18–23（冷调奶白，无一张偏黄绿）。
+  <br>
+  <b>文字</b>：7 张均无多余字母 / 数字 / 中文 / logo / 水印（英一图的 C / L / B 是字母积木的造型本体，非叠加文字）。
+  <br>
+  <b>补图提示</b>：以 zk-card-shigang.jpg 为风格锚点作参考图生成新图，背景几何块与质感才不会漂移。
+  <br>
+</footer>
+
+<script>
+  const t = document.getElementById("toggle");
+  t.onclick = () => {
+    const hidden = document.body.classList.toggle("hide-overlay");
+    t.classList.toggle("on", !hidden);
+    t.textContent = hidden ? "显示标题层" : "隐藏标题层";
+  };
+  const bd = document.getElementById("band");
+  bd.onclick = () => {
+    const on = document.body.classList.toggle("show-band");
+    bd.classList.toggle("on", on);
+    bd.textContent = on ? "隐藏文字安全区" : "显示文字安全区";
+  };
+</script>
+</body>
+</html>

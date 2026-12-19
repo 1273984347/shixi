@@ -1,0 +1,215 @@
+/* ========== 设计系统 ========== */
+:root {
+  --theme-primary: #58cc02;
+  --theme-primary-dark: #46a302;
+  /* v3.104.0（C1-③）：**CTA 专用色**——「彩底 + 白字」需要 4.5:1（正文级），
+     而品牌鲜绿 #58cc02 压白字只有 2.0:1（多邻国原版即如此）。
+     ⇒ CTA 底色走独立令牌：默认绿降到 #3b8200（白字 ≈4.7:1 ✅），
+       而**进度条 / 图标 / 强调色仍用 --theme-primary**（鲜绿品牌观感完整保留）。
+     ⚠️ 各科目主题（深红/藏蓝/正红/紫）的 primary 白字本就 ≥5:1 ⇒ CTA 直接沿用原色不降档。
+     ⚠️ 深色模式沿用同一值（白字达标优先，深底上 CTA 偏沉是已知取舍）。 */
+  --theme-primary-cta: #3b8200;
+  --theme-primary-cta-dark: #2d6300;
+  /* v3.63.0 V1（判分色对比度批）：CTA/徽章深字变体——彩底白字与浅彩底彩字的统一出路。
+     实算：白字压 #317d00 = 5.2:1（原压 #58cc02 仅 2.1:1）；#317d00 压 10% 绿 tint = 4.8:1 */
+  --theme-primary-deep: #317d00;
+  /* v3.104.0（C1 收尾）：**「深绿当文字用」的语义令牌**。
+     背景：--theme-primary-deep 在深色模式下是**CTA 底色**（配白字），当**文字**用在深底上只有 4.06:1。
+     ⇒ 文字改走本令牌：浅色 = #317d00（与 --theme-primary-deep 同值 ⇒ 浅色模式**零视觉变化**），
+       深色由 html.dark[data-theme=…] 给各科亮变体（已有 #7ee02e 等）。 */
+  --theme-primary-deep-text: #317d00;
+  --theme-accent: #1cb0f6;
+  /* v3.63.0 V1：accent 浅彩底上的文字改走 deep（原 2.4:1 → 4.6:1） */
+  --theme-accent-deep: #0b72c0;
+  --theme-danger: #ff4b4b;
+  --theme-warning: #ff9600;
+  --theme-bg: #fff;
+  --theme-surface: #f7f7f7;
+  --theme-surface-2: #fff;
+  --theme-border: #e5e5e5;
+  --theme-text: #3c3c3c;
+  --theme-text-secondary: #717171;
+  --theme-text-light: #a3a3a3;
+  --theme-success: #58cc02;
+  --theme-success-deep: #356c00;
+  --theme-error: #ff4b4b;
+  --theme-error-dark: #d63c3c;
+  --theme-error-deep: #b3261e;
+  /* v3.107.0：答错态 CTA 的**专用深红**（白字压 #ff4b4b 仅 3.3:1，不达正文级 4.5:1）。
+     ⚠️ 为什么不用 --theme-error-deep：它在**深色模式**下是亮色 #ff8a80 ⇒ 用作**底色**会白字压浅粉红
+     （≈1.6:1）⇒ 灾难性反白。⇒ 本令牌**浅深两态同值**（深红），两种模式都达标。
+     ⚠️ 「答错」的语义信号仍由**反馈条**承担：浅红底 --theme-error-strong + 深红字 --theme-error-deep
+     + 鲜红图标 --theme-error ⇒ 只有**按钮底色**降档，语义不丢。
+     ⚠️ 色值 #c9332a 的实测口径（程序化实算）：浅色下 vs 白底 **5.26:1**、白字 **5.26:1**；
+        深色下 vs 深底(#121216) **3.55:1**（非文本对比度 ≥3:1 ✅）、白字 **5.26:1** ⇒ 一个值通吃两模式。
+        （初版 #b3261e 的深色可辨识度只有 2.86:1 ⇒ 不达标，已改。） */
+  --theme-error-cta: #c9332a;
+  --theme-error-cta-dark: #7a1a14;
+  --radius-lg: 16px;
+  --radius-md: 12px;
+  --radius-sm: 8px;
+  --shadow-sm: 0 1px 2px rgba(0,0,0,.06);
+  --shadow-md: 0 4px 12px rgba(0,0,0,.08);
+  --shadow-lg: 0 8px 24px rgba(0,0,0,.12);
+  /* v3.30.0：内嵌圆体 zk-rounded（资源圆体子集，OFL）置顶——多邻国同款圆润气质；
+     系统栈全量兜底，子集缺字自动回落 */
+  --font-sans: "zk-rounded", -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", "Segoe UI", Roboto, sans-serif;
+  /* v3.106.0：display 字体（得意黑 Smiley Sans，SIL OFL 1.1）——**只用于品牌层**。
+     ⚠️ 族名**不能**叫 Smiley Sans / 得意黑（该字体声明了 Reserved Font Name ⇒ 子集化后不得沿用原名）。
+     ⚠️ 单字重（Regular）+ 斜体 -8° ⇒ **不可与圆体的 200–900 可变字重并列**、**禁混排**。
+     ⚠️ **不进题干·解析·教材术语·判分反馈**（其字形美术化，教材语境不可用）。 */
+  --font-display: "zk-display", "zk-rounded", -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+  /* ⚠️ v3.106.0：`.zk-display` 的**规则本体放在 04-views-profile.css 末尾**（最后加载）——
+     它必须同时压过 `.view-title`/`.hero__title` 的 font-weight:800（同特异性时后者胜），
+     否则 display 标题仍按 800 取字重（该字体只有 400 ⇒ 伪粗体叠斜体反而糊）。
+     令牌留在本文件（设计系统层），规则见 04-views-profile.css 末尾。 */
+  /* v3.26.0 色板收敛（D2）：反馈 tint / 星级金 / rgb 三元组，值与原散落字面量一一对应 */
+  --theme-success-soft: #f0f9f0;
+  --theme-success-strong: #d4f4d4;
+  --theme-success-line: #c8e6c8;
+  --theme-warning-soft: #fff8e6;
+  --theme-warning-wash: #fff3d6;
+  --theme-warning-line: #f0d9a8;
+  --theme-warning-deep: #a16207;
+  --theme-error-soft: #fff0f0;
+  --theme-error-strong: #ffe0e0;
+  --theme-error-line: #ffc8c8;
+  --theme-star-gold: #f5d327;
+  --theme-star-gold-deep: #b09b0a;
+  --theme-primary-rgb: 88,204,2;
+  --theme-success-rgb: 88,204,2;
+  --theme-star-gold-rgb: 245,211,39;
+  /* v3.65.0 V7（令牌收口）：error/warning/accent 的 rgb 三元组——游离 rgba tint 全部改走
+     rgba(var(--theme-*-rgb), α)，主题换色/深色模式（V9）才能一处声明全局跟随 */
+  --theme-error-rgb: 255,75,75;
+  --theme-warning-rgb: 255,150,0;
+  --theme-accent-rgb: 28,176,246;
+}
+
+/* v3.111.0：课程插画图标 —— 随字号缩放、圆形裁切（呼应插画本身的圆润气质）。
+   ⚠️ 顶栏科目条是横向 flex ⇒ 必须 flex-shrink:0，否则换科目时图标会被压扁。
+   ⚠️⚠️ **本规则必须放在 :root 块之外**：写在 :root 内会被浏览器按**原生 CSS Nesting**
+      解析成 `:root .course-icon`（特异性 0,2:0）⇒ 压过窄屏 @media 里的 `.course-icon`（0,1:0）
+      ⇒ 窄屏缩放**静默失效**（v3.110.0 误插在 :root 内 ⇒ 平时看不出，v3.111.0 窄屏实测才暴露）。 */
+.course-icon {
+  width: 1.15em;
+  height: 1.15em;
+  border-radius: 24%;
+  object-fit: cover;
+  vertical-align: -0.2em;
+  margin-right: 5px;
+  display: inline-block;
+  flex-shrink: 0;
+  /* v3.111.0：图标素材已抠成**透明底 PNG** ⇒ 直接显示即可，任意底色都干净。
+     ⚠️ 别再加 mix-blend-mode/filter：透明底不需要融底，screen 反而会把图标主体提亮发白。 */
+}
+
+[data-theme="shigang"] { --theme-primary: #8B0000; --theme-primary-dark: #5a0000; --theme-primary-deep: #5a0000; --theme-primary-deep-text: #5a0000; --theme-primary-rgb: 139,0,0; --theme-primary-cta: #8B0000; --theme-primary-cta-dark: #5a0000; }
+[data-theme="mayuan"] { --theme-primary: #1e3a8a; --theme-primary-dark: #152b66; --theme-primary-deep: #152b66; --theme-primary-deep-text: #152b66; --theme-primary-rgb: 30,58,138; --theme-primary-cta: #1e3a8a; --theme-primary-cta-dark: #152b66; }
+[data-theme="xigai"] { --theme-primary: #c92a2a; --theme-primary-dark: #8a1c1c; --theme-primary-deep: #8a1c1c; --theme-primary-deep-text: #8a1c1c; --theme-primary-rgb: 201,42,42; --theme-primary-cta: #c92a2a; --theme-primary-cta-dark: #8a1c1c; }
+/* v3.97.0：00504 艺术概论主题（紫）——与既有三门自考主题（深红/藏蓝/正红）零撞色 */
+[data-theme="yigai"] { --theme-primary: #6b21a8; --theme-primary-dark: #4c1d95; --theme-primary-deep: #4c1d95; --theme-primary-deep-text: #4c1d95; --theme-primary-rgb: 107,33,168; --theme-primary-cta: #6b21a8; --theme-primary-cta-dark: #4c1d95; }
+/* v3.111.0：**行级科目作用域**需要每个科目都有确定色。
+   ⚠️ **v4.0 · T-02（2026-11-27 · 用户拍板）**：思政与考研英语**不再锁默认绿**（原与艺史撞色）⇒
+各自落**专属品牌色**：思政 = 墨青 #0f766e，考研英语 = 琥珀 #b45309（避开已占的深红/藏蓝/正红/绿/紫五色系）。
+艺史仍锁绿（唯一未被用户重命名的遗留锁色）。原说明：思政/艺史/英一三科暂无专属品牌色⇒
+   若不给它们规则，行元素会**继承用户主题色** —— 实测：用户选「马原深蓝」⇒ 艺史的风险卡行
+   被染成藏蓝、与马原撞色。⇒ 锁定为全局默认绿（= 它们原本的观感，无视觉变化）。
+   ⚠ 锁定后语义分明：html 侧 = **用户主题偏好**；行侧 = **科目标识色**。 */
+[data-theme="sizheng"] { --theme-primary: #0f766e; --theme-primary-dark: #0b5d57; --theme-primary-deep: #0b5d57; --theme-primary-deep-text: #0b5d57; --theme-primary-rgb: 15,118,110; --theme-primary-cta: #0d8077; --theme-primary-cta-dark: #0a5f58; }
+[data-theme="yishi"] { --theme-primary: #58cc02; --theme-primary-dark: #46a302; --theme-primary-deep: #317d00; --theme-primary-deep-text: #317d00; --theme-primary-rgb: 88,204,2; --theme-primary-cta: #3b8200; --theme-primary-cta-dark: #2d6300; }
+[data-theme="yingyu"] { --theme-primary: #b45309; --theme-primary-dark: #92400e; --theme-primary-deep: #92400e; --theme-primary-deep-text: #92400e; --theme-primary-rgb: 180,83,9; --theme-primary-cta: #c2610f; --theme-primary-cta-dark: #92400e; }
+
+
+/* ========== v3.69.0 V9 阶段三：深色模式（令牌层重映射，组件层自动跟随） ==========
+   三态开关 Store.data.user.darkMode（auto/light/dark，默认 auto）→ applyDarkMode() 算出
+   html.dark 类；V7 令牌收口后全站无游离色 ⇒ 深色只重映射本块令牌，组件一处不用改。 */
+:root {
+  color-scheme: light;
+  /* v3.72.0 Hero 横幅色板：素材是固定配色的静态浅底图 ⇒ 字色不跟主题色板走，只跟明暗走 */
+  --hero-ink: #1f2b17;
+  --hero-ink-2: #5a6b4a;
+  --hero-bg: #fbfdf8;
+  --hero-veil: rgba(251, 253, 248, .55);
+  /* v3.111.0：Hero 遮罩的**右端**层——浅色下透明（素材底色本就干净）；
+     深色下给右侧主体区补一层薄压，否则白底插画在深底上是一整块刺眼亮矩形。 */
+  --hero-veil-right: rgba(251, 253, 248, 0);
+  --hero-dot: rgba(31, 43, 23, .22);
+}
+html.dark {
+  color-scheme: dark;
+  /* 中性五组 */
+  --theme-bg: #121216;
+  --theme-surface: #1c1c22;
+  --theme-surface-2: #17171c;
+  --theme-border: #32323a;
+  --theme-text: #ececec;
+  --theme-text-secondary: #b9b9c0;
+  --theme-text-light: #8b8b93;
+  /* 彩色软底：浅色实 tint → 深色半透明 tint（叠深 bg 上仍是"淡彩底"语义） */
+  --theme-success-soft: rgba(88,204,2,.13);
+  --theme-success-strong: rgba(88,204,2,.20);
+  --theme-success-line: rgba(88,204,2,.38);
+  --theme-warning-soft: rgba(255,150,0,.14);
+  --theme-warning-wash: rgba(255,150,0,.19);
+  --theme-warning-line: rgba(255,150,0,.40);
+  --theme-error-soft: rgba(255,75,75,.13);
+  --theme-error-strong: rgba(255,75,75,.20);
+  --theme-error-line: rgba(255,75,75,.42);
+  /* 语义色微调亮（原值在深底上对比度不足） */
+  --theme-danger: #ff6b6b;
+  --theme-error: #ff6b6b;
+  --theme-warning: #ffa733;
+  --theme-star-gold: #f0c94d;
+  /* deep 系方向反转：深底上的"深字"变亮字（V1 判分色口径的深色镜像，浅彩底彩字 → 深彩底亮字） */
+  --theme-success-deep: #7ee02e;
+  --theme-error-deep: #ff8a80;
+  --theme-warning-deep: #ffc04d;
+  --theme-accent-deep: #5cc2f5;
+  --theme-star-gold-deep: #f0c94d;
+  /* primary-deep 兼任 CTA 底（深饱和+白字）与个别文字（需亮字）——拆文字专用令牌，
+     浅色未定义走回退值，深色按科给亮变体（.cz-hole.filled/.deck-count 消费） */
+  --theme-primary-deep-text: #7ee02e;
+  /* v3.72.0 Hero 深色：图片是浅底静态图 ⇒ 深色下压暗 + 深色渐变遮罩，避免整块浅色在深底上突兀 */
+  --hero-ink: #eef4e6;
+  --hero-ink-2: #b9c9a6;
+  --hero-bg: #161c12;
+  --hero-veil: rgba(18, 24, 16, .86);
+  --hero-veil-right: rgba(18, 24, 16, .45);
+  --hero-dot: rgba(255, 255, 255, .3);
+}
+html.dark[data-theme="shigang"] { --theme-primary-deep-text: #ff8a8a; }
+html.dark[data-theme="mayuan"] { --theme-primary-deep-text: #8ab4ff; }
+html.dark[data-theme="xigai"] { --theme-primary-deep-text: #ff9d9d; }
+html.dark[data-theme="yigai"] { --theme-primary-deep-text: #d8b4fe; }
+/* v3.111.0（D2 续）：**行级科目作用域** —— 「一行一个科目」的容器（风险卡各科行）挂 data-theme，
+   行内 --theme-primary* 即该行科目的色。**零新增色值**：直接复用既有 [data-theme="x"] 规则。
+   ⚠ 上面四条 html.dark[data-theme=x] 只命中 <html> ⇒ 行元素拿不到深色亮变体 ⇒ 这里补后代选择器。 */
+html.dark [data-theme="shigang"] { --theme-primary-deep-text: #ff8a8a; }
+html.dark [data-theme="mayuan"] { --theme-primary-deep-text: #8ab4ff; }
+html.dark [data-theme="xigai"] { --theme-primary-deep-text: #ff9d9d; }
+html.dark [data-theme="yigai"] { --theme-primary-deep-text: #d8b4fe; }
+/* v4.0 · T-02：思政（墨青）与考研英语（琥珀）各有专属亮变体；艺史仍用绿 ⇒ 拆成三条 */
+html.dark [data-theme="sizheng"] { --theme-primary-deep-text: #5eead4; }
+html.dark [data-theme="yishi"] { --theme-primary-deep-text: #7ee02e; }
+html.dark [data-theme="yingyu"] { --theme-primary-deep-text: #fbbf24; }
+
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html, body { margin: 0; padding: 0; height: 100%; overflow: hidden; }
+body {
+  font-family: var(--font-sans);
+  background: var(--theme-bg);
+  color: var(--theme-text);
+  font-size: calc(16px*var(--fz,1));
+  line-height: 1.5;
+  /* 圆体瘦高骨架的透气补偿：字距微扩，缓解"挤瘦感"（随字号缩放等比） */
+  letter-spacing: calc(0.5px * var(--fz, 1));
+  -webkit-font-smoothing: antialiased;
+  -webkit-overflow-scrolling: touch;
+}
+button, input, textarea { font-family: inherit; font-size: inherit; }
+button { cursor: pointer; border: none; background: none; color: inherit; padding: 0; }
+/* 键盘聚焦环：v3.63.0 V5 合并两套并存的全局规则——91 行蓝环（含 [tabindex]）曾被 1738 行
+   绿环同特异性整体覆盖成死规则（v3.28 郑重落地的口径实际从未生效），[tabindex] 焦点环随之丢失。
+   现只保留一套（1738 行绿环并把 [tabindex] 并入选择器组），用 outline 而非 box-shadow——
+   不与 .btn-primary 的 3D 实底底边（box-shadow）互相覆盖 */

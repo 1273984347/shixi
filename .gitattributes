@@ -1,0 +1,20 @@
+# 文本文件统一按 LF 入库/检出（消除跨平台行尾噪声，让 CI 的生成物门禁只报真漂移）
+* text=auto eol=lf
+
+# 生成物：脚本产出即 LF，明确钉死，避免任何一方把行尾改回去
+/parsed_bank.json   text eol=lf
+/bank-ext.js        text eol=lf
+/templates-book.js  text eol=lf
+/shixi-mobile.html text eol=lf
+
+# 二进制：禁止任何行尾/文本转换
+fonts/*.woff2  binary
+fonts/*.otf    binary
+fonts/*.ttf    binary
+fonts/*.7z     binary
+*.png          binary
+*.jpg          binary
+*.jpeg         binary
+*.gif          binary
+*.pdf          binary
+*.docx         binary

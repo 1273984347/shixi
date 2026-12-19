@@ -1,0 +1,22 @@
+flow-shots/
+tmpe/
+.workbuddy/
+*/*/.mimosa/
+.mimosa/
+node_modules/
+
+# Python 字节码缓存（字体构建脚本 import 时生成）
+scripts/__pycache__/
+
+# 圆体字体内嵌构建工作文件（OFL 许可证保留，二进制不入库）
+fonts/*.7z
+fonts/*.otf
+fonts/*.ttf
+fonts/*.woff2
+fonts/ResourceHanRoundedCN*
+tmpe/font-charset.txt
+
+# ---- AI 工具本地状态（勿入库·统一模板 2026-10-30）----
+.trae/
+.codebuddy/
+.writerHelper/

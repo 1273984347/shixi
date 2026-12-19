@@ -1,0 +1,983 @@
+{
+ "single": {
+  "101": [
+   {
+    "stem": "物质是不依赖于人的意识并能为人的意识所反映的客观实在，这说明世界的本原是（ ）",
+    "opts": [
+     "A. 意识",
+     "B. 物质",
+     "C. 精神",
+     "D. 理念"
+    ],
+    "ans": "B",
+    "diff": "",
+    "hint": "辩证唯物主义认为物质是世界的本原，意识是物质世界长期发展的产物。",
+    "src": "示例考研政治真题及答案.md",
+    "idx": 1,
+    "kind": "apply",
+    "qid": "230ee90c1cf045a8"
+   },
+   {
+    "stem": "实践是检验真理的唯一标准，这是因为实践具有（ ）",
+    "opts": [
+     "A. 直接现实性",
+     "B. 主观能动性",
+     "C. 社会历史性",
+     "D. 自觉选择性"
+    ],
+    "ans": "A",
+    "diff": "",
+    "hint": "实践具有直接现实性的特点，能够把主观认识同客观结果相对照，从而检验认识的真理性。",
+    "src": "示例考研政治真题及答案.md",
+    "idx": 2,
+    "kind": "apply",
+    "qid": "977b31fd789ca351"
+   }
+  ],
+  "201": [
+   {
+    "stem": "第 1 空 · Daily review is a simple way to ____ new knowledge.",
+    "opts": [
+     "A. keep",
+     "B. forget",
+     "C. avoid",
+     "D. refuse"
+    ],
+    "ans": "A",
+    "diff": "",
+    "hint": "考查词义辨析与上下文搭配。",
+    "kind": "",
+    "src": "示例英语（一）真题.md",
+    "idx": 1,
+    "score": 0.5,
+    "cloze": true,
+    "qid": "bf17b09594e522c9"
+   },
+   {
+    "stem": "第 2 空 · Many learners believe that a short ____ each morning makes memory stronger.",
+    "opts": [
+     "A. rest",
+     "B. review",
+     "C. break",
+     "D. walk"
+    ],
+    "ans": "B",
+    "diff": "",
+    "hint": "考查词义辨析与上下文搭配。",
+    "kind": "",
+    "src": "示例英语（一）真题.md",
+    "idx": 2,
+    "score": 0.5,
+    "cloze": true,
+    "qid": "c2c8a27a09d548c6"
+   },
+   {
+    "stem": "第 3 空 · The plan was clear, ____ the result surprised everyone.",
+    "opts": [
+     "A. but",
+     "B. and",
+     "C. so",
+     "D. or"
+    ],
+    "ans": "A",
+    "diff": "",
+    "hint": "考查词义辨析与上下文搭配。",
+    "kind": "",
+    "src": "示例英语（一）真题.md",
+    "idx": 3,
+    "score": 0.5,
+    "cloze": true,
+    "qid": "328cf15df009cf99"
+   },
+   {
+    "stem": "第 4 空 · A careful learner will ____ notes after class and read them again at night.",
+    "opts": [
+     "A. write",
+     "B. hide",
+     "C. drop",
+     "D. burn"
+    ],
+    "ans": "A",
+    "diff": "",
+    "hint": "考查词义辨析与上下文搭配。",
+    "kind": "",
+    "src": "示例英语（一）真题.md",
+    "idx": 4,
+    "score": 0.5,
+    "cloze": true,
+    "qid": "8083c4198a13bb3d"
+   },
+   {
+    "stem": "第 5 空 · Good habits ____ slowly, so patience matters.",
+    "opts": [
+     "A. grow",
+     "B. fade",
+     "C. stop",
+     "D. break"
+    ],
+    "ans": "A",
+    "diff": "",
+    "hint": "考查词义辨析与上下文搭配。",
+    "kind": "",
+    "src": "示例英语（一）真题.md",
+    "idx": 5,
+    "score": 0.5,
+    "cloze": true,
+    "qid": "42e10a46e1e3132a"
+   },
+   {
+    "stem": "第 6 空 · When a topic feels difficult, a short break can ____ the mind.",
+    "opts": [
+     "A. refresh",
+     "B. confuse",
+     "C. frighten",
+     "D. weaken"
+    ],
+    "ans": "A",
+    "diff": "",
+    "hint": "考查词义辨析与上下文搭配。",
+    "kind": "",
+    "src": "示例英语（一）真题.md",
+    "idx": 6,
+    "score": 0.5,
+    "cloze": true,
+    "qid": "fdde76449a87a628"
+   },
+   {
+    "stem": "第 7 空 · Students who ask questions often ____ deeper understanding.",
+    "opts": [
+     "A. gain",
+     "B. lose",
+     "C. miss",
+     "D. avoid"
+    ],
+    "ans": "A",
+    "diff": "",
+    "hint": "考查词义辨析与上下文搭配。",
+    "kind": "",
+    "src": "示例英语（一）真题.md",
+    "idx": 7,
+    "score": 0.5,
+    "cloze": true,
+    "qid": "99c8ac267d490032"
+   },
+   {
+    "stem": "第 8 空 · The teacher asked us to ____ the key points in our own words.",
+    "opts": [
+     "A. explain",
+     "B. forget",
+     "C. ignore",
+     "D. delay"
+    ],
+    "ans": "A",
+    "diff": "",
+    "hint": "考查词义辨析与上下文搭配。",
+    "kind": "",
+    "src": "示例英语（一）真题.md",
+    "idx": 8,
+    "score": 0.5,
+    "cloze": true,
+    "qid": "ba54fa4d7642d3a9"
+   },
+   {
+    "stem": "第 9 空 · A quiet room helps the brain ____ on one task at a time.",
+    "opts": [
+     "A. focus",
+     "B. wander",
+     "C. sleep",
+     "D. escape"
+    ],
+    "ans": "A",
+    "diff": "",
+    "hint": "考查词义辨析与上下文搭配。",
+    "kind": "",
+    "src": "示例英语（一）真题.md",
+    "idx": 9,
+    "score": 0.5,
+    "cloze": true,
+    "qid": "a7fb9603dd7075d7"
+   },
+   {
+    "stem": "第 10 空 · Small mistakes are useful because they show what we still need to ____.",
+    "opts": [
+     "A. learn",
+     "B. hide",
+     "C. praise",
+     "D. repeat"
+    ],
+    "ans": "A",
+    "diff": "",
+    "hint": "考查词义辨析与上下文搭配。",
+    "kind": "",
+    "src": "示例英语（一）真题.md",
+    "idx": 10,
+    "score": 0.5,
+    "cloze": true,
+    "qid": "7720a6c19664265d"
+   },
+   {
+    "stem": "第 11 空 · Before an exam, it is wise to ____ the main ideas rather than every detail.",
+    "opts": [
+     "A. review",
+     "B. invent",
+     "C. remove",
+     "D. forget"
+    ],
+    "ans": "A",
+    "diff": "",
+    "hint": "考查词义辨析与上下文搭配。",
+    "kind": "",
+    "src": "示例英语（一）真题.md",
+    "idx": 11,
+    "score": 0.5,
+    "cloze": true,
+    "qid": "b2c6cd7c1011b348"
+   },
+   {
+    "stem": "第 12 空 · A good plan should ____ enough time for rest.",
+    "opts": [
+     "A. allow",
+     "B. refuse",
+     "C. forbid",
+     "D. waste"
+    ],
+    "ans": "A",
+    "diff": "",
+    "hint": "考查词义辨析与上下文搭配。",
+    "kind": "",
+    "src": "示例英语（一）真题.md",
+    "idx": 12,
+    "score": 0.5,
+    "cloze": true,
+    "qid": "ef9578fd8b2ea179"
+   },
+   {
+    "stem": "第 13 空 · Reading aloud can ____ pronunciation and confidence.",
+    "opts": [
+     "A. improve",
+     "B. damage",
+     "C. lower",
+     "D. ignore"
+    ],
+    "ans": "A",
+    "diff": "",
+    "hint": "考查词义辨析与上下文搭配。",
+    "kind": "",
+    "src": "示例英语（一）真题.md",
+    "idx": 13,
+    "score": 0.5,
+    "cloze": true,
+    "qid": "d9b6084521e56111"
+   },
+   {
+    "stem": "第 14 空 · If you feel tired, a short walk may ____ your attention.",
+    "opts": [
+     "A. restore",
+     "B. destroy",
+     "C. reduce",
+     "D. confuse"
+    ],
+    "ans": "A",
+    "diff": "",
+    "hint": "考查词义辨析与上下文搭配。",
+    "kind": "",
+    "src": "示例英语（一）真题.md",
+    "idx": 14,
+    "score": 0.5,
+    "cloze": true,
+    "qid": "95cef0edbfc0b551"
+   },
+   {
+    "stem": "第 15 空 · Writing a summary forces us to ____ the most important facts.",
+    "opts": [
+     "A. choose",
+     "B. invent",
+     "C. delete",
+     "D. hide"
+    ],
+    "ans": "A",
+    "diff": "",
+    "hint": "考查词义辨析与上下文搭配。",
+    "kind": "",
+    "src": "示例英语（一）真题.md",
+    "idx": 15,
+    "score": 0.5,
+    "cloze": true,
+    "qid": "f895af573755a183"
+   },
+   {
+    "stem": "第 16 空 · A regular schedule can ____ stress before an important test.",
+    "opts": [
+     "A. reduce",
+     "B. increase",
+     "C. create",
+     "D. double"
+    ],
+    "ans": "A",
+    "diff": "",
+    "hint": "考查词义辨析与上下文搭配。",
+    "kind": "",
+    "src": "示例英语（一）真题.md",
+    "idx": 16,
+    "score": 0.5,
+    "cloze": true,
+    "qid": "6da119f5407466a1"
+   },
+   {
+    "stem": "第 17 空 · Group discussion helps students ____ different points of view.",
+    "opts": [
+     "A. notice",
+     "B. ignore",
+     "C. refuse",
+     "D. reject"
+    ],
+    "ans": "A",
+    "diff": "",
+    "hint": "考查词义辨析与上下文搭配。",
+    "kind": "",
+    "src": "示例英语（一）真题.md",
+    "idx": 17,
+    "score": 0.5,
+    "cloze": true,
+    "qid": "2a3e16897e2a3d55"
+   },
+   {
+    "stem": "第 18 空 · The first step of revision is to ____ what you already know.",
+    "opts": [
+     "A. check",
+     "B. forget",
+     "C. doubt",
+     "D. hide"
+    ],
+    "ans": "A",
+    "diff": "",
+    "hint": "考查词义辨析与上下文搭配。",
+    "kind": "",
+    "src": "示例英语（一）真题.md",
+    "idx": 18,
+    "score": 0.5,
+    "cloze": true,
+    "qid": "f6cd9cefb62f38bb"
+   },
+   {
+    "stem": "第 19 空 · A clear desk often makes it easier to ____ attention.",
+    "opts": [
+     "A. keep",
+     "B. lose",
+     "C. drop",
+     "D. waste"
+    ],
+    "ans": "A",
+    "diff": "",
+    "hint": "考查词义辨析与上下文搭配。",
+    "kind": "",
+    "src": "示例英语（一）真题.md",
+    "idx": 19,
+    "score": 0.5,
+    "cloze": true,
+    "qid": "dbcdbd8502d72471"
+   },
+   {
+    "stem": "第 20 空 · With steady practice, difficult ideas will ____ easier to remember.",
+    "opts": [
+     "A. become",
+     "B. remain",
+     "C. seem",
+     "D. stay"
+    ],
+    "ans": "A",
+    "diff": "",
+    "hint": "考查词义辨析与上下文搭配。",
+    "kind": "",
+    "src": "示例英语（一）真题.md",
+    "idx": 20,
+    "score": 0.5,
+    "cloze": true,
+    "qid": "77323f80f0a6ac24"
+   }
+  ],
+  "808": [],
+  "15040": [],
+  "15043": [
+   {
+    "stem": "鸦片战争后中国社会性质开始转变为（ ）",
+    "opts": [
+     "A. 资本主义社会",
+     "B. 封建主义社会",
+     "C. 半殖民地半封建社会",
+     "D. 社会主义社会"
+    ],
+    "ans": "C",
+    "diff": "",
+    "hint": "鸦片战争后签订的不平等条约破坏了中国的领土与主权完整，中国开始沦为半殖民地半封建社会。",
+    "src": "示例题库.md",
+    "idx": 1,
+    "kind": "",
+    "qid": "66bd5b0408a76b98"
+   },
+   {
+    "stem": "《南京条约》开放的通商口岸中不包括（ ）",
+    "opts": [
+     "A. 广州",
+     "B. 厦门",
+     "C. 天津",
+     "D. 上海"
+    ],
+    "ans": "C",
+    "diff": "",
+    "hint": "《南京条约》开放广州、厦门、福州、宁波、上海五处通商口岸；天津是第二次鸦片战争后《天津条约》增开的。",
+    "src": "示例题库.md",
+    "idx": 2,
+    "kind": "",
+    "qid": "c98132de6dc8740a"
+   },
+   {
+    "stem": "太平天国定都天京后颁布的以解决农民土地问题为中心的社会改革方案是（ ）",
+    "opts": [
+     "A. 《天朝田亩制度》",
+     "B. 《资政新篇》",
+     "C. 《海国图志》",
+     "D. 《劝世良言》"
+    ],
+    "ans": "A",
+    "diff": "",
+    "hint": "《天朝田亩制度》以解决农民土地问题为中心；《资政新篇》是太平天国后期带有资本主义色彩的改革方案。",
+    "src": "示例题库.md",
+    "idx": 3,
+    "kind": "recall",
+    "qid": "c09fafe40eafbc40"
+   },
+   {
+    "stem": "近代中国人民争取民族独立和人民解放的斗争属于（ ）",
+    "opts": [
+     "A. 旧民主主义革命",
+     "B. 新民主主义革命",
+     "C. 社会主义革命",
+     "D. 社会主义建设"
+    ],
+    "ans": "B",
+    "diff": "",
+    "hint": "近代中国人民面临的两大历史任务是争取民族独立和人民解放、实现国家富强和人民幸福，这一斗争属于新民主主义革命范畴。",
+    "src": "示例题库.md",
+    "idx": 4,
+    "kind": "",
+    "qid": "2bc4e0a19065799d"
+   },
+   {
+    "stem": "近代中国社会最主要的矛盾是（ ）",
+    "opts": [
+     "A. 帝国主义和中华民族的矛盾",
+     "B. 封建主义和人民大众的矛盾",
+     "C. 资产阶级和无产阶级的矛盾",
+     "D. 地主阶级和农民阶级的矛盾"
+    ],
+    "ans": "A",
+    "diff": "",
+    "hint": "近代中国社会最主要的矛盾是帝国主义和中华民族的矛盾，封建主义和人民大众的矛盾是次要矛盾。",
+    "src": "示例题库.md",
+    "idx": 6,
+    "kind": "",
+    "qid": "f47b5ad062e31d8c"
+   },
+   {
+    "stem": "洋务运动创办的近代军事工业是（ ）",
+    "opts": [
+     "A. 轮船招商局",
+     "B. 江南制造总局",
+     "C. 开平矿务局",
+     "D. 汉阳铁厂"
+    ],
+    "ans": "B",
+    "diff": "",
+    "hint": "江南制造总局是洋务派创办的近代军事工业；轮船招商局、开平矿务局属于民用企业。",
+    "src": "示例题库.md",
+    "idx": 5,
+    "kind": "recall",
+    "qid": "2f22733fa955e423"
+   }
+  ],
+  "15044": [],
+  "00504": []
+ },
+ "multi": {
+  "101": [
+   {
+    "stem": "下列观点中体现唯物辩证法联系观点的是（ ）",
+    "opts": [
+     "A. 事物是普遍联系的",
+     "B. 联系是客观的、有条件的",
+     "C. 整体与部分相互影响",
+     "D. 事物之间没有任何联系"
+    ],
+    "ans": "ABC",
+    "diff": "",
+    "hint": "唯物辩证法认为事物是普遍联系的，联系具有客观性、条件性，整体与部分相互影响；D项否认联系，错误。",
+    "src": "示例考研政治真题及答案.md",
+    "idx": 17,
+    "kind": "apply",
+    "multi": true,
+    "qid": "93e1e86e30673efa"
+   },
+   {
+    "stem": "下列关于生产力与生产关系辩证关系的表述，正确的有（ ）",
+    "opts": [
+     "A. 生产力决定生产关系",
+     "B. 生产关系反作用于生产力",
+     "C. 生产关系一定要适合生产力状况",
+     "D. 生产关系决定生产力"
+    ],
+    "ans": "ABC",
+    "diff": "",
+    "hint": "生产力决定生产关系，生产关系反作用于生产力，生产关系一定要适合生产力状况；D项颠倒了二者关系。",
+    "src": "示例考研政治真题及答案.md",
+    "idx": 18,
+    "kind": "apply",
+    "multi": true,
+    "qid": "a31da781d34137ad"
+   }
+  ],
+  "201": [],
+  "808": [],
+  "15040": [],
+  "15043": [],
+  "15044": [],
+  "00504": []
+ },
+ "cloze": {
+  "101": [],
+  "201": [
+   {
+    "id": "mc201-md",
+    "nodeId": "cloze",
+    "type": "clozeMulti",
+    "stem": "Daily review is a simple way to __1__ new knowledge. Many learners believe that a short __2__ each morning makes memory stronger. The plan was clear, __3__ the result surprised everyone. A careful learner will __4__ notes after class and read them again at night. Good habits __5__ slowly, so patience matters.\nWhen a topic feels difficult, a short break can __6__ the mind. Students who ask questions often __7__ deeper understanding. The teacher asked us to __8__ the key points in our own words. A quiet room helps the brain __9__ on one task at a time. Small mistakes are useful because they show what we still need to __10__.\nBefore an exam, it is wise to __11__ the main ideas rather than every detail. A good plan should __12__ enough time for rest. Reading aloud can __13__ pronunciation and confidence. If you feel tired, a short walk may __14__ your attention. Writing a summary forces us to __15__ the most important facts.\nA regular schedule can __16__ stress before an important test. Group discussion helps students __17__ different points of view. The first step of revision is to __18__ what you already know. A clear desk often makes it easier to __19__ attention. With steady practice, difficult ideas will __20__ easier to remember.",
+    "blanks": [
+     {
+      "key": "1",
+      "accept": [
+       "A",
+       "keep"
+      ],
+      "type": "text",
+      "score": 0.5,
+      "opts": [
+       "A. keep",
+       "B. forget",
+       "C. avoid",
+       "D. refuse"
+      ]
+     },
+     {
+      "key": "2",
+      "accept": [
+       "B",
+       "review"
+      ],
+      "type": "text",
+      "score": 0.5,
+      "opts": [
+       "A. rest",
+       "B. review",
+       "C. break",
+       "D. walk"
+      ]
+     },
+     {
+      "key": "3",
+      "accept": [
+       "A",
+       "but"
+      ],
+      "type": "text",
+      "score": 0.5,
+      "opts": [
+       "A. but",
+       "B. and",
+       "C. so",
+       "D. or"
+      ]
+     },
+     {
+      "key": "4",
+      "accept": [
+       "A",
+       "write"
+      ],
+      "type": "text",
+      "score": 0.5,
+      "opts": [
+       "A. write",
+       "B. hide",
+       "C. drop",
+       "D. burn"
+      ]
+     },
+     {
+      "key": "5",
+      "accept": [
+       "A",
+       "grow"
+      ],
+      "type": "text",
+      "score": 0.5,
+      "opts": [
+       "A. grow",
+       "B. fade",
+       "C. stop",
+       "D. break"
+      ]
+     },
+     {
+      "key": "6",
+      "accept": [
+       "A",
+       "refresh"
+      ],
+      "type": "text",
+      "score": 0.5,
+      "opts": [
+       "A. refresh",
+       "B. confuse",
+       "C. frighten",
+       "D. weaken"
+      ]
+     },
+     {
+      "key": "7",
+      "accept": [
+       "A",
+       "gain"
+      ],
+      "type": "text",
+      "score": 0.5,
+      "opts": [
+       "A. gain",
+       "B. lose",
+       "C. miss",
+       "D. avoid"
+      ]
+     },
+     {
+      "key": "8",
+      "accept": [
+       "A",
+       "explain"
+      ],
+      "type": "text",
+      "score": 0.5,
+      "opts": [
+       "A. explain",
+       "B. forget",
+       "C. ignore",
+       "D. delay"
+      ]
+     },
+     {
+      "key": "9",
+      "accept": [
+       "A",
+       "focus"
+      ],
+      "type": "text",
+      "score": 0.5,
+      "opts": [
+       "A. focus",
+       "B. wander",
+       "C. sleep",
+       "D. escape"
+      ]
+     },
+     {
+      "key": "10",
+      "accept": [
+       "A",
+       "learn"
+      ],
+      "type": "text",
+      "score": 0.5,
+      "opts": [
+       "A. learn",
+       "B. hide",
+       "C. praise",
+       "D. repeat"
+      ]
+     },
+     {
+      "key": "11",
+      "accept": [
+       "A",
+       "review"
+      ],
+      "type": "text",
+      "score": 0.5,
+      "opts": [
+       "A. review",
+       "B. invent",
+       "C. remove",
+       "D. forget"
+      ]
+     },
+     {
+      "key": "12",
+      "accept": [
+       "A",
+       "allow"
+      ],
+      "type": "text",
+      "score": 0.5,
+      "opts": [
+       "A. allow",
+       "B. refuse",
+       "C. forbid",
+       "D. waste"
+      ]
+     },
+     {
+      "key": "13",
+      "accept": [
+       "A",
+       "improve"
+      ],
+      "type": "text",
+      "score": 0.5,
+      "opts": [
+       "A. improve",
+       "B. damage",
+       "C. lower",
+       "D. ignore"
+      ]
+     },
+     {
+      "key": "14",
+      "accept": [
+       "A",
+       "restore"
+      ],
+      "type": "text",
+      "score": 0.5,
+      "opts": [
+       "A. restore",
+       "B. destroy",
+       "C. reduce",
+       "D. confuse"
+      ]
+     },
+     {
+      "key": "15",
+      "accept": [
+       "A",
+       "choose"
+      ],
+      "type": "text",
+      "score": 0.5,
+      "opts": [
+       "A. choose",
+       "B. invent",
+       "C. delete",
+       "D. hide"
+      ]
+     },
+     {
+      "key": "16",
+      "accept": [
+       "A",
+       "reduce"
+      ],
+      "type": "text",
+      "score": 0.5,
+      "opts": [
+       "A. reduce",
+       "B. increase",
+       "C. create",
+       "D. double"
+      ]
+     },
+     {
+      "key": "17",
+      "accept": [
+       "A",
+       "notice"
+      ],
+      "type": "text",
+      "score": 0.5,
+      "opts": [
+       "A. notice",
+       "B. ignore",
+       "C. refuse",
+       "D. reject"
+      ]
+     },
+     {
+      "key": "18",
+      "accept": [
+       "A",
+       "check"
+      ],
+      "type": "text",
+      "score": 0.5,
+      "opts": [
+       "A. check",
+       "B. forget",
+       "C. doubt",
+       "D. hide"
+      ]
+     },
+     {
+      "key": "19",
+      "accept": [
+       "A",
+       "keep"
+      ],
+      "type": "text",
+      "score": 0.5,
+      "opts": [
+       "A. keep",
+       "B. lose",
+       "C. drop",
+       "D. waste"
+      ]
+     },
+     {
+      "key": "20",
+      "accept": [
+       "A",
+       "become"
+      ],
+      "type": "text",
+      "score": 0.5,
+      "opts": [
+       "A. become",
+       "B. remain",
+       "C. seem",
+       "D. stay"
+      ]
+     }
+    ],
+    "score": 10,
+    "src": "补充/示例英语（一）真题.md",
+    "fillBlank": false,
+    "hint": "第 1 空：考查词义辨析与上下文搭配。\n\n第 2 空：考查词义辨析与上下文搭配。\n\n第 3 空：考查词义辨析与上下文搭配。\n\n第 4 空：考查词义辨析与上下文搭配。\n\n第 5 空：考查词义辨析与上下文搭配。\n\n第 6 空：考查词义辨析与上下文搭配。\n\n第 7 空：考查词义辨析与上下文搭配。\n\n第 8 空：考查词义辨析与上下文搭配。\n\n第 9 空：考查词义辨析与上下文搭配。\n\n第 10 空：考查词义辨析与上下文搭配。\n\n第 11 空：考查词义辨析与上下文搭配。\n\n第 12 空：考查词义辨析与上下文搭配。\n\n第 13 空：考查词义辨析与上下文搭配。\n\n第 14 空：考查词义辨析与上下文搭配。\n\n第 15 空：考查词义辨析与上下文搭配。\n\n第 16 空：考查词义辨析与上下文搭配。\n\n第 17 空：考查词义辨析与上下文搭配。\n\n第 18 空：考查词义辨析与上下文搭配。\n\n第 19 空：考查词义辨析与上下文搭配。\n\n第 20 空：考查词义辨析与上下文搭配。",
+    "qid": "4cfb2df805ea1474"
+   }
+  ],
+  "808": [],
+  "15040": [],
+  "15043": [],
+  "15044": [],
+  "00504": []
+ },
+ "essays": {
+  "101": [
+   {
+    "id": "e101-1188a06871ebd84",
+    "type": "essay",
+    "nodeId": "ma-yuan",
+    "stem": "运用唯物辩证法关于矛盾普遍性与特殊性辩证关系的原理，说明该地为什么能够走出具有地方特色的发展道路。",
+    "keywords": [
+     "辩证",
+     "矛盾"
+    ],
+    "answer": "【踩分点】第（1）问5分：矛盾普遍性含义（1分）+ 矛盾特殊性含义（1分）+ 两者辩证关系（1分）+ 结合材料分析（2分）；第（2）问5分：尊重客观规律（2分）+ 发挥主观能动性（2分）+ 两者结合（1分）\n（1）①矛盾的普遍性是指矛盾存在于一切事物之中，特殊性是指不同事物及其不同发展阶段的矛盾各有特点。②矛盾的普遍性与特殊性相互联结，普遍性寓于特殊性之中，特殊性也离不开普遍性，二者在一定条件下相互转化。③该地立足自身资源禀赋和群众意愿，把一般发展规律与本地实际结合起来，体现了在普遍性指导下研究特殊性、坚持具体问题具体分析的道理，因此能够走出具有地方特色的发展道路。\n（2）①规律是客观的，尊重客观规律是正确发挥主观能动性的前提，违背规律就会受到惩罚。②发挥主观能动性是认识和利用规律的必要条件，人能够在尊重规律的基础上认识并利用规律改造世界。③该地把发展特色产业与保护生态环境结合起来，既尊重了经济社会发展规律和自然规律，又充分调动了群众和基层组织的积极性、主动性，坚持了尊重客观规律与发挥主观能动性的辩证统一。",
+    "src": "示例考研政治真题及答案.md",
+    "idx": 34,
+    "caseMeta": {
+     "material": "材料：某地在推进乡村振兴过程中，立足本地资源禀赋，尊重群众意愿，把发展特色产业与保护生态环境结合起来，同时注重发挥基层党组织的组织带动作用，走出了一条具有地方特色的发展道路。",
+     "subQuestions": [
+      {
+       "id": "1",
+       "ask": "运用唯物辩证法关于矛盾普遍性与特殊性辩证关系的原理，说明该地为什么能够走出具有地方特色的发展道路。",
+       "score": 5,
+       "points": [
+        {
+         "key": "矛盾普遍性含义",
+         "score": 1
+        },
+        {
+         "key": "矛盾特殊性含义",
+         "score": 1
+        },
+        {
+         "key": "两者辩证关系",
+         "score": 1
+        },
+        {
+         "key": "结合材料分析",
+         "score": 2
+        }
+       ]
+      },
+      {
+       "id": "2",
+       "ask": "结合材料，说明如何正确处理主观能动性与客观规律性的关系。",
+       "score": 5,
+       "points": [
+        {
+         "key": "尊重客观规律",
+         "score": 2
+        },
+        {
+         "key": "发挥主观能动性",
+         "score": 2
+        },
+        {
+         "key": "两者结合",
+         "score": 1
+        }
+       ]
+      }
+     ]
+    }
+   }
+  ],
+  "201": [],
+  "808": [],
+  "15040": [],
+  "15043": [
+   {
+    "id": "e15043-f39579d0dd31001c",
+    "type": "short",
+    "nodeId": "xinhai",
+    "stem": "简述辛亥革命的历史意义。",
+    "keywords": [
+     "半殖民地",
+     "半封建",
+     "革命",
+     "封建",
+     "资本主义",
+     "民族"
+    ],
+    "answer": "辛亥革命推翻了清王朝的统治，结束了两千多年的君主专制制度，建立了中华民国；它使民主共和观念深入人心，促进了民族资本主义的发展和社会习俗的变革；但它没有完成反帝反封建的历史任务，中国半殖民地半封建社会性质没有改变。",
+    "src": "示例题库.md",
+    "idx": 26
+   },
+   {
+    "id": "e15043-a9765dbdff36fc71",
+    "type": "essay",
+    "nodeId": "mayfourth",
+    "stem": "论述五四运动的历史意义。",
+    "keywords": [
+     "革命",
+     "阶级",
+     "封建",
+     "马克思主义",
+     "独立",
+     "新民主主义革命"
+    ],
+    "answer": "五四运动是一次彻底的反帝反封建的爱国运动，工人阶级作为独立的政治力量登上历史舞台；它促进了马克思主义在中国的传播，为中国共产党成立做了思想上和干部上的准备；它推动了中国社会进步，是中国新民主主义革命的开端。",
+    "src": "示例题库.md",
+    "idx": 27
+   }
+  ],
+  "15044": [],
+  "00504": []
+ },
+ "incomplete": {
+  "101": [],
+  "201": [],
+  "808": [],
+  "15040": [],
+  "15043": [],
+  "15044": [],
+  "00504": []
+ }
+}

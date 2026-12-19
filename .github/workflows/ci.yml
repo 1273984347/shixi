@@ -1,0 +1,35 @@
+name: ci
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 20
+          cache: npm
+      - run: npm ci
+      - uses: actions/cache@v5
+        with:
+          path: ~/.cache/ms-playwright
+          key: pw-${{ hashFiles('package-lock.json') }}-${{ runner.os }}
+      - run: npx playwright install --with-deps chromium
+
+      # 回归套件 + 门禁（公开快照不含内部文档时 check-todos 自动跳过）
+      - run: npm test
+
+      # 用 sample/ 重新构建全部生成物（无 Python/Pillow 时素材优化步自动跳过）
+      - run: npm run build
+
+      # 生成物同步门禁：重建结果必须与入库版本一致（漂移即红）
+      - name: 生成物必须与入库版本一致（漂移即红）
+        run: node scripts/check-generated.js

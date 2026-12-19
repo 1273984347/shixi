@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!-- v3.47.0（TD-13）：CSP（纵深防御的第二道）。
+     诚实边界：应用**大量使用内联脚本与内联样式**（单文件形态），必须给 'unsafe-inline'，
+     ⇒ CSP **挡不住 inline 型注入**（<script>…</script> 与 onerror= 这类事件处理器仍会执行）。
+     它真正能挡的是**外联型攻击**：
+       · connect-src 'none' ⇒ 注入脚本发不出 fetch/XHR/WebSocket ⇒ **学习数据外泄通道断掉**；
+       · img-src/script-src 不含 https: ⇒ 注入的 <img src=//evil>、<script src=//evil> 被拦；
+       · object-src 'none' ⇒ 插件/内嵌对象被禁。
+     ⚠️ source list 里带 file: —— 因为本应用**双击以 file:// 打开**，
+        而 CSP 的 'self' 在 file:// 下按 opaque origin 处理、**不匹配同目录的相对脚本**
+        （bank-ext.js / templates-book.js 会被拦 ⇒ 白屏）。故 file: 必须显式列出。
+     ⚠️ 不写 frame-ancestors —— meta 形式的 CSP 不支持该指令，会产生控制台报错。 -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self' 'unsafe-inline' data: file:; script-src 'self' 'unsafe-inline' data: file:; style-src 'self' 'unsafe-inline' data: file:; img-src 'self' data: file:; font-src 'self' data: file:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>时习</title>
+<style>@@STYLES@@</style>
+</head>
+<body>
+<div id="app-root">
+  <!-- Header -->
+  <!-- v4.0.14：预置两行**空结构**（占位）——
+       根因（实测，CLS 归因见 CHANGELOG v4.0.14）：模板里 header 原是空的 ⇒ 浏览器先画出
+       「空 header（21px）+ 空内容区」的第一帧；JS 跑完 renderHeader() 后 header 变成 102px
+       ⇒ 整个内容区被**下移 80px** ⇒ MAIN#app-main 单次 layout shift 0.0854（80/915 = 0.0874）
+       ⇒ 这就是 CLS 的主因（占 0.088 的 97%）。
+       预置两行 + CSS min-height（见 02-app-shell.css）⇒ 首帧高度即最终高度 ⇒ **零位移**；
+       且内容是**填进**已有的占位 div（不是替换它）⇒ 填入过程不产生位移。
+       ⚠️ renderHeader() 用 root.innerHTML 整块替换 ⇒ 最终 DOM 与改动前**逐字一致**。 -->
+  <header class="app-header" id="app-header">
+    <div class="course-tabs"></div>
+    <div class="stats-bar"></div>
+  </header>
+  <!-- Main -->
+  <main class="app-main" id="app-main"></main>
+  <!-- Tab Bar -->
+  <nav class="app-tabbar" id="app-tabbar"></nav>
+</div>
+
+<!-- 扩展题库（自动生成：从真题文件解析） -->
+<script src="bank-ext.js"></script>
+<script src="templates-book.js"></script>
+<!-- shixi-core 内核（阶段 5：FSRS 排程 + 到期钳制 + 可注入时钟；纯函数、零依赖、与服务端同源） -->
+
+<script>@@SCRIPTS@@</script>
+</body>
+</html>

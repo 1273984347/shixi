@@ -1,0 +1,148 @@
+/* ========== App Shell ========== */
+#app-root {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  height: 100dvh;   /* iOS Safari 地址栏使 100vh 高于可视区，底部 tabbar 被裁切；dvh 优先，旧 WebView 回退上一行 */
+  max-width: 520px;
+  margin: 0 auto;
+  background: var(--theme-bg);
+  position: relative;
+  overflow: hidden;
+  box-shadow: var(--shadow-lg);
+}
+
+.app-header {
+  flex-shrink: 0;
+  background: var(--theme-bg);
+  border-bottom: 1px solid var(--theme-border);
+  padding: 12px 16px 8px;
+  z-index: 10;
+}
+.course-tabs {
+  display: flex;
+  gap: 4px;
+  margin-bottom: 6px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  /* v3.102.0（B1）：横向滚动容器溢出**无任何提示** ⇒ 右缘渐隐，提示「右边还有内容可滑」。
+     实测 420px 视口下溢出 20px（第 6 个科目 tab 被切一半）。
+     ⚠️ mask 不影响 hit-test（淡出的区域仍可点）⇒ 它只是视觉提示。
+     ⚠️ @media print 里必须关掉（见 04-views-profile.css 的 print 覆写）。 */
+  -webkit-mask-image: linear-gradient(90deg, #000 0, #000 calc(100% - 12px), transparent 100%);
+  mask-image: linear-gradient(90deg, #000 0, #000 calc(100% - 12px), transparent 100%);
+}
+.course-tabs::-webkit-scrollbar { display: none; }
+/* v4.0.14：首帧占位高度 —— 与「有内容时」逐项精确相等（推导见 CHANGELOG v4.0.14）：
+     .course-tab 竖向 padding 13+13=26px 固定；内容行高实测 = 20px × fz（body line-height 1.5
+     × 14px × fz，取整后 20×fz）⇒ .course-tabs 高 = 26 + 20×fz（fz1: 46 / fz1.3: 52 ✓）。
+     ⚠️ 这些值依赖当前 padding 与行高 ⇒ 改这两处 CSS 时必须同步复核（守卫 A3 会判红）。 */
+.course-tabs { min-height: calc(26px + 20px * var(--fz, 1)); }
+/* 会话进行中课程条置灰不可点（v3.21.0）：答题中切课程只会改高亮不动视图（高亮说谎），
+   直接禁用反馈，布局高度不变 */
+.course-tabs.session-dim { opacity: .45; pointer-events: none; }
+.course-tab {
+  /* v3.21.0：8px→13px，高度 35→45px 达 44px 触控线（三科切换是高频操作） */
+  padding: 13px 14px;
+  border-radius: 20px;
+  font-weight: 600;
+  font-size: calc(14px*var(--fz,1));
+  color: var(--theme-text-secondary);
+  background: var(--theme-surface);
+  white-space: nowrap;
+  transition: all .2s;
+}
+/* v3.111.0：窄屏 5 个科目 tab 放不下（390px 视口实测溢出 43px ⇒ 第 5 个「艺概」被切一半，
+   需横向滑动才能看到）⇒ 收窄**横向** padding + 缩插画图标，让 5 科在窄屏一屏可见。
+   ⚠ 竖向 padding 13px 不动 ⇒ 触控高度仍 ≥44px（v3.21.0 的 44px 触控线铁律）。
+   ⚠ .course-icon 定义在 01-design-system.css，本文件在其之后 ⇒ 这里能覆盖。 */
+@media (max-width: 640px) {
+  .course-tab { padding: 13px 9px; }
+  /* ⚠ 限定在 .course-tab 内：视图大标题的图标字号更大（1em 基准不同），跟着缩会视觉退化。 */
+  .course-tab .course-icon { width: .95em; height: .95em; margin-right: 3px; }
+}
+/* v3.111.0：极窄屏（320px 级）5 个 tab 仍放不下（实测溢出 39px）⇒ 再收一档：
+   横向 padding 9→6px、图标 .95→.85em。
+   ⚠ 竖向 padding 13px 与触控高度不动（44px 触控线铁律）。 */
+@media (max-width: 380px) {
+  .course-tab { padding: 13px 6px; }
+  .course-tab .course-icon { width: .85em; height: .85em; margin-right: 2px; }
+}
+.course-tab.active {
+  background: var(--theme-primary-deep);   /* v3.63.0 V1：白字压深绿 5.2:1（原压 #58cc02 仅 2.1:1） */
+  color: #fff;
+  box-shadow: 0 2px 8px rgba(var(--theme-primary-rgb),.3);
+}
+.stats-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: calc(14px*var(--fz,1));
+  padding: 4px 0;
+}
+/* v4.3.0（P1-1）：宽屏下 HUD 三段（0 XP / 连续 N 天 / 距考 N 天）被 space-between
+   拉到左右两端、中间那段孤立 ⇒ 读起来断裂（实测桌面 1280px）。
+   ⇒ 宽屏（≥560px）改为**左对齐聚拢**，三段相邻成组；窄屏仍保持 space-between（三段平分更易读）。 */
+@media (min-width: 560px) {
+  .stats-bar { justify-content: flex-start; gap: 24px; }
+}
+.stat-item {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-weight: 600;
+}
+/* v4.0.14：同上（border-box ⇒ min-height 含 padding）⇒ 元素高 = 4+4 + 20×fz + 1
+   （fz1: 29 / fz1.3: 35 ✓，与实测逐项相等）。 */
+.stats-bar { min-height: calc(9px + 20px * var(--fz, 1)); }
+.xp { color: var(--theme-warning-deep); }
+.streak { color: var(--theme-warning-deep); }
+
+.app-main {
+  flex: 1;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  /* 底栏高度随字号缩放（fz=1 时 68px，fz=1.3 时 80px），留白必须 > 最大档；
+     曾写死 70px，fz=1.3 下 fe-stage 滚到底按钮底部 10px 被压在底栏后（v3.20.3）。
+     v3.29.0：会话中底栏隐藏，.in-session 把 padding 归零（syncTabbar 切换）——
+     会话 sticky 槽位贴真实底缘，死区空带消失 */
+  padding-bottom: calc(88px + env(safe-area-inset-bottom, 0px));
+}
+.app-main.in-session { padding-bottom: 0; }
+
+.app-tabbar {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  display: flex;
+  background: var(--theme-bg);
+  border-top: 1px solid var(--theme-border);
+  padding: 8px 0 calc(env(safe-area-inset-bottom, 8px));
+  /* v4.0.15：预留底栏高度 —— 消除「字体就绪后底栏变高 3px ⇒ 顶边上移」的位移。
+     推导（实测逐项吻合）：tab-item = 12(padding) + 2(gap) + 32×fz(emoji 图标行高) + 17×fz(label 行高)
+     = 14 + 49×fz；app-tabbar = 8(padT) + 1(border) + item + safe-area = 23 + 49×fz + safe-area
+     （fz1 → 72 ✓ / fz1.3 → 86.7≈86 ✓）。
+     ⚠️ safe-area 必须与上面的 padding-bottom **同口径**（同 fallback 值）⇒ 首帧 fallback 字体下
+     底栏 69px 被撑到 72px（顶边恒定 y=843）⇒ 字体替换后仍是 72px ⇒ **零位移**。
+     ⚠️ 改了 .tab-item 的 padding / 图标字号 / label 字号时必须同步复核本值（守卫 A3 会判红）。 */
+  min-height: calc(23px + 49px * var(--fz, 1) + env(safe-area-inset-bottom, 8px));
+  z-index: 20;
+  max-width: 520px;
+  margin: 0 auto;
+}
+.tab-item {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding: 6px 0;
+  /* v3.21.0：text-light(#a3a3a3) 对比度仅 2.7:1，未激活态改 text-secondary(#717171) 过 WCAG AA */
+  color: var(--theme-text-secondary);
+  font-size: calc(12px*var(--fz,1));
+  font-weight: 600;
+  transition: color .2s;
+}
+.tab-item.active { color: var(--theme-primary-deep-text); }
+.tab-icon { font-size: calc(22px*var(--fz,1)); }

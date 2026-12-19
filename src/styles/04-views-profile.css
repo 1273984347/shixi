@@ -1,0 +1,1603 @@
+/* ========== 科目封面网格（v4.1.0 · E 档）============
+   7 张 1:1 学科封面（assets/cards/light/*.jpg，512×512），底部 25% 是底图自带的纯净文字带
+   ⇒ 科目名叠在 .course-cover__cap 上不会压住插画（实测该带饱和像素 0.00%、强边缘 0.00%）。
+   ⚠️ 网格列数走 auto-fill + minmax ⇒ 窄屏自动降到 2 列，不横向溢出。
+   ⚠️ 封面图 object-fit: cover + 圆角裁切：卡片圆角与图圆角一致，视觉成一体。 */
+.course-cover-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  gap: 12px;
+}
+.course-cover {
+  position: relative;
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 1px solid var(--theme-border);
+  border-radius: var(--radius-md);
+  background: var(--theme-surface);
+  overflow: hidden;
+  cursor: pointer;
+  text-align: left;
+  transition: transform .12s, box-shadow .12s, border-color .12s;
+}
+.course-cover:active { transform: scale(.98); }
+.course-cover:focus-visible {
+  outline: 2px solid var(--theme-primary);
+  outline-offset: 2px;
+}
+.course-cover__img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+  object-fit: cover;
+}
+/* 底部文字层：盖在底图自带的纯净文字带上（半透明浅底 ⇒ 浅色底图上的字也读得清） */
+.course-cover__cap {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 10px 10px 8px;
+  background: linear-gradient(to top, rgba(251,253,248,.94) 0%, rgba(251,253,248,.82) 62%, rgba(251,253,248,0) 100%);
+}
+.course-cover__cap b {
+  font-size: calc(14px*var(--fz,1));
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--theme-text);
+}
+.course-cover__cap span {
+  font-size: calc(11px*var(--fz,1));
+  line-height: 1.25;
+  color: var(--theme-text-secondary);
+  /* ⚠️ v4.1.0：科目全称长度差异极大（习概 = 「新时代中国特色社会主义思想概论」18 字，
+     最短的「艺术概论」只有 4 字）⇒ 不限行则习概折两行、该卡片比同排高一截 ⇒ 网格参差。
+     ⇒ 限一行 + 省略号：卡片高度统一，完整名称仍可读（aria-label 里是全称）。 */
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+/* 当前科目：主题色描边 + 轻微高亮 */
+.course-cover.is-current {
+  border-color: var(--theme-primary);
+  box-shadow: 0 0 0 2px rgba(var(--theme-primary-rgb), .35);
+}
+/* ⚠️ 深色模式：底图是浅色静态图，文字层若沿用浅底会刺眼 ⇒ 改用深色半透明底 + 亮色文字。
+   与 Hero 深色处理同思路（素材层是浅底，界面层负责压暗）。 */
+html.dark .course-cover__cap {
+  background: linear-gradient(to top, rgba(22,28,18,.94) 0%, rgba(22,28,18,.82) 62%, rgba(22,28,18,0) 100%);
+}
+html.dark .course-cover__cap b { color: #eef4e6; }
+html.dark .course-cover__cap span { color: #b9c9a6; }
+
+/* ========== 个人视图 ========== */
+.profile-header {
+  text-align: center;
+  padding: 24px 16px 16px;
+}
+.profile-avatar {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  background: var(--theme-primary);
+  color: #fff;
+  font-size: calc(40px*var(--fz,1));
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 10px;
+}
+.profile-name {
+  font-size: calc(20px*var(--fz,1));
+  font-weight: 800;
+  margin: 4px 0;
+}
+.profile-level {
+  font-size: calc(14px*var(--fz,1));
+  color: var(--theme-text-secondary);
+}
+.profile-xp-bar {
+  width: 80%;
+  max-width: 280px;
+  height: 10px;
+  background: var(--theme-surface);
+  border-radius: 5px;
+  margin: 12px auto 0;
+  overflow: hidden;
+}
+.profile-xp-fill {
+  height: 100%;
+  background: var(--theme-warning);
+  border-radius: 5px;
+}
+
+.profile-section {
+  padding: 16px;
+  /* v3.21.0 锚点导航：跳转目标滚到 sticky 导航条下方，不被盖住 */
+  scroll-margin-top: calc(68px*var(--fz,1));
+}
+/* 个人页锚点导航（v3.21.0 新语义区块，pn- 前缀，勿复用既有选择器）：
+   个人页十余区块单页平铺，低频区（备份/考期）要滚很久——sticky 芯片条一跳直达 */
+.profile-nav {
+  position: sticky;
+  top: 0;
+  z-index: 6;
+  display: flex;
+  gap: 6px;
+  overflow-x: auto;
+  padding: 10px 16px;
+  /* v3.102.0（B1）：同 .course-tabs —— 溢出**无提示**。本容器溢出最重：
+     实测 scrollW 739 / clientW 420 ⇒ **76% 的锚点在屏外**（报告/任务等入口看不见）。
+     右缘渐隐 20px（比 tab 行宽：这里溢出量大、需要更强的提示）。
+     ⚠️ mask 只创建层叠上下文、**不创建包含块** ⇒ sticky 仍相对滚动容器，钉顶不受影响。 */
+  -webkit-mask-image: linear-gradient(90deg, #000 0, #000 calc(100% - 20px), transparent 100%);
+  mask-image: linear-gradient(90deg, #000 0, #000 calc(100% - 20px), transparent 100%);
+  background: var(--theme-bg);
+  border-bottom: 1px solid var(--theme-border);
+  scrollbar-width: none;
+}
+.profile-nav::-webkit-scrollbar { display: none; }
+/* v4.3.0（P2-3）：溢出**可视提示** ——
+ * ⚠️ 旧形态只有 mask 右缘渐隐 ⇒ ① 渐隐在**滚动到末尾时消失**（用户看不出还有内容）
+ *   ② 渐隐本身太弱（20px，浅色底上几乎不可见）⇒ 实测手机端「报告」后被裁切却无任何提示。
+ * ⇒ 改：容器加 .can-scroll-right / .can-scroll-left 类，由 JS 按 scrollWidth/clientWidth 实时切换
+ *   ⇒ 右缘加**实心箭头徽标**（不随滚动消失），左缘同理 ⇒ 用户一眼知道还有更多锚点。 */
+.profile-nav { position: relative; }
+.profile-nav::after,
+.profile-nav::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 26px;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity .18s ease;
+  z-index: 1;
+}
+.profile-nav::after {
+  right: 0;
+  background: linear-gradient(90deg, rgba(0,0,0,0) 0%, var(--theme-bg) 72%);
+}
+.profile-nav::before {
+  left: 0;
+  background: linear-gradient(270deg, rgba(0,0,0,0) 0%, var(--theme-bg) 72%);
+}
+.profile-nav.can-scroll-right::after { opacity: 1; }
+.profile-nav.can-scroll-left::before { opacity: 1; }
+.pn-chip {
+  flex: 0 0 auto;
+  padding: 11px 14px;
+  border-radius: 18px;
+  background: var(--theme-surface);
+  border: 1px solid var(--theme-border);
+  font-size: calc(12px*var(--fz,1));
+  font-weight: 600;
+  color: var(--theme-text-secondary);
+  white-space: nowrap;
+  position: relative;   /* v3.63.0 V3：供 ::before 扩命中区锚定 */
+}
+/* v3.63.0 V3：≈40px 高的锚点芯片垂直扩命中区到 48px（视觉不变；水平不扩，避免吃进相邻芯片的点击区） */
+.pn-chip::before { content: ""; position: absolute; top: -4px; bottom: -4px; left: 0; right: 0; }
+.profile-section-title {
+  font-size: calc(15px*var(--fz,1));
+  font-weight: 800;
+  margin: 0 0 12px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.achievements-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+}
+.achievement {
+  text-align: center;
+  padding: 12px 4px;
+  border-radius: var(--radius-md);
+  background: var(--theme-surface);
+}
+.achievement.locked { opacity: .4; filter: grayscale(1); }
+.achievement-emoji { font-size: calc(28px*var(--fz,1)); }
+.achievement-name {
+  font-size: calc(12px*var(--fz,1));
+  font-weight: 600;
+  margin-top: 4px;
+  color: var(--theme-text-secondary);
+  line-height: 1.3;
+}
+
+.daily-tasks {
+  background: var(--theme-surface);
+  border: 1px solid var(--theme-border);   /* v3.65.0 V6：卡片两派统一 */
+  border-radius: var(--radius-md);
+  padding: 14px;
+}
+.task-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--theme-border);
+}
+.task-item:last-child { border-bottom: none; }
+.task-check {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  border: 2px solid var(--theme-text-light);
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: calc(14px*var(--fz,1));
+  color: transparent;
+}
+.task-item.done .task-check {
+  background: var(--theme-primary-cta);
+  border-color: var(--theme-primary-cta);
+  color: #fff;
+}
+.task-content { flex: 1; }
+.task-text {
+  font-size: calc(14px*var(--fz,1));
+  font-weight: 600;
+  color: var(--theme-text);
+}
+.task-reward {
+  font-size: calc(12px*var(--fz,1));
+  color: var(--theme-text-secondary);
+}
+
+.theme-switcher {
+  display: flex;
+  gap: 8px;
+}
+.theme-opt, .fs-opt, .rep-opt {   /* v3.20.1 Q6：三组控件原共用 .theme-btn，按类名契约解耦，样式保持一致 */
+  flex: 1;
+  padding: 12px;
+  border-radius: var(--radius-md);
+  border: 2px solid var(--theme-border);
+  background: var(--theme-bg);
+  font-weight: 600;
+  font-size: calc(14px*var(--fz,1));
+}
+.theme-opt.active, .fs-opt.active, .rep-opt.active {
+  border-color: var(--theme-primary);
+  background: var(--theme-surface);
+}
+
+.import-section {
+  background: var(--theme-surface);
+  border: 1px solid var(--theme-border);   /* v3.65.0 V6：卡片两派统一 */
+  border-radius: var(--radius-md);
+  padding: 16px;
+}
+.import-drop {
+  border: 2px dashed var(--theme-border);
+  border-radius: var(--radius-md);
+  padding: 24px;
+  text-align: center;
+  font-size: calc(14px*var(--fz,1));
+  color: var(--theme-text-secondary);
+  cursor: pointer;
+  transition: border-color .2s;
+}
+.import-drop:active { border-color: var(--theme-primary); color: var(--theme-primary); }
+/* v3.66.0 V8/I11：解析 busy 态——同步解析冻结期给解释+防重入；置灰原因可见行；失败样例块 */
+.import-drop.busy { opacity: .55; pointer-events: none; border-color: var(--theme-primary); }
+.busy-dots { animation: busyPulse 1.1s ease-in-out infinite; }
+@keyframes busyPulse { 50% { opacity: .35; } }
+.btn-why { font-size: calc(12px*var(--fz,1)); color: var(--theme-text-secondary); padding: 8px 16px 2px; }
+.import-sample { background: var(--theme-surface); border: 1px solid var(--theme-border); border-radius: var(--radius-sm); padding: 10px 12px; margin: 8px 0; font-size: calc(14px*var(--fz,1)); line-height: 1.9; white-space: pre-wrap; text-align: left; }
+
+/* ========== Toast ========== */
+.toast {
+  position: fixed;
+  /* v3.63.0 V2：移动端从正中央改顶部槽位——居中黑块盖住用户正在看的内容（错题本空态文案/
+     背卡牌面/学情图例/个人页风险区多场景实拍命中）；桌面右上角覆盖保留（≥900px 块）。
+     原 popIn 关键帧把 translate(-50%,-50%) 烘进动画，桌面覆盖 transform:none 后动画期间
+     仍在中央闪现再跳右上角——toastIn 一并修掉 */
+  top: calc(env(safe-area-inset-top, 0px) + 14px);
+  left: 50%;
+  transform: translateX(-50%);
+  background: rgba(0,0,0,.85);
+  color: #fff;
+  padding: 12px 18px;
+  border-radius: var(--radius-md);
+  font-weight: 600;
+  font-size: calc(15px*var(--fz,1));
+  z-index: 200;
+  animation: toastIn .2s;
+  max-width: 320px;
+  text-align: center;
+  line-height: 1.4;
+}
+
+/* ========== 动画 ========== */
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-8px); }
+  40% { transform: translateX(8px); }
+  60% { transform: translateX(-6px); }
+  80% { transform: translateX(6px); }
+}
+@keyframes bounce {
+  0%, 100% { transform: scale(1); }
+  40% { transform: scale(1.06); }
+}
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes slideUp {
+  from { transform: translateY(100%); }
+  to { transform: translateY(0); }
+}
+@keyframes starPop {
+  0% { transform: scale(0); }
+  60% { transform: scale(1.3); }
+  100% { transform: scale(1); }
+}
+@keyframes toastIn {
+  from { opacity: 0; transform: translateX(-50%) translateY(-8px); }
+  to { opacity: 1; transform: translateX(-50%) translateY(0); }
+}
+
+/* ========== 通用 ========== */
+/* v3.65.0 V6：.empty-state 旧定义（含 .empty-state-emoji/.empty-state-text 变体）删除——
+   与 1783 行现行定义重复（实际使用 .empty-icon/.empty-title/.empty-desc），emoji/text 变体零引用 */
+.hidden { display: none !important; }
+
+/* ========== 功能入口行（错题本/冲刺/考点） ========== */
+.feature-row {
+  display: flex;
+  gap: 8px;
+  padding: 0 16px 10px;
+}
+.feature-chip {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  padding: 9px 4px;
+  border-radius: var(--radius-sm);
+  background: var(--theme-surface);
+  border: 1px solid var(--theme-border);
+  font-size: calc(14px*var(--fz,1));
+  font-weight: 600;
+  color: var(--theme-text-secondary);
+  transition: all .15s;
+}
+.feature-chip:active { transform: scale(.96); background: var(--theme-surface-2); }
+/* v3.102.0（B2）：首页**横幅式**功能 chip（🎓 整卷模考 / ▶️ 今日计划 —— 首页最大的两个入口）
+   实测高 39px < 44px 触控线 ⇒ 照项目既有惯例（.exam-exit::before 负 inset 扩命中区，视觉零变化）补齐。
+   ⚠️ 只命中「**非网格容器**」里的横幅 chip：网格内那 6 个小 chip 是双行文本、自然长到 52px，
+      而横幅 chip 靠选择器无法与它区分（同一 .feature-chip 类，差异只来自 chip-sub 是否换行）
+      ⇒ 用父容器 .feature-row:not(.feature-grid) 精确命中。
+   ⚠️ 扩区不与相邻元素重叠：横幅上下相邻的「.feature-row」实测间距 10px，两侧各扩 3px 仍余 4px；
+      左右是页面 16px 内边距 ⇒ 安全。 */
+/* ⚠️ z-index:1 是**必需**的：下一个 .feature-row 是 DOM 靠后的兄弟元素 ⇒ 绘制在上，
+   会盖住本 chip 的**下扩区**（实测 elementFromPoint 落在容器而非 chip）⇒
+   提层后 ::before 的四个方向才都真正可命中。z-index 相对很低，不影响 tabbar(sticky) 等高层。 */
+.feature-row:not(.feature-grid) > .feature-chip { position: relative; z-index: 1; }
+.feature-row:not(.feature-grid) > .feature-chip::before {
+  content: "";
+  position: absolute;
+  /* ⚠️ **只向上扩**（实测 elementFromPoint 定论）：
+     ① 下一个 .feature-row 是 DOM 靠后的兄弟 ⇒ 绘制在上 ⇒ 盖住本 chip 的**下扩区**
+        （探测点落在容器而非 chip）⇒ 向下扩**无效**；
+     ② 横向扩区同理落在容器外 ⇒ 无效；
+     ③ 而下方那个兄弟（今日计划横幅）**本身就是可点的** ⇒ 向下扩还会与它**争抢**这 3px，
+        扩了反而误触 ⇒ 向下扩本就**不该**做。
+     ⇒ 只向上扩 6px ⇒ 有效命中高度 ≈ 39 + 6 = 45px（≥44px 触控线），视觉零变化。
+     ⚠️ 上方净空实测 ≥10px（网格行底 546 → 横幅顶 614；两横幅间距 10px）⇒ 不与任何元素重叠。 */
+  top: -6px;
+  left: 0;
+  right: 0;
+  /* ⚠️ bottom 必须给值：absolute 元素只设 top 时高度由**内容**决定，
+     而 ::before 内容为空 ⇒ 高度 0 ⇒ **扩区根本没有面积**（首版踩过，探测点全落在容器上）。
+     bottom:0 ⇒ 盒子底贴 padding box 底 ⇒ 只向上扩，不向下争抢。 */
+  bottom: 0;
+}
+/* 认知筛选行（v3.56.0 工作包 B，消费点①）：错题本练习前按认知类型过滤队列——
+   新语义区块新类名（.kind-filter/.kf-opt，不复用 .feature-chip——类名是选择器契约） */
+.kind-filter {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0 16px 10px;
+  flex-wrap: wrap;
+}
+.kf-label {
+  font-size: calc(12px*var(--fz,1));
+  color: var(--theme-text-secondary);
+}
+.kf-opt {
+  /* v3.63.0 V3：6px→14px，实测高度 ≈28→44px 达触控线（错题本筛选是高频操作） */
+  padding: 14px 16px;
+  border-radius: 999px;
+  background: var(--theme-surface);
+  border: 1px solid var(--theme-border);
+  font-size: calc(12px*var(--fz,1));
+  font-weight: 600;
+  color: var(--theme-text-secondary);
+  transition: all .15s;
+}
+.kf-opt.active {
+  background: var(--theme-primary-deep);   /* v3.63.0 V1：白字压 deep 5.2:1（原压 #58cc02 2.1:1） */
+  border-color: var(--theme-primary-deep);
+  color: #fff;
+}
+.kf-note {
+  font-size: calc(12px*var(--fz,1));
+  color: var(--theme-text-secondary);   /* v3.63.0 V1：说明文字 #a3a3a3 2.5:1 → #717171 4.6:1 */
+}
+.exam-exit {
+  font-size: calc(12px*var(--fz,1));
+  font-weight: 600;
+  color: var(--theme-text-secondary);
+  background: var(--theme-surface);
+  border: 1px solid var(--theme-border);
+  border-radius: var(--radius-sm);   /* v3.65.0 V6：10px 游离簇收敛（原 14 处最大游离簇） */
+  padding: 2px 8px;
+  /* v3.21.0：视觉保持紧凑，::before 把 55×22 的命中区扩到 ≈75×46（44px 触控线）。
+     它是会话唯一逃生口（✕退出/✕交卷），命中难度过高曾是 P1 触控问题 */
+  position: relative;
+}
+.exam-exit::before {
+  content: "";
+  position: absolute;
+  top: -12px; right: -10px; bottom: -12px; left: -10px;
+}
+
+/* ========== 高频考点速记 ========== */
+.keypoint-card {
+  margin: 0 16px 12px;
+  background: var(--theme-surface-2);
+  border: 1px solid var(--theme-border);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+}
+.keypoint-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 14px;
+  background: var(--theme-surface);
+}
+.keypoint-emoji { font-size: calc(20px*var(--fz,1)); }
+.keypoint-name { flex: 1; font-weight: 700; font-size: calc(15px*var(--fz,1)); }
+.keypoint-freq {
+  font-size: calc(12px*var(--fz,1));
+  font-weight: 600;
+  color: var(--theme-warning-deep);   /* v3.63.0 V1：橙 tint 上亮橙 2.0:1 → deep 4.6:1 */
+  background: rgba(var(--theme-warning-rgb),.1);   /* v3.65.0 V7 收敛 */
+  padding: 3px 8px;
+  border-radius: var(--radius-sm);   /* v3.65.0 V6：10px 游离簇收敛（原 14 处最大游离簇） */
+  white-space: nowrap;
+}
+.keypoint-list {
+  margin: 0;
+  padding: 10px 14px 12px 30px;
+  font-size: calc(14px*var(--fz,1));
+  line-height: 1.8;
+  color: var(--theme-text);
+}
+.keypoint-list li + li { margin-top: 4px; }
+
+/* ========== 冲刺模式错题回顾 ========== */
+.exam-review { padding: 0 16px; text-align: left; }
+.exam-review-title {
+  font-size: calc(14px*var(--fz,1));
+  font-weight: 700;
+  color: var(--theme-text-secondary);
+  margin: 8px 0 6px;
+}
+.exam-review-item {
+  border: 1px solid var(--theme-border);
+  border-radius: var(--radius-sm);
+  padding: 10px 12px;
+  margin-bottom: 8px;
+  background: var(--theme-surface);
+}
+.exam-review-stem { font-size: calc(14px*var(--fz,1)); font-weight: 600; line-height: 1.5; }
+.exam-review-ans { font-size: calc(12px*var(--fz,1)); color: var(--theme-text-secondary); margin-top: 4px; }
+.exam-review-hint {
+  font-size: calc(12px*var(--fz,1));
+  color: var(--theme-text-secondary);
+  margin-top: 4px;
+  line-height: 1.5;
+}
+
+/* ===== 整卷模考 · 主观题自评（v3.11.0 新语义区块，fe- 前缀类名，勿复用既有选择器） ===== */
+.fe-stage { display: flex; flex-direction: column; gap: 12px; }
+.fe-qnum {
+  font-size: calc(12px*var(--fz,1));
+  color: var(--theme-text-secondary);
+  font-weight: 600;
+}
+.fe-stem {
+  font-size: calc(16px*var(--fz,1));
+  font-weight: 600;
+  line-height: 1.55;
+  padding: 14px 16px;
+  background: var(--theme-surface);
+  border-radius: var(--radius-md);   /* v3.103.0（C4）：圆角 14px 孤儿档 → --radius-md(12px) */
+}
+.fe-answer {
+  font-size: calc(14px*var(--fz,1));
+  line-height: 1.65;
+  white-space: pre-wrap;
+  color: var(--theme-text);
+  background: var(--theme-surface);
+  border-radius: 12px;
+  padding: 12px 14px;
+  max-height: 40vh;
+  overflow-y: auto;
+}
+.fe-kws { font-size: calc(12px*var(--fz,1)); color: var(--theme-text-secondary); line-height: 1.8; }
+.fe-kw {
+  display: inline-block;
+  padding: 1px 8px;
+  margin: 0 4px 2px 0;
+  border-radius: 999px;
+  background: var(--theme-bg);
+  border: 1px solid var(--theme-border);
+}
+.fe-score-row { display: flex; flex-wrap: wrap; gap: 6px; }
+.fe-score-btn {
+  min-width: 44px;
+  padding: 12px 0;
+  border-radius: var(--radius-sm);   /* v3.65.0 V6：10px 游离簇收敛（原 14 处最大游离簇） */
+  border: 1.5px solid var(--theme-border);
+  background: var(--theme-surface);
+  color: var(--theme-text);
+  font-size: calc(14px*var(--fz,1));
+  font-weight: 600;
+}
+.fe-score-btn.on {
+  background: var(--theme-primary-cta);
+  border-color: var(--theme-primary-cta);
+  color: #fff;
+}
+.fe-report { display: flex; flex-direction: column; gap: 6px; margin-top: 4px; }
+.fe-report-title {
+  font-size: calc(12px*var(--fz,1));
+  font-weight: 700;
+  color: var(--theme-text-secondary);
+}
+.fe-report-item {
+  font-size: calc(14px*var(--fz,1));
+  background: var(--theme-bg);
+  border-radius: var(--radius-sm);   /* v3.65.0 V6：10px 游离簇收敛（原 14 处最大游离簇） */
+  padding: 8px 10px;
+}
+.fe-report-item summary { cursor: pointer; line-height: 1.5; }
+.fe-selfcheck { display: flex; flex-direction: column; gap: 8px; }
+.fe-check-input {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 10px;
+  border: 2px solid var(--theme-border);
+  border-radius: var(--radius-sm);   /* v3.65.0 V6：10px 游离簇收敛（原 14 处最大游离簇） */
+  background: var(--theme-surface);
+  color: var(--theme-text);
+  font-size: calc(14px*var(--fz,1));
+  resize: vertical;
+}
+.fe-check-result {
+  font-size: calc(12px*var(--fz,1));
+  line-height: 1.7;
+  background: var(--theme-bg);
+  border-radius: var(--radius-sm);   /* v3.65.0 V6：10px 游离簇收敛（原 14 处最大游离簇） */
+  padding: 8px 10px;
+}
+
+/* ========== 存疑标记 + 三科过线风险卡（v3.12.0 新语义区块，flag-/rk- 前缀，勿复用既有选择器） ========== */
+.quiz-flag-btn {
+  margin-top: 8px;
+  /* v3.63.0 V3：10px→12px，实测 ≈40→44px 达触控线（反馈条内的存疑标记） */
+  padding: 12px 14px;
+  border: 2px solid var(--theme-border);
+  border-radius: var(--radius-sm);   /* v3.65.0 V6：10px 游离簇收敛（原 14 处最大游离簇） */
+  background: var(--theme-surface);
+  color: var(--theme-text-secondary);
+  font-size: calc(12px*var(--fz,1));
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+.quiz-flag-btn svg { width: 14px; height: 14px; display: block; }
+.quiz-flag-btn.flagged { border-color: var(--theme-warning); color: var(--theme-warning-deep); }   /* v3.63.0 V1 */
+.review-flag-btn {
+  margin-top: 6px;
+  padding: 4px 10px;
+  border: 1px solid var(--theme-border);
+  border-radius: 8px;
+  background: transparent;
+  color: var(--theme-text-secondary);
+  font-size: calc(12px*var(--fz,1));
+  position: relative;
+}
+.review-flag-btn::before {
+  content: "";
+  position: absolute;
+  top: -14px; right: -10px; bottom: -14px; left: -10px;
+}
+.review-flag-btn:active { transform: scale(.96); }
+.flag-list { display: flex; flex-direction: column; gap: 6px; margin-top: 8px; }
+.flag-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  align-items: baseline;
+  font-size: calc(12px*var(--fz,1));
+  background: var(--theme-bg);
+  border-radius: 8px;
+  padding: 6px 10px;
+}
+.flag-date { color: var(--theme-text-secondary); font-size: calc(12px*var(--fz,1)); white-space: nowrap; }
+.rk-board { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+@media (max-width: 380px) { .rk-board { grid-template-columns: 1fr; } }
+.rk-row {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  background: var(--theme-bg);
+  /* v3.111.0（D2）：**行级科目作用域** —— .rk-row 挂 data-theme（该行的科目），
+     行内 --theme-primary 即该科目的色 ⇒ 左缘色条 + 科目名用科目色。
+     一张风险板里 5 科并排 ⇒ 主题色真正进入内容层，不再只有顶栏 tab 有色。 */
+  border-left: 3px solid var(--theme-primary);
+  border-radius: var(--radius-sm);   /* v3.65.0 V6：10px 游离簇收敛（原 14 处最大游离簇） */
+  padding: 10px;
+}
+.rk-head { display: flex; justify-content: space-between; align-items: center; }
+.rk-name { font-size: calc(12px*var(--fz,1)); font-weight: 700; color: var(--theme-primary-deep-text, var(--theme-primary-deep)); }   /* v3.111.0：科目名用该科目色 */
+.rk-badge { font-size: calc(12px*var(--fz,1)); }
+.rk-score { font-size: calc(22px*var(--fz,1)); font-weight: 800; line-height: 1.2; }
+.rk-fused { font-size: calc(10px*var(--fz,1)); color: var(--theme-text-secondary); font-weight: 400; margin-left: 2px; }   /* v3.103.0：同 .rk-sub，卡片内微型标注保留 10px */
+/* v4.2.1（P0-2）：大数字补语境 —— 原来只有裸数字 + 「高/中/低」标签，读不出 0 是什么
+   （预测分？模考分？题量？）⇒ 数字后跟「分」单位，「—」时不给单位。 */
+.rk-score-unit { font-size: calc(12px*var(--fz,1)); font-weight: 600; color: var(--theme-text-secondary); margin-left: 2px; }
+/* v4.2.1（P0-3）：「预测 0 · 全真模考 未模考」原来挤在一行 ⇒ 窄卡里断成三行且「未模考」孤字换行。
+   ⇒ 两个子项各自独立成行（flex column + 换行不拆词），彻底消除断词。 */
+.rk-sub { display: flex; flex-direction: column; gap: 1px; }
+.rk-sub-i { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+/* v3.103.0（C2 收敛的例外）：.rk-sub / .rk-fused 是**卡片内微型标注**（125px 宽的
+   风险卡里的一行说明 + 分数旁的角标）⇒ 收到 12px 后实测**断行位置改变**
+   （该处本就换行，只是断点与 10px 时不同）⇒ 这两处保留 10px（与改动前逐字一致）。
+   ⚠️ type scale 允许多一档「微型标注」；本次把 10px 从 17 处收敛到 2 处。 */
+.rk-sub { font-size: calc(10px*var(--fz,1)); color: var(--theme-text-secondary); }
+.rk-weak {
+  margin-top: 2px;
+  padding: 5px 8px;
+  border: 1px solid var(--theme-border);
+  border-radius: 8px;
+  background: transparent;
+  color: var(--theme-text);
+  font-size: calc(12px*var(--fz,1));
+  text-align: left;
+  position: relative;
+}
+.rk-weak::before {
+  content: "";
+  position: absolute;
+  top: -10px; right: -8px; bottom: -10px; left: -8px;
+}
+.rk-weak:active { transform: scale(.96); }
+
+/* ========== 今日计划（v3.13.0 新语义区块，tp- 前缀，勿复用既有选择器） ========== */
+.tp-plan { display: flex; flex-direction: column; gap: 10px; margin: 6px 0 10px; }
+.tp-step {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  background: var(--theme-bg);
+  border-radius: var(--radius-sm);   /* v3.65.0 V6：10px 游离簇收敛（原 14 处最大游离簇） */
+  padding: 10px;
+}
+.tp-step.tp-done { opacity: .65; }
+.tp-check { font-size: calc(16px*var(--fz,1)); font-weight: 800; min-width: 24px; text-align: center; }
+.tp-body { flex: 1; display: flex; flex-direction: column; gap: 6px; }
+.tp-title { font-size: calc(14px*var(--fz,1)); font-weight: 700; line-height: 1.5; }
+
+/* ========== 学情面板（知识点热力图） ========== */
+.stats-legend {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0 16px 10px;
+  font-size: calc(12px*var(--fz,1));
+  color: var(--theme-text-secondary);
+  flex-wrap: wrap;
+}
+/* 题面星级图例（v3.25.0）：新语义区块新类名，勿复用 .stats-legend/.heat-legend（类名是选择器契约） */
+.diff-legend {
+  padding: 0 16px 10px;
+  font-size: calc(12px*var(--fz,1));
+  color: var(--theme-text-secondary);
+  line-height: 1.7;
+}
+.stats-dot {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border-radius: 3px;
+  margin-left: 6px;
+}
+.stats-dot.lv-bad { background: var(--theme-error); }
+.stats-dot.lv-weak { background: var(--theme-warning); }
+.stats-dot.lv-mid { background: var(--theme-star-gold); }
+.stats-dot.lv-good { background: var(--theme-success); }
+.stats-dot.lv-none { background: var(--theme-border); }
+.stats-due {
+  margin: 0 16px 10px;
+  padding: 9px 12px;
+  border-radius: var(--radius-sm);
+  background: rgba(var(--theme-warning-rgb), .08);   /* v3.63.0 V1：tint 降档 .12→.08；v3.65.0 V7 收敛 */
+  color: var(--theme-warning-deep);
+  font-size: calc(12px*var(--fz,1));
+  font-weight: 600;
+}
+.stats-row {
+  margin: 0 16px 10px;
+  padding: 13px 13px;   /* v3.63.0 V3：+2px 垂直，压线触控目标加余量 */
+  background: var(--theme-surface-2);
+  border: 1px solid var(--theme-border);
+  border-left-width: 4px;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: transform .12s;
+}
+.stats-row:active { transform: scale(.98); }
+.stats-row.lv-bad { border-left-color: var(--theme-error); }
+.stats-row.lv-weak { border-left-color: var(--theme-warning); }
+.stats-row.lv-mid { border-left-color: var(--theme-star-gold); }
+.stats-row.lv-good { border-left-color: var(--theme-success); }
+.stats-row-head {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+.stats-row-emoji { font-size: calc(15px*var(--fz,1)); }
+.stats-row-name { flex: 1; font-size: calc(14px*var(--fz,1)); font-weight: 600; }
+.stats-tag {
+  font-size: calc(12px*var(--fz,1));   /* v3.63.0 V1：11→12px，等级徽章是小字重灾区 */
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: var(--radius-sm);   /* v3.65.0 V6：10px 游离簇收敛（原 14 处最大游离簇） */
+}
+/* v3.63.0 V1：全家族改 deep 深字（原 1.8–2.8:1 全不达标）；lv-mid 金字 2.6:1 无 deep 可用，
+   改走 warning-deep + warning-soft（4.7:1，同属琥珀色系） */
+.stats-tag.lv-bad { color: var(--theme-error-deep); background: rgba(var(--theme-error-rgb),.12); }   /* v3.65.0 V7 收敛 */
+.stats-tag.lv-weak { color: var(--theme-warning-deep); background: rgba(var(--theme-warning-rgb),.10); }   /* v3.65.0 V7 收敛 */
+.stats-tag.lv-mid { color: var(--theme-warning-deep); background: var(--theme-warning-soft); }
+.stats-tag.lv-good { color: var(--theme-success-deep); background: rgba(var(--theme-success-rgb),.12); }
+.stats-tag.lv-none { color: var(--theme-text-secondary); background: var(--theme-surface); }
+/* 学情面板知识点掌握度条（勿与头部 .stats-bar 同名，历史冲突会把 HUD 压成 6px） */
+.lv-bar {
+  height: 6px;
+  background: var(--theme-surface);
+  border-radius: 3px;
+  margin-top: 8px;
+  overflow: hidden;
+}
+.lv-fill { height: 100%; border-radius: 3px; }
+.lv-fill.lv-bad { background: var(--theme-error); }
+.lv-fill.lv-weak { background: var(--theme-warning); }
+.lv-fill.lv-mid { background: var(--theme-star-gold); }
+.lv-fill.lv-good { background: var(--theme-success); }
+.stats-row-meta {
+  font-size: calc(12px*var(--fz,1));
+  color: var(--theme-text-secondary);
+  margin-top: 5px;
+}
+
+/* ========== 背卡 ========== */
+.deck-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0 16px 10px;
+  padding: 13px 14px;
+  background: var(--theme-surface-2);
+  border: 1px solid var(--theme-border);
+  border-left: 3px solid var(--theme-primary);   /* v3.111.0（D2）：牌组行属于当前科目 ⇒ 直接用主题色 */
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  transition: transform .12s;
+}
+.deck-row:active { transform: scale(.98); }
+.deck-icon { font-size: calc(22px*var(--fz,1)); }
+.deck-info { flex: 1; }
+.deck-name { font-size: calc(14px*var(--fz,1)); font-weight: 700; margin: 0 0 2px; }
+.deck-meta { font-size: calc(12px*var(--fz,1)); color: var(--theme-text-secondary); margin: 0; }
+.deck-count {
+  font-size: calc(12px*var(--fz,1));
+  font-weight: 700;
+  color: var(--theme-primary-deep-text, var(--theme-primary-deep));   /* v3.63.0 V1 deep 4.8:1；v3.69.0 V9 深色走亮变体 */
+  background: rgba(var(--theme-primary-rgb), .1);
+  padding: 4px 9px;
+  border-radius: 12px;
+}
+.cards-view {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 100%;
+  padding-top: 4px;
+}
+.cards-view .card-box { flex: 1; display: flex; flex-direction: column; justify-content: center; }
+.cards-view .quiz-progress { flex: 0 0 auto; }
+.cards-view .modal-actions, .cards-view .cz-bank, .cards-view .cz-points, .cards-view .cz-result { flex: 0 0 auto; }
+/* v3.21.0：背卡「忘了/记得」「撤销/清空/跳过」同样固定槽位——长答案卡把按钮顶出
+   可视区的问题与答题页同族，sticky 钉底 + 背景分层；会话中底栏已隐藏，空间归它 */
+.cards-view .modal-actions {
+  position: sticky;
+  bottom: 0;
+  background: var(--theme-bg);
+  /* v3.29.0：bottom 8px 悬空改 0 + 自带 padding——旧写法留下 8px 未覆盖缝，内容从缝里漏字 */
+  padding-bottom: calc(8px + env(safe-area-inset-bottom, 0px));
+  box-shadow: 0 -8px 12px -10px rgba(0,0,0,.18);
+  z-index: 5;
+}
+.card-box {
+  margin: 10px 16px;
+  min-height: 260px;
+  background: var(--theme-surface-2);
+  border: 2px solid var(--theme-primary);
+  border-radius: var(--radius-lg);
+  padding: 22px 20px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: var(--shadow-md);
+}
+.card-label {
+  font-size: calc(12px*var(--fz,1));
+  font-weight: 700;
+  letter-spacing: 1px;
+  color: var(--theme-text-secondary);   /* v3.63.0 V1 */
+  margin-bottom: 14px;
+}
+.card-front {
+  font-size: calc(19px*var(--fz,1));
+  font-weight: 700;
+  line-height: 1.6;
+}
+.card-answer {
+  font-size: calc(18px*var(--fz,1));
+  font-weight: 700;
+  line-height: 1.7;
+  color: var(--theme-primary-deep);   /* v3.63.0 V1（审计补网）：背卡答案绿字白底 1.6:1 → deep 5.2:1——这是用户要背的内容本身 */
+  margin-top: 16px;
+  padding-top: 16px;
+  border-top: 1px dashed var(--theme-border);
+}
+.card-tap {
+  margin-top: 18px;
+  font-size: calc(12px*var(--fz,1));
+  color: var(--theme-text-secondary);   /* v3.63.0 V1 */
+}
+.spell-built {
+  margin: 0 16px 8px;
+  min-height: 52px;
+  padding: 10px 12px;
+  background: var(--theme-surface);
+  border: 1px dashed var(--theme-border);
+  border-radius: var(--radius-sm);
+  font-size: calc(15px*var(--fz,1));
+  font-weight: 700;
+  line-height: 1.6;
+  text-align: center;
+}
+.spell-built.wrong { border-color: var(--theme-error); color: var(--theme-error-deep); }   /* v3.63.0 V1 */
+.spell-tiles {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 0 16px 12px;
+  justify-content: center;
+}
+.spell-tile {
+  padding: 12px 15px;
+  background: var(--theme-surface-2);
+  border: 1px solid var(--theme-border);
+  border-bottom-width: 3px;
+  border-radius: var(--radius-sm);
+  font-size: calc(15px*var(--fz,1));
+  font-weight: 600;
+}
+.spell-tile:active { transform: scale(.95); background: var(--theme-surface); }
+/* ===== display 语义类（v3.106.0）—— 必须放在**本文件末尾**（最后加载）=====
+   ⚠️ 为什么放最后：`.view-title` / `.hero__title` 在 03-views-quiz.css 里声明了 font-weight:800，
+     与 `.zk-display` **同特异性** ⇒ 后声明者胜 ⇒ 若本规则写在前面，display 标题仍按 800 取字重。
+   ⚠️ 字体是单字重 Regular + 斜体 -8° ⇒ 显式 font-weight:400（不用伪粗体，伪粗体叠斜体会糊）
+     ⇒ display 标题比 body 标题**更细**，这是该字体的真实气质，非缺陷。
+   ⚠️ **禁按字号自动切换**（否则正文里的 22px 会被误换）⇒ 只认这个类名。 */
+.zk-display {
+  font-family: var(--font-display);
+  font-weight: 400;
+}
+
+/* ===== UI 优化（NameThatUI 模式对齐）===== */
+/* 弹层按钮行：主按钮自带 width:100% 会把次按钮挤成竖条，统一等分 */
+.modal-actions .btn-primary,
+.modal-actions .btn-secondary {
+  flex: 1;
+  width: auto;
+  min-width: 0;
+  white-space: nowrap;
+}
+/* 功能芯片：五列网格，主行 + 副行，不再挤压换行 */
+.feature-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+}
+.feature-grid .feature-chip {
+  flex-direction: column;
+  gap: 2px;
+  padding: 8px 2px;
+  font-size: calc(12px*var(--fz,1));
+  white-space: nowrap;
+}
+.chip-top { display: block; font-weight: 700; }
+.chip-sub {
+  display: block;
+  font-size: calc(12px*var(--fz,1));
+  font-weight: 500;
+  color: var(--theme-text-secondary);
+}
+/* 键盘焦点环（Focus Ring）：鼠标点击不显示，Tab 导航可见 */
+button:focus-visible,
+summary:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible,
+[tabindex]:focus-visible {
+  outline: 3px solid var(--theme-primary);
+  outline-offset: 2px;
+}
+/* 空状态（Empty State）：图标 + 标题 + 说明 + 行动按钮 */
+.empty-state {
+  min-height: 70vh;
+  justify-content: center;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  text-align: center;
+}
+.empty-state .empty-icon { font-size: calc(56px*var(--fz,1)); }
+.empty-state .empty-title { font-size: calc(20px*var(--fz,1)); font-weight: 800; }
+.empty-state .empty-desc {
+  font-size: calc(14px*var(--fz,1));
+  color: var(--theme-text-secondary);
+  line-height: 1.6;
+  max-width: 280px;
+}
+.empty-state .btn-primary {
+  width: 100%;
+  max-width: 260px;
+  margin-top: 8px;
+}
+/* 手风琴（Accordion）：考点卡片可折叠 */
+.keypoint-card > summary.keypoint-head { list-style: none; cursor: pointer; }
+.keypoint-card > summary.keypoint-head::-webkit-details-marker { display: none; }
+.keypoint-caret {
+  margin-left: 6px;
+  font-size: calc(12px*var(--fz,1));
+  color: var(--theme-text-secondary);
+  transition: transform .2s;
+}
+.keypoint-card[open] .keypoint-caret { transform: rotate(180deg); }
+/* 进度环（Progress Ring）：结算页正确率可视化 */
+.result-ring {
+  width: 84px;
+  height: 84px;
+  margin: 0 auto 12px;
+  border-radius: 50%;
+  background: conic-gradient(var(--theme-success) calc(var(--p) * 1%), var(--theme-surface) 0);
+  display: grid;
+  place-items: center;
+}
+.result-ring > span {
+  width: 66px;
+  height: 66px;
+  border-radius: 50%;
+  background: var(--theme-bg);
+  display: grid;
+  place-items: center;
+  font-size: calc(16px*var(--fz,1));
+  font-weight: 800;
+  color: var(--theme-success);
+}
+/* 贡献图（Contribution Graph）：近 18 周练习热度（合并打卡展示） */
+.heat-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.heat-head .profile-section-title { margin: 0; }
+.heat-streak {
+  font-size: calc(12px*var(--fz,1));
+  font-weight: 700;
+  color: var(--theme-warning);
+  background: var(--theme-warning-soft);
+  padding: 4px 10px;
+  border-radius: 12px;
+  white-space: nowrap;
+}
+.heat-grid {
+  display: grid;
+  grid-auto-flow: column;
+  grid-template-rows: repeat(7, 1fr);
+  grid-auto-columns: 1fr;
+  gap: 3px;
+  width: 100%;
+  padding: 3px;
+}
+.heat-cell {
+  width: 100%;
+  aspect-ratio: 1;
+  border-radius: 3px;
+  background: var(--theme-surface);
+  border: 1px solid var(--theme-border);
+}
+.heat-cell.lv-1 { background: color-mix(in srgb, var(--theme-success) 30%, var(--theme-bg)); border-color: transparent; }
+.heat-cell.lv-2 { background: color-mix(in srgb, var(--theme-success) 55%, var(--theme-bg)); border-color: transparent; }
+.heat-cell.lv-3 { background: color-mix(in srgb, var(--theme-success) 80%, var(--theme-bg)); border-color: transparent; }
+.heat-cell.lv-4 { background: var(--theme-success); border-color: transparent; }
+.heat-cell.future { visibility: hidden; }
+.heat-cell.today { outline: 2px solid var(--theme-primary); outline-offset: 1px; }
+.heat-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 8px;
+  font-size: calc(12px*var(--fz,1));
+  color: var(--theme-text-secondary);
+}
+.heat-legend { display: inline-flex; align-items: center; gap: 3px; }
+.heat-legend .heat-cell { width: 10px; height: 10px; border-radius: 2px; }
+.heat-hint { margin-top: 4px; font-size: calc(12px*var(--fz,1)); color: var(--theme-text-secondary); text-align: center; }   /* v3.63.0 V1 */
+/* v3.102.0（B4）：零数据引导条（.heat-empty 是**新语义区块** ⇒ 新类名，不复用既有类） */
+.heat-empty {
+  margin-bottom: 8px;
+  padding: 10px 12px;
+  border-radius: var(--radius-sm);
+  background: var(--theme-surface);
+  border: 1px dashed var(--theme-border);
+  color: var(--theme-text-secondary);
+  font-size: calc(12px*var(--fz,1));
+  text-align: center;
+}
+/* 考前一页纸（可打印视图） */
+.op-toolbar { display: flex; gap: 10px; padding: 0 16px 14px; }
+.op-toolbar .btn-primary, .op-toolbar .btn-secondary { flex: 1; width: auto; padding: 12px; }
+.onepager { background: var(--theme-bg); padding: 4px 16px 24px; }
+/* ========== 答题模板阅读（v3.39.0 tpl- 前缀，勿复用既有选择器） ========== */
+.tplbook { max-width: 920px; margin: 0 auto; padding: 4px 16px 40px; }
+.tpl-tabs { display: flex; gap: 8px; position: sticky; top: 0; padding: 10px 0; background: var(--theme-bg); z-index: 3; }
+.tpl-tab { flex: 1; padding: 10px 4px; text-align: center; font-size: 13px; border: 1px solid var(--theme-border, #ccc); border-radius: var(--radius-sm); background: var(--theme-surface, #fff); color: var(--theme-text, #222); }
+.tpl-tab.active { background: var(--theme-primary-deep); color: #fff; border-color: var(--theme-primary-deep); }   /* v3.63.0 V1 */
+.tpl-body h2 { font-size: 20px; margin: 20px 0 10px; }
+.tpl-body h3 { font-size: 17px; margin: 16px 0 8px; }
+.tpl-body h4 { font-size: 15px; margin: 14px 0 6px; }
+.tpl-body p { font-size: 14px; line-height: 1.8; margin: 8px 0; }
+.tpl-body table { border-collapse: collapse; width: 100%; margin: 10px 0; font-size: 13px; }
+.tpl-body th, .tpl-body td { border: 1px solid var(--theme-border, #bbb); padding: 6px 8px; text-align: left; }
+.tpl-body th { background: var(--theme-surface-2, rgba(0,0,0,.05)); }
+.tpl-body blockquote { border-left: 3px solid var(--theme-primary); margin: 10px 0; padding: 6px 12px; background: var(--theme-surface-2, rgba(0,0,0,.04)); }
+.tpl-body hr { border: none; border-top: 1px solid var(--theme-border, #ddd); margin: 14px 0; }
+.op-title { font-size: calc(22px*var(--fz,1)); font-weight: 800; text-align: center; }
+.op-sub { text-align: center; font-size: calc(12px*var(--fz,1)); color: var(--theme-text-secondary); margin: 4px 0 14px; }
+.op-h { font-size: calc(16px*var(--fz,1)); font-weight: 800; border-left: 4px solid var(--theme-primary); padding-left: 8px; margin: 16px 0 10px; }
+.op-cols { display: block; }
+.op-group { margin-bottom: 10px; }
+.op-gname { font-weight: 700; font-size: calc(14px*var(--fz,1)); }
+.op-freq { font-size: calc(12px*var(--fz,1)); color: var(--theme-warning-deep); font-weight: 600; }   /* v3.63.0 V1：白底亮橙 2.1:1 → deep 4.7:1 */
+.op-list { margin: 4px 0 0 18px; }
+.op-list li { font-size: calc(12.5px*var(--fz,1)); line-height: 1.55; margin-bottom: 2px; }
+.op-essay { margin-bottom: 12px; break-inside: avoid; }
+.op-q { font-weight: 700; font-size: calc(14px*var(--fz,1)); margin-bottom: 3px; }
+.op-a { font-size: calc(12px*var(--fz,1)); line-height: 1.6; color: var(--theme-text-secondary); }
+@media print {
+  #app-header, #app-tabbar, .op-toolbar, .toast, .course-tabs, .stats-bar { display: none !important; }
+  /* v3.102.0（B1）：打印必须关掉滚动容器的右缘渐隐 —— mask 会让内容变淡，打印件不能缺内容 */
+  .course-tabs, .profile-nav { -webkit-mask-image: none; mask-image: none; }
+  body { background: #fff; }
+  #app, #app-main { margin: 0; padding: 0; max-width: none; }
+  .onepager { padding: 0; color: #000; }
+  .onepager .op-sub { color: #444; }
+  .onepager .op-a { color: #333; }
+  .op-title { font-size: calc(18px*var(--fz,1)); }
+  .op-cols { column-count: 2; column-gap: 7mm; }
+  .op-list li, .op-a, .op-q, .op-gname { font-size: calc(9.5px*var(--fz,1)); line-height: 1.45; }
+  .op-h { font-size: calc(12px*var(--fz,1)); page-break-after: avoid; }
+  @page { margin: 9mm; }
+}
+/* 永久错次记录：反馈行 + 顽固错题榜 */
+.wt-line { margin-top: 4px; font-size: calc(14px*var(--fz,1)); font-weight: 600; }
+.wt-line.ok { color: var(--theme-success); }
+.stubborn {
+  background: var(--theme-surface);
+  border: 1px solid var(--theme-border);
+  border-radius: var(--radius-md);
+  padding: 12px 14px;
+  margin-bottom: 12px;
+}
+.stubborn-head { font-size: calc(14px*var(--fz,1)); font-weight: 700; margin-bottom: 8px; }
+.stubborn-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 14px 10px;   /* v3.63.0 V3：8px→14px，实测 ≈35→45px 达触控线（可点行） */
+  border-radius: var(--radius-sm);
+  background: var(--theme-bg);
+  margin-bottom: 6px;
+  cursor: pointer;
+}
+.stubborn-row:active { opacity: .7; }
+.stubborn-stem { font-size: calc(12.5px*var(--fz,1)); color: var(--theme-text-secondary); }
+.stubborn-times {
+  flex: 0 0 auto;
+  font-size: calc(12px*var(--fz,1));
+  font-weight: 700;
+  color: var(--theme-error-deep);   /* v3.63.0 V1：离场红 #e94560 硬编码 tint 2.8:1 → deep + 语义 soft 底 */
+  background: var(--theme-error-soft);
+  padding: 3px 8px;
+  border-radius: var(--radius-sm);   /* v3.65.0 V6：10px 游离簇收敛（原 14 处最大游离簇） */
+}
+.stubborn-tip { font-size: calc(12px*var(--fz,1)); color: var(--theme-text-secondary); margin-top: 2px; }   /* v3.63.0 V1 */
+/* 动态配额卡（.quota-card 语义专属于配额/任务；报告卡/预测卡用独立类名，勿复用） */
+.quota-card {
+  background: var(--theme-surface);
+  border: 1px solid var(--theme-border);   /* v3.65.0 V6：卡片两派统一「surface+1px 描边」（学情页同屏曾一半描边一半裸） */
+  border-radius: var(--radius-md);
+  padding: 12px 14px;
+  margin-bottom: 10px;
+}
+
+/* v4.3.0（P2-2）：**桌面端首屏以知识树为主内容** ——
+ * ⚠️ 实测（1280×900）：4 张配额卡（#plan-path）独占 192–723px（**531px**），
+ *   而知识树 .tree-container 在 **1313px** ⇒ **首屏完全看不到一个知识节点**。
+ *   ⇒ 桌面端把配额卡改**四列横排** + 卡内紧凑化 ⇒ 高度 531px → 约 130px，
+ *      知识树随即进入首屏（用户首屏看到的就是「今天学哪一节」，而不是四张统计卡）。
+ * ⚠️ 只在桌面端（≥900px，两列能放下 4 张卡）生效；窄屏保持单列（可读性优先）。
+ * ⚠️ 用 #plan-path 限定作用域 —— .quota-card 在个人页/学情页也用，改全局会误伤。 */
+@media (min-width: 900px) {
+  #plan-path {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+    align-items: start;
+  }
+  #plan-path .quota-card {
+    margin-bottom: 0;
+    padding: 10px 12px;
+  }
+  /* 卡内节奏压缩：标题行更紧、说明更小、动作区不再占满宽 */
+  #plan-path .quota-line { margin-bottom: 4px; font-size: calc(13px*var(--fz,1)); }
+  #plan-path .quota-sub { font-size: calc(11px*var(--fz,1)); line-height: 1.5; }
+  #plan-path .quota-actions { margin-top: 8px; padding-top: 8px; }
+  #plan-path .quota-actions .feature-chip { padding: 6px 10px; min-height: 32px; }
+  /* 动作区：卡变窄 ⇒ 按钮**纵向**堆叠，但整区更紧凑（按钮不再占满卡宽的内边距） */
+  #plan-path .quota-actions { flex-direction: column; align-items: stretch; gap: 6px; }
+  #plan-path .quota-actions .feature-chip { width: 100%; justify-content: flex-start; padding: 5px 8px; min-height: 28px; }
+  #plan-path .quota-actions .chip-sub { font-size: calc(10px*var(--fz,1)); }
+  /* 模考入口的两个动作在同一列 ⇒ 第二个不再另起分隔线 */
+  #plan-path .quota-actions .quota-actions { border-top: 0; margin-top: 4px; padding-top: 0; }
+  /* 树页签 + 功能芯片行压紧 ⇒ 知识树节点进首屏（实测 1280×900） */
+  #app-main .tree-toggle { margin-bottom: 6px; }
+  #app-main .tree-tab { padding: 8px 14px; }
+  #app-main .feature-grid { gap: 6px; }
+  #app-main .feature-grid .feature-chip { padding: 8px 6px; }
+  #app-main .feature-grid .chip-top { font-size: calc(12px*var(--fz,1)); }
+  #app-main .feature-grid .chip-sub { font-size: calc(10px*var(--fz,1)); }
+
+  /* ⚠️ **主内容优先**：桌面端把**知识树提到统计卡之前** ——
+   * 知识树是「今天学哪一节」的**主内容**，4 张配额卡是辅助信息；
+   * 旧顺序（统计卡在前）⇒ 用户首屏全是统计、看不到任何可点的章节。
+   * ⇒ 桌面端用 CSS order 调换视觉顺序：**不动 DOM**（移动端顺序不变，
+   *    且 DOM 不变 ⇒ 既有断言 / 事件绑定 / 滚动定位契约全部不受影响）。 */
+  #app-main { display: flex; flex-direction: column; }
+  #app-main > .tree-container { order: 1; }
+  #app-main > #plan-path { order: 2; }
+  #app-main > .view-header { order: 0; }
+  #app-main > .hero { order: 3; }
+  #app-main > .tree-toggle { order: 4; }
+  #app-main > .feature-row { order: 5; }
+  #app-main > .stats-due { order: 6; }
+  /* ⚠️ flex 列容器的子项默认 `align-items: stretch`，但**宽度由内容决定**（flex-basis auto）
+   *   ⇒ 个人页的 .profile-nav（横向滚动的芯片行）会被**压成内容宽**（实测被裁成半截药丸）。
+   * ⇒ 显式 stretch 宽度，避免任何横向滚动容器被 flex 压缩。 */
+  #app-main > * { width: 100%; box-sizing: border-box; }
+  /* ⚠️ **flex-shrink**：列容器里子项默认 `flex: 0 1 auto` ⇒ 可收缩项会被**压扁**。
+   *   实测 .profile-nav 高度被压到 **21px**（正常 42px）⇒ 芯片行只剩半截。
+   * ⇒ 内容高度不可压缩的区块（导航芯片行 / 横幅等）显式禁止收缩。 */
+  #app-main > .profile-nav,
+  #app-main > .stats-due,
+  #app-main > .view-header { flex-shrink: 0; }
+}
+/* 学习报告卡 / 预计卷面分卡：版式同配额卡，类名分离防选择器串扰（.stats-bar 之鉴） */
+.rep-card, .predict-card {
+  background: var(--theme-surface);
+  border: 1px solid var(--theme-border);   /* v3.65.0 V6：卡片两派统一 */
+  border-radius: var(--radius-md);
+  padding: 12px 14px;
+  margin-bottom: 10px;
+}
+/* v3.111.0（D2）：预测卡属**当前科目** ⇒ 左缘用科目色；
+   ⚠ 报告卡是**跨科目聚合器**（练习/模考/错题全站合计）⇒ 不挂单科色（着色会撒谎），仍留中性描边。
+   ⚠ 学情页 .stats-row 的左缘已被「掌握度语义色」占用（红=薄弱/黄=一般/绿=扎实）⇒ 不抢。 */
+.predict-card { border-left: 3px solid var(--theme-primary); }
+/* 模考成绩单：行版式同顽固榜，类名分离（W11 选择器只认 .stubborn-*） */
+.exam-log {
+  background: var(--theme-surface);
+  border: 1px solid var(--theme-border);
+  border-radius: var(--radius-md);
+  padding: 12px 14px;
+  margin-bottom: 12px;
+}
+.exam-log-head { font-size: calc(14px*var(--fz,1)); font-weight: 700; margin-bottom: 8px; }
+.exam-log-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 10px;
+  border-radius: var(--radius-sm);
+  background: var(--theme-bg);
+  margin-bottom: 6px;
+}
+.exam-log-stem { font-size: calc(12.5px*var(--fz,1)); color: var(--theme-text-secondary); }
+.exam-log-times {
+  flex: 0 0 auto;
+  font-size: calc(12px*var(--fz,1));
+  font-weight: 700;
+  padding: 3px 8px;
+  border-radius: var(--radius-sm);   /* v3.65.0 V6：10px 游离簇收敛（原 14 处最大游离簇） */
+}
+.quota-line { font-size: calc(14px*var(--fz,1)); font-weight: 700; margin-bottom: 6px; }
+.quota-bar {
+  height: 8px;
+  background: var(--theme-bg);
+  border-radius: 4px;
+  overflow: hidden;
+  margin: 6px 0 4px;
+}
+/* v3.115.0（T-01）：**跨科目容器**（报告卡 / 今日任务配额卡）内的着色一律用**固定信息色**
+   （--theme-accent-deep），不用 --theme-primary —— 后者是**用户主题偏好色**（个人页「主题切换」），
+   选「史纲暗红」就会把整张跨科目报告卡染成暗红 ⇒ 读作某科目的专属报告 ⇒ 误导。
+   ⚠ 单科内容（风险卡各科行 / 牌组行 / 预测卡）仍用**行级**科目色（data-theme 作用域），两者语义分明。
+   ⚠ 两段进度条同色即可区分（下方文字已标「单选 / 主观」），原绿/橙是颜色类别区分而非语义。 */
+.quota-bar span { display: block; height: 100%; background: var(--theme-accent-deep); border-radius: 4px; }
+.quota-bar span.es { background: var(--theme-warning); }   /* ⚠ 橙是**语义固定色**（不随科目/用户主题变）⇒ 本就不该动，保留以维持「单选/主观」两段颜色区分 */
+/* 跨科目建议行：固定信息色（深色下 --theme-accent-deep = #5cc2f5）。
+   ⚠ 选择器写 `.quota-sub.quota-advice`（0,2,0）——单写 `.quota-advice`（0,1,0）会被**后面的**
+   `.quota-sub` 规则按「同特异性后者胜」盖掉 ⇒ 建议行悄悄退回中性灰（实测踩过）。 */
+.quota-sub.quota-advice { color: var(--theme-accent-deep); }
+.quota-sub { font-size: calc(12px*var(--fz,1)); color: var(--theme-text-secondary); }
+
+/* v4.2.1（P0-4）：配额卡的**信息层级**重排 ——
+ * 旧结构：标题 → 说明 → 整行宽按钮（按钮里 chip-top / chip-sub 上下堆叠）
+ *   ⇒ 按钮夹在说明与下一张卡之间，读起来像「说明的延续」；整行宽按钮又把次要动作
+ *      渲染成与主标题同级的视觉块（**动作层级反超信息层级**）。
+ * 改法：
+ *   ① 动作区 .quota-actions 独立成行 + 与上方留出明确间距 + 上边框分隔（视觉分层）；
+ *   ② 按钮**不再占满整行**：改为内容宽度（inline-flex），避免次要动作喧宾夺主；
+ *   ③ 按钮内 chip-top 与 chip-sub 改为**同行**（主文案在前，说明在后）⇒ 一行读完。
+ * 用新类名而非改 .feature-chip 全局样式 —— .feature-chip 被首页/地图多处复用，
+ *   改全局会波及那些已验收的布局（类名是选择器契约，见 AGENTS「修 UI」纪律）。 */
+.quota-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px solid var(--theme-border);
+  flex-wrap: wrap;              /* v4.2.1：窄屏时按钮换行，不溢出卡片 */
+}
+.quota-actions .feature-chip {
+  flex: 0 1 auto;               /* 不再占满整行，但**允许收缩**（不溢出） */
+  flex-direction: row;          /* 主文案与说明同行 */
+  align-items: baseline;
+  gap: 6px;
+  padding: 8px 12px;
+  min-height: 36px;
+  max-width: 100%;
+}
+.quota-actions .chip-sub {
+  white-space: normal;          /* 说明允许换行（nowrap 会把按钮撑出卡片 ⇒ 实测溢出） */
+  min-width: 0;
+}
+.quota-actions .chip-top { white-space: nowrap; }
+
+/* 报告卡 · 模考逐条列表（T-08）：按科目分段，每组挂**行级 data-theme**（与风险卡 .rk-row 同款）。
+   ⚠ 着色边界（承接 C-08 / T-01）：**跨科目的外层**（报告卡壳、汇总行、建议行）仍是固定信息色/中性色；
+     只有「一组 = 一科」的组内才允许科目色 ⇒ 不会把整张跨科报告误读成某科的专属报告。
+   ⚠ 未知科目组（导入档里的失效 cid）**不挂 data-theme** ⇒ 组内不继承用户主题色 ⇒ 保持中性灰边。 */
+.rep-exams { display: flex; flex-direction: column; gap: 8px; margin-top: 8px; }
+.rep-exam-group {
+  background: var(--theme-bg);
+  border-left: 3px solid var(--theme-border);   /* 未知科目组 = 中性灰边（不挂 data-theme ⇒ 不会继承用户主题色） */
+  border-radius: var(--radius-sm);
+  padding: 6px 8px;
+}
+.rep-exam-group[data-theme] { border-left-color: var(--theme-primary); }
+/* 组标题：默认中性（未知科目组走这里） */
+.rep-exam-group-title {
+  display: flex; align-items: baseline; gap: 6px;
+  font-size: calc(12px*var(--fz,1)); font-weight: 700;
+  color: var(--theme-text-secondary);
+}
+/* 有科目色的组：科目名用该科目色（行级作用域，与 .rk-name 同款）
+   ⚠ 选择器带 [data-theme]（0,3,0）压过上面的 .rep-exam-group-title（0,1,0）。 */
+.rep-exam-group[data-theme] .rep-exam-group-title { color: var(--theme-primary-deep-text, var(--theme-primary-deep)); }
+.rep-exam-count { margin-left: 6px; font-size: calc(10px*var(--fz,1)); font-weight: 400; color: var(--theme-text-secondary); }
+/* 插画图标与科目名之间留白（.course-icon 本身无 margin，风险卡同款紧贴 ⇒ 此处补开） */
+.rep-exam-group-title .course-icon { margin-right: 5px; }
+.rep-exam-glyph { margin-right: 4px; }
+.rep-exam-row {
+  display: flex; align-items: baseline; gap: 8px;
+  font-size: calc(12px*var(--fz,1));
+  color: var(--theme-text-secondary);
+  padding: 3px 0;
+}
+.rep-exam-row + .rep-exam-row { border-top: 1px solid var(--theme-border); }
+.rep-exam-date { min-width: 64px; }
+.rep-exam-type {
+  font-size: calc(10px*var(--fz,1));
+  border: 1px solid var(--theme-border);
+  border-radius: 4px;
+  padding: 0 4px;
+  color: var(--theme-text-secondary);
+}
+.rep-exam-score { margin-left: auto; font-weight: 700; color: var(--theme-text); }
+.rep-exam-acc { min-width: 42px; text-align: right; }
+/* 填空默写（Cloze） */
+.cz-points { padding: 0 16px; }
+.cz-point {
+  background: var(--theme-surface);
+  border-radius: var(--radius-sm);
+  padding: 10px 12px;
+  margin-bottom: 8px;
+  font-size: calc(13.5px*var(--fz,1));
+  line-height: 1.8;
+}
+.cz-hole {
+  border: none;
+  border-bottom: 2px solid var(--theme-border);
+  background: transparent;
+  font-weight: 700;
+  font-size: calc(13.5px*var(--fz,1));
+  padding: 0 4px;
+  margin: 0 2px;
+  cursor: pointer;
+  color: var(--theme-text-secondary);   /* v3.63.0 V1：空格占位字 2.5:1 → 4.6:1 */
+}
+/* v3.63.0 V1（审计补网）：填入/判正/判错的关键词是默写核心内容，亮色在白底 1.6–3.3:1 → deep 系 */
+.cz-hole.filled { color: var(--theme-primary-deep-text, var(--theme-primary-deep)); border-color: var(--theme-primary); }   /* v3.69.0 V9：深色下文字走亮变体（-deep 保留给 CTA 底） */
+.cz-hole.good { color: var(--theme-success-deep); border-color: var(--theme-success); }
+.cz-hole.bad { color: var(--theme-error-deep); border-color: var(--theme-error); text-decoration: line-through; }
+.cz-bank { display: flex; flex-wrap: wrap; gap: 8px; padding: 6px 16px 12px; }
+.cz-chip {
+  padding: 13px 16px;
+  border-radius: 18px;
+  border: 1px solid var(--theme-border);
+  background: var(--theme-surface);
+  font-weight: 700;
+  font-size: calc(14px*var(--fz,1));
+  cursor: pointer;
+  color: var(--theme-text);
+}
+.cz-chip.used { opacity: .25; pointer-events: none; }
+.cz-result { text-align: center; font-weight: 800; padding: 6px 16px 10px; font-size: calc(15px*var(--fz,1)); }
+.cz-result.good { color: var(--theme-success-deep); }   /* v3.63.0 V1 */
+/* 自评页答题模板卡 */
+.eval-template {
+  margin: 0 16px 10px;
+  border: 1px solid var(--theme-border);
+  border-radius: var(--radius-md);
+  background: var(--theme-surface);
+}
+.eval-template > summary {
+  list-style: none;
+  cursor: pointer;
+  padding: 14px 12px;   /* v3.63.0 V3：10px→14px，实测 ≈40→45px 达触控线（可点折叠头） */
+  font-size: calc(14px*var(--fz,1));
+  font-weight: 700;
+  color: var(--theme-text-secondary);
+}
+.eval-template > summary::-webkit-details-marker { display: none; }
+.eval-tpl-body { padding: 0 12px 10px; font-size: calc(12.5px*var(--fz,1)); line-height: 1.7; color: var(--theme-text-secondary); }
+.eval-tpl-body p { margin: 0 0 6px; }
+/* 高频考点视图：简答/论述小节 */
+.kp-section-title {
+  font-size: 16px;
+  font-weight: 800;
+  border-left: 4px solid var(--theme-primary);
+  padding-left: 8px;
+  margin: 18px 0 10px;
+}
+.kp-group-label {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--theme-text-secondary);
+  margin: 10px 16px 6px;
+}
+.essay-card {
+  background: var(--theme-surface);
+  border: 1px solid var(--theme-border);
+  border-radius: var(--radius-md);
+  margin: 0 16px 10px;
+  overflow: hidden;
+}
+.essay-card > summary {
+  list-style: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 14px;
+}
+.essay-card > summary::-webkit-details-marker { display: none; }
+.essay-type {
+  flex: 0 0 auto;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 3px 8px;
+  border-radius: var(--radius-sm);   /* v3.65.0 V6：10px 游离簇收敛（原 14 处最大游离簇） */
+}
+.essay-type.t-short { color: var(--theme-warning-deep); background: var(--theme-warning-soft); }   /* v3.63.0 V1：硬编码 #b06f00 4.1:1 → 令牌 4.7:1 */
+.essay-type.t-essay { color: var(--theme-accent-deep); background: rgba(var(--theme-accent-rgb),.1); }   /* v3.63.0 V1 提对比；v3.65.0 V7 收敛 */
+.essay-stem { flex: 1; font-weight: 700; font-size: 14px; }
+.essay-body { padding: 2px 14px 12px; border-top: 1px dashed var(--theme-border); }
+.essay-body .keyword-list { padding: 10px 0 4px; }
+@media (prefers-reduced-motion: reduce) {   /* v3.20.1 U3：尊重系统减少动画偏好 */
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+/* v4.0.13：个人页是**长页面**（11 个区块）⇒ 首屏之外的区块白占布局成本。
+   实测（CDP Performance.getMetrics 前后差值）：切个人页的 LayoutDuration = 78ms，
+   占 TaskDuration 109ms 的 70% ⇒ 瓶颈是**布局**，不是脚本（ScriptDuration 仅 6.6ms）、
+   也不是样式重算（RecalcStyleDuration 2.7ms）。
+   ⚠️ 实测否掉了两条想当然的路：
+     ① 去掉 5 个内联课程图标（HTML 74.7KB → 21.0KB，−74%）**性能没变**；
+     ② 去掉 131 个热力图格子**性能没变**；
+   ⇒ 真正的成本是「屏幕外区块的布局」，不是 DOM 数量 ⇒ 用 content-visibility 跳过它。
+   ⚠️ auto 关键字 = 记住最近一次渲染的真实尺寸 ⇒ 滚过一次后占位即准。
+   ⚠️ 320px 只是**未渲染时的初始估算**（各区块实测高 115~602px 不等）⇒ 首次锚点导航
+      可能偏移 ⇒ 已逐 chip 实测（见 CHANGELOG v4.0.13 段的锚点核验记录）。 */
+.profile-section {
+  content-visibility: auto;
+  /* 290px = 实测平均（7 个未渲染区块真实总高 2042px ⇒ 均值 292px）⇒ 初始 scrollHeight ≈ 全渲染后的
+     scrollHeight ⇒ 消除「滚到底还长出一段」的观感（content-visibility 的固有代价：占位高 ≠ 真实高）。 */
+  contain-intrinsic-size: auto 290px;
+}
+
+/* ========== 学习海报 + 成就区装饰底图 + 空状态插画（v4.4.0）============
+   ⚠️ 全部走 <img> + 字面量路径：手机单文件版构建脚本（scripts/build-single.js）
+      在源码文本层内联 assets/materials/light/* ⇒ CSS 里的 url() 不在覆盖范围 ⇒ 手机端会破图。
+   ⚠️ 深色模式：素材是浅底静态图 ⇒ 界面层负责压暗（同 Hero / 科目封面的既有思路）。 */
+
+/* ---- 学习海报区块（4:5 竖版 ×2）---- */
+.poster-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  gap: 12px;
+}
+.poster-card {
+  margin: 0;
+  position: relative;
+  border: 1px solid var(--theme-border);
+  border-radius: var(--radius-md);
+  background: var(--theme-surface);
+  overflow: hidden;
+}
+.poster-card__img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+}
+.poster-card__cap {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 10px 10px 8px;
+  background: linear-gradient(to top, rgba(251,253,248,.94) 0%, rgba(251,253,248,.82) 62%, rgba(251,253,248,0) 100%);
+}
+.poster-card__cap b {
+  font-size: calc(14px*var(--fz,1));
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--theme-text);
+}
+.poster-card__cap span {
+  font-size: calc(11px*var(--fz,1));
+  line-height: 1.25;
+  color: var(--theme-text-secondary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+/* 深色模式：浅底海报上的文字层改深色半透明底 + 亮色字（同 .course-cover__cap） */
+html.dark .poster-card__cap {
+  background: linear-gradient(to top, rgba(22,28,18,.94) 0%, rgba(22,28,18,.82) 62%, rgba(22,28,18,0) 100%);
+}
+html.dark .poster-card__cap b { color: #eef4e6; }
+html.dark .poster-card__cap span { color: #b9c9a6; }
+
+/* ---- 成就区装饰底图（3:2 抽象几何体，主体在右）---- */
+/* ⚠️ v4.4.0 修正（目视验收发现）：装饰底图**不得压住任何可读内容**。
+   原实现 absolute 定位在成就区右上 ⇒ 盖住了第一行第 4 个徽章「月度大师」的图标与文字
+   （深色模式下还露出硬矩形切边）。
+   ⇒ 改为：装饰图放在**标题行右侧**（独立窄条），高度受限、透明度更低，
+     徽章网格完全不与它重叠 ⇒ 任何徽章名都不会被压住。 */
+.profile-section--decor {
+  position: relative;
+}
+.profile-decor {
+  display: block;
+  float: right;
+  width: 34%;
+  max-width: 150px;
+  height: auto;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+  border-radius: var(--radius-sm, 10px);
+  opacity: .42;
+  pointer-events: none;
+  margin: -4px 0 6px 10px;
+}
+/* 标题行清浮动 + 徽章网格不被装饰图影响 */
+.profile-section--decor .profile-section-title::after {
+  content: "";
+  display: block;
+  clear: both;
+}
+.profile-section--decor .achievements-grid {
+  clear: both;
+  position: relative;
+  z-index: 1;
+}
+/* 深色模式：浅底图压暗 + 降低透明度，避免在深色界面里刺眼 */
+html.dark .profile-decor { opacity: .18; filter: brightness(.62); }
+
+/* ---- 错题本空状态插画（3:2 空白笔记本）---- */
+.empty-state__art {
+  display: block;
+  width: min(260px, 82%);
+  height: auto;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+  border-radius: var(--radius-md);
+  margin-bottom: 4px;
+}
+/* 深色模式：浅底插画压暗 */
+html.dark .empty-state__art { filter: brightness(.78); }

@@ -1,0 +1,9 @@
+# scripts/build-fonts.py 的 Python 依赖（TD-23）
+# 装法：py -3 -m pip install -r scripts/requirements-fonts.txt
+# 然后：py -3 scripts/build-fonts.py
+#
+# ⚠️ Windows 上 `python` 常是 Microsoft Store 的占位桩程序（调用返回 exit 9009），
+#    真实解释器要用 `py -3`；本机实测版本见括号。
+fonttools==4.62.1     # 字体子集化（pyftsubset）
+py7zr==1.1.0          # 解压 fonts/RHR-CFF2-CN-1.910.7z
+brotli==1.2.0         # fontTools 的 woff2 压缩后端依赖

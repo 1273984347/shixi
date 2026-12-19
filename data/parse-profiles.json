@@ -1,0 +1,14 @@
+{
+  "_comment": "按科目的**解析策略**（v3.82.0）。与 data/course-sections.json（节点归属规则）是两件事：那份管「题归哪个知识点」，这份管「源文件的哪种写法能被解析出来」。默认值 = 现有三门自考课的既有行为（逐字不变 ⇒ 老题库零回归）。",
+  "defaults": {
+    "essayTagTypes": [],
+    "numberedQuestion": false,
+    "materialEssay": false
+  },
+  "101": {
+    "_note": "考研思想政治理论：主观题用「【分析题】」标记（自考三门 0 命中 ⇒ 扩展对它们零影响）；真题分析题的设问行不加粗，形如「（1）分析自然界中…原理。（5分）」⇒ 需要编号设问识别，否则 16 年真题的题干会退化成占位串「结合材料回答问题：」而被去重压成 1 道。materialEssay：真题的「34. 结合材料回答问题：」是考研卷面里的**分析题**（essay 型，10 分/道）⇒ 整卷模考要按 5 道分析题组卷 ⇒ 必须标成 essay（自考三门不标，行为不变）。",
+    "essayTagTypes": ["分析题"],
+    "numberedQuestion": true,
+    "materialEssay": true
+  }
+}

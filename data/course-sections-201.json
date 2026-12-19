@@ -1,0 +1,498 @@
+{
+ "_comment": "考研英语（一）的题型分段规则（v3.82.0）。由 tmpe/proposal-201-sections.json 投影而来（逐年核对真题文件的二级标题与题号）。fileRanges 的键是**源文件名**（匹配用正则，. 视为字面量意义不大但安全）。defaults/essayDefaults 是**题干特征词**兜底（区间未覆盖时用）。",
+ "_source": "tmpe/proposal-201-sections.json（worker 实测：17 卷逐年核对）",
+ "fileRanges": {
+  "^2010年考研英语（一）真题及答案\\.md$": [
+   {
+    "from": 1,
+    "to": 20,
+    "node": "cloze"
+   },
+   {
+    "from": 21,
+    "to": 40,
+    "node": "reading-a"
+   },
+   {
+    "from": 41,
+    "to": 45,
+    "node": "reading-b"
+   },
+   {
+    "from": 46,
+    "to": 50,
+    "node": "translation"
+   }
+  ],
+  "^2011年考研英语（一）真题及答案\\.md$": [
+   {
+    "from": 1,
+    "to": 20,
+    "node": "cloze"
+   },
+   {
+    "from": 21,
+    "to": 40,
+    "node": "reading-a"
+   },
+   {
+    "from": 41,
+    "to": 45,
+    "node": "reading-b"
+   },
+   {
+    "from": 46,
+    "to": 50,
+    "node": "translation"
+   }
+  ],
+  "^2012年考研英语（一）真题及答案\\.md$": [
+   {
+    "from": 1,
+    "to": 20,
+    "node": "cloze"
+   },
+   {
+    "from": 21,
+    "to": 40,
+    "node": "reading-a"
+   },
+   {
+    "from": 41,
+    "to": 45,
+    "node": "reading-b"
+   },
+   {
+    "from": 46,
+    "to": 50,
+    "node": "translation"
+   }
+  ],
+  "^2013年考研英语（一）真题及答案\\.md$": [
+   {
+    "from": 1,
+    "to": 20,
+    "node": "cloze"
+   },
+   {
+    "from": 21,
+    "to": 40,
+    "node": "reading-a"
+   },
+   {
+    "from": 41,
+    "to": 45,
+    "node": "reading-b"
+   },
+   {
+    "from": 46,
+    "to": 50,
+    "node": "translation"
+   }
+  ],
+  "^2014年考研英语（一）真题及答案\\.md$": [
+   {
+    "from": 1,
+    "to": 20,
+    "node": "cloze"
+   },
+   {
+    "from": 21,
+    "to": 40,
+    "node": "reading-a"
+   },
+   {
+    "from": 41,
+    "to": 45,
+    "node": "reading-b"
+   },
+   {
+    "from": 46,
+    "to": 50,
+    "node": "translation"
+   }
+  ],
+  "^2015年考研英语（一）真题及答案\\.md$": [
+   {
+    "from": 1,
+    "to": 20,
+    "node": "cloze"
+   },
+   {
+    "from": 21,
+    "to": 40,
+    "node": "reading-a"
+   },
+   {
+    "from": 41,
+    "to": 45,
+    "node": "reading-b"
+   },
+   {
+    "from": 46,
+    "to": 50,
+    "node": "translation"
+   }
+  ],
+  "^2016年考研英语（一）真题及答案\\.md$": [
+   {
+    "from": 1,
+    "to": 20,
+    "node": "cloze"
+   },
+   {
+    "from": 21,
+    "to": 40,
+    "node": "reading-a"
+   },
+   {
+    "from": 41,
+    "to": 45,
+    "node": "reading-b"
+   },
+   {
+    "from": 46,
+    "to": 50,
+    "node": "translation"
+   }
+  ],
+  "^2017年考研英语（一）真题及答案\\.md$": [
+   {
+    "from": 1,
+    "to": 20,
+    "node": "cloze"
+   },
+   {
+    "from": 21,
+    "to": 40,
+    "node": "reading-a"
+   },
+   {
+    "from": 41,
+    "to": 45,
+    "node": "reading-b"
+   },
+   {
+    "from": 46,
+    "to": 50,
+    "node": "translation"
+   }
+  ],
+  "^2018年考研英语（一）真题及答案\\.md$": [
+   {
+    "from": 1,
+    "to": 20,
+    "node": "cloze"
+   },
+   {
+    "from": 21,
+    "to": 40,
+    "node": "reading-a"
+   },
+   {
+    "from": 41,
+    "to": 45,
+    "node": "reading-b"
+   },
+   {
+    "from": 46,
+    "to": 50,
+    "node": "translation"
+   }
+  ],
+  "^2019年考研英语（一）真题及答案\\.md$": [
+   {
+    "from": 1,
+    "to": 20,
+    "node": "cloze"
+   },
+   {
+    "from": 21,
+    "to": 40,
+    "node": "reading-a"
+   },
+   {
+    "from": 41,
+    "to": 45,
+    "node": "reading-b"
+   },
+   {
+    "from": 46,
+    "to": 50,
+    "node": "translation"
+   }
+  ],
+  "^2020年考研英语（一）真题及答案\\.md$": [
+   {
+    "from": 1,
+    "to": 20,
+    "node": "cloze"
+   },
+   {
+    "from": 21,
+    "to": 40,
+    "node": "reading-a"
+   },
+   {
+    "from": 41,
+    "to": 45,
+    "node": "reading-b"
+   },
+   {
+    "from": 46,
+    "to": 50,
+    "node": "translation"
+   }
+  ],
+  "^2021年考研英语（一）真题及答案\\.md$": [
+   {
+    "from": 1,
+    "to": 20,
+    "node": "cloze"
+   },
+   {
+    "from": 21,
+    "to": 40,
+    "node": "reading-a"
+   },
+   {
+    "from": 41,
+    "to": 45,
+    "node": "reading-b"
+   },
+   {
+    "from": 46,
+    "to": 50,
+    "node": "translation"
+   }
+  ],
+  "^2022年考研英语（一）真题及答案\\.md$": [
+   {
+    "from": 1,
+    "to": 20,
+    "node": "cloze"
+   },
+   {
+    "from": 21,
+    "to": 40,
+    "node": "reading-a"
+   },
+   {
+    "from": 41,
+    "to": 45,
+    "node": "reading-b"
+   },
+   {
+    "from": 46,
+    "to": 50,
+    "node": "translation"
+   }
+  ],
+  "^2023年考研英语（一）真题及答案\\.md$": [
+   {
+    "from": 1,
+    "to": 20,
+    "node": "cloze"
+   },
+   {
+    "from": 21,
+    "to": 40,
+    "node": "reading-a"
+   },
+   {
+    "from": 41,
+    "to": 45,
+    "node": "reading-b"
+   },
+   {
+    "from": 46,
+    "to": 50,
+    "node": "translation"
+   }
+  ],
+  "^2024年考研英语（一）真题及答案\\.md$": [
+   {
+    "from": 1,
+    "to": 20,
+    "node": "cloze"
+   },
+   {
+    "from": 21,
+    "to": 40,
+    "node": "reading-a"
+   },
+   {
+    "from": 41,
+    "to": 45,
+    "node": "reading-b"
+   },
+   {
+    "from": 46,
+    "to": 50,
+    "node": "translation"
+   }
+  ],
+  "^2025年考研英语（一）真题及答案\\.md$": [
+   {
+    "from": 1,
+    "to": 20,
+    "node": "cloze"
+   },
+   {
+    "from": 21,
+    "to": 40,
+    "node": "reading-a"
+   },
+   {
+    "from": 41,
+    "to": 45,
+    "node": "reading-b"
+   },
+   {
+    "from": 46,
+    "to": 50,
+    "node": "translation"
+   }
+  ],
+  "^2026年考研英语（一）真题及答案\\.md$": [
+   {
+    "from": 1,
+    "to": 20,
+    "node": "cloze"
+   },
+   {
+    "from": 21,
+    "to": 40,
+    "node": "reading-a"
+   },
+   {
+    "from": 41,
+    "to": 45,
+    "node": "reading-b"
+   },
+   {
+    "from": 46,
+    "to": 50,
+    "node": "translation"
+   }
+  ]
+ },
+ "defaults": {
+  "reading-b": [
+   "【答案】",
+   "观点匹配题",
+   "小标题匹配题",
+   "段落主旨题",
+   "排序题",
+   "七选五"
+  ],
+  "translation": [
+   "【参考译文】",
+   "断句：",
+   "语序：",
+   "【常见错误】",
+   "必背搭配",
+   "长句拆分"
+  ],
+  "writing": [
+   "Directions",
+   "参考范文",
+   "图表内容",
+   "万能句型",
+   "作文模板"
+  ],
+  "cloze": [
+   "__ ",
+   "____,",
+   "____!",
+   "【考点】",
+   "词义辨析",
+   "介词用法"
+  ],
+  "vocab-grammar": [
+   "历年真题高频词汇",
+   "词频统计",
+   "按字母排序",
+   "真题例句",
+   "常见搭配",
+   "n./v.",
+   "adj."
+  ],
+  "long-sentence": [
+   "长难句",
+   "定语从句类",
+   "名词性从句类",
+   "状语从句类",
+   "非谓语动词类",
+   "倒装与强调类",
+   "比较结构类",
+   "并列结构类",
+   "分隔结构类",
+   "语法分析："
+  ],
+  "reading-a": [
+   "____",
+   "According to",
+   "Paragraph",
+   "The author",
+   "Which of the",
+   "It can be",
+   "the text",
+   "best title"
+  ]
+ },
+ "essayDefaults": {
+  "reading-b": [
+   "观点匹配题",
+   "Byrd",
+   "Sime",
+   "Newberry",
+   "Gallea",
+   "Fraser",
+   "Hannah",
+   "Victor"
+  ],
+  "translation": [
+   "【参考译文】",
+   "断句：",
+   "翻译"
+  ],
+  "writing": [
+   "Directions",
+   "参考范文",
+   "图表内容"
+  ],
+  "cloze": [
+   "__ ",
+   "【考点】",
+   "词义辨析",
+   "固定搭配"
+  ],
+  "vocab-grammar": [
+   "历年真题高频词汇",
+   "真题例句",
+   "词频统计"
+  ],
+  "long-sentence": [
+   "长难句",
+   "语法分析：",
+   "定语从句类"
+  ],
+  "reading-a": [
+   "____",
+   "According to",
+   "Paragraph",
+   "The author"
+  ]
+ },
+ "sourceModules": {
+  "01_历年真题高频词汇汇总.md": "vocab-grammar",
+  "02_长难句精选100句.md": "long-sentence",
+  "03_作文模板与万能句型.md": "writing",
+  "04_翻译技巧与必背搭配.md": "translation",
+  "05_完形填空高频固定搭配表.md": "cloze",
+  "06_真题题型话题索引.md": "review",
+  "07_高频考点与易错点总结.md": "review"
+ },
+ "prefixModules": {}
+}

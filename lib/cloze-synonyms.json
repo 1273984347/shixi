@@ -1,0 +1,1780 @@
+[
+ {
+  "paper": "2010",
+  "blank": "1",
+  "answer": "affected",
+  "syn": "influenced",
+  "why": "动词；lighting 后接宾语 productivity，替换后语义不变"
+ },
+ {
+  "paper": "2010",
+  "blank": "4",
+  "answer": "perplexing",
+  "syn": "puzzling",
+  "why": "形容词；修饰 behavior，两者均表令人费解"
+ },
+ {
+  "paper": "2010",
+  "blank": "7",
+  "answer": "so long as",
+  "syn": "as long as",
+  "why": "连词；引导条件状语，可无差别替换"
+ },
+ {
+  "paper": "2010",
+  "blank": "9",
+  "answer": "enough",
+  "syn": "sufficient",
+  "why": "形容词；sufficient to alter 与 enough to 等义"
+ },
+ {
+  "paper": "2010",
+  "blank": "12",
+  "answer": "contrary to",
+  "syn": "in contrast to",
+  "why": "介词短语；表与…相反，语义相同"
+ },
+ {
+  "paper": "2010",
+  "blank": "15",
+  "answer": "For example",
+  "syn": "For instance",
+  "why": "例证连接词；句首用法，含义相同"
+ },
+ {
+  "paper": "2010",
+  "blank": "17",
+  "answer": "continued",
+  "syn": "kept",
+  "why": "动词；kept to rise 与 continued to rise 同义"
+ },
+ {
+  "paper": "2010",
+  "blank": "18",
+  "answer": "However",
+  "syn": "Nevertheless",
+  "why": "转折连接词；均表转折，语义相同"
+ },
+ {
+  "paper": "2010",
+  "blank": "20",
+  "answer": "hitting",
+  "syn": "reaching",
+  "why": "动词；before reaching a plateau 同义"
+ },
+ {
+  "paper": "2011",
+  "blank": "1",
+  "answer": "despite",
+  "syn": "in spite of",
+  "why": "介词；despite 与 in spite of 同义"
+ },
+ {
+  "paper": "2011",
+  "blank": "2",
+  "answer": "produce",
+  "syn": "cause",
+  "why": "动词；does cause changes 与 does produce 同义"
+ },
+ {
+  "paper": "2011",
+  "blank": "2",
+  "answer": "produce",
+  "syn": "bring about",
+  "why": "动词；bring about changes 与 produce 同义"
+ },
+ {
+  "paper": "2011",
+  "blank": "3",
+  "answer": "boosting",
+  "syn": "increasing",
+  "why": "分词；increasing heart rate 与 boosting 同义"
+ },
+ {
+  "paper": "2011",
+  "blank": "3",
+  "answer": "boosting",
+  "syn": "raising",
+  "why": "分词；raising heart rate 与 boosting 同义"
+ },
+ {
+  "paper": "2011",
+  "blank": "4",
+  "answer": "sustain",
+  "syn": "maintain",
+  "why": "动词；difficult to maintain 与 sustain 同义"
+ },
+ {
+  "paper": "2011",
+  "blank": "6",
+  "answer": "In fact",
+  "syn": "Indeed",
+  "why": "连接副词；In fact 与 Indeed 同义"
+ },
+ {
+  "paper": "2011",
+  "blank": "7",
+  "answer": "opposite",
+  "syn": "reverse",
+  "why": "名词；the reverse 与 the opposite 同义"
+ },
+ {
+  "paper": "2011",
+  "blank": "8",
+  "answer": "relaxes",
+  "syn": "loosens",
+  "why": "动词；loosens muscles 与 relaxes 同义"
+ },
+ {
+  "paper": "2011",
+  "blank": "9",
+  "answer": "moderate",
+  "syn": "alleviate",
+  "why": "动词；alleviate the effects 与 moderate 同义"
+ },
+ {
+  "paper": "2011",
+  "blank": "10",
+  "answer": "physical",
+  "syn": "bodily",
+  "why": "形容词；bodily feedback 与 physical 同义"
+ },
+ {
+  "paper": "2011",
+  "blank": "16",
+  "answer": "hold",
+  "syn": "grip",
+  "why": "动词；grip a pen 与 hold a pen 同义"
+ },
+ {
+  "paper": "2011",
+  "blank": "16",
+  "answer": "hold",
+  "syn": "grasp",
+  "why": "动词；grasp a pen 与 hold a pen 同义"
+ },
+ {
+  "paper": "2011",
+  "blank": "18",
+  "answer": "reacted",
+  "syn": "responded",
+  "why": "动词；responded to cartoons 与 reacted 同义"
+ },
+ {
+  "paper": "2011",
+  "blank": "19",
+  "answer": "suggesting",
+  "syn": "indicating",
+  "why": "分词；indicating that 与 suggesting 同义"
+ },
+ {
+  "paper": "2011",
+  "blank": "19",
+  "answer": "suggesting",
+  "syn": "showing",
+  "why": "分词；showing that 与 suggesting 同义"
+ },
+ {
+  "paper": "2011",
+  "blank": "20",
+  "answer": "Similarly",
+  "syn": "Likewise",
+  "why": "连接副词；句首表类比，语义相同"
+ },
+ {
+  "paper": "2012",
+  "blank": "1",
+  "answer": "maintain",
+  "syn": "preserve",
+  "why": "动词；preserve legitimacy 与 maintain 同义"
+ },
+ {
+  "paper": "2012",
+  "blank": "1",
+  "answer": "maintain",
+  "syn": "retain",
+  "why": "动词；retain legitimacy 与 maintain 同义"
+ },
+ {
+  "paper": "2012",
+  "blank": "5",
+  "answer": "bound",
+  "syn": "constrained",
+  "why": "分词形容词；constrained by 与 bound by 同义"
+ },
+ {
+  "paper": "2012",
+  "blank": "6",
+  "answer": "subject",
+  "syn": "submit",
+  "why": "动词；submit itself to 与 subject 同义"
+ },
+ {
+  "paper": "2012",
+  "blank": "8",
+  "answer": "raise",
+  "syn": "pose",
+  "why": "动词；pose the question 与 raise 同义"
+ },
+ {
+  "paper": "2012",
+  "blank": "11",
+  "answer": "so",
+  "syn": "so that",
+  "why": "连词；so that 引导目的状语，语义不变"
+ },
+ {
+  "paper": "2012",
+  "blank": "12",
+  "answer": "upset",
+  "syn": "oust",
+  "why": "动词；oust those in power 与 upset 同义"
+ },
+ {
+  "paper": "2012",
+  "blank": "13",
+  "answer": "cultivate",
+  "syn": "foster",
+  "why": "动词；foster support 与 cultivate 同义"
+ },
+ {
+  "paper": "2012",
+  "blank": "14",
+  "answer": "tied",
+  "syn": "linked",
+  "why": "形容词；closely linked 与 closely tied 同义"
+ },
+ {
+  "paper": "2012",
+  "blank": "14",
+  "answer": "tied",
+  "syn": "connected",
+  "why": "形容词；closely connected 与 closely tied 同义"
+ },
+ {
+  "paper": "2012",
+  "blank": "18",
+  "answer": "address",
+  "syn": "tackle",
+  "why": "动词；tackle doubts 与 address 同义"
+ },
+ {
+  "paper": "2012",
+  "blank": "19",
+  "answer": "accountable",
+  "syn": "answerable",
+  "why": "形容词；answerable to 与 accountable 同义"
+ },
+ {
+  "paper": "2012",
+  "blank": "20",
+  "answer": "as a result",
+  "syn": "consequently",
+  "why": "连接副词；表结果，语义相同"
+ },
+ {
+  "paper": "2012",
+  "blank": "20",
+  "answer": "as a result",
+  "syn": "therefore",
+  "why": "连接副词；表结果，语义相同"
+ },
+ {
+  "paper": "2013",
+  "blank": "1",
+  "answer": "grants",
+  "syn": "allows",
+  "why": "动词；allows the ability 与 grants 同义"
+ },
+ {
+  "paper": "2013",
+  "blank": "1",
+  "answer": "grants",
+  "syn": "gives",
+  "why": "动词；gives the ability 与 grants 同义"
+ },
+ {
+  "paper": "2013",
+  "blank": "2",
+  "answer": "external",
+  "syn": "outside",
+  "why": "形容词；outside factors 与 external 同义"
+ },
+ {
+  "paper": "2013",
+  "blank": "4",
+  "answer": "For example",
+  "syn": "For instance",
+  "why": "例证连接词；句首用法，含义相同"
+ },
+ {
+  "paper": "2013",
+  "blank": "5",
+  "answer": "fearful",
+  "syn": "afraid",
+  "why": "形容词；afraid of 与 fearful of 同义"
+ },
+ {
+  "paper": "2013",
+  "blank": "6",
+  "answer": "on",
+  "syn": "regarding",
+  "why": "介词；regarding crime 与 on crime 同义"
+ },
+ {
+  "paper": "2013",
+  "blank": "8",
+  "answer": "test",
+  "syn": "check",
+  "why": "动词；check this idea 与 test 同义"
+ },
+ {
+  "paper": "2013",
+  "blank": "8",
+  "answer": "test",
+  "syn": "examine",
+  "why": "动词；examine this idea 与 test 同义"
+ },
+ {
+  "paper": "2013",
+  "blank": "9",
+  "answer": "success",
+  "syn": "result",
+  "why": "名词；the result of 与 the success of 同义"
+ },
+ {
+  "paper": "2013",
+  "blank": "10",
+  "answer": "chosen",
+  "syn": "selected",
+  "why": "分词；selected 与 chosen 同义"
+ },
+ {
+  "paper": "2013",
+  "blank": "10",
+  "answer": "chosen",
+  "syn": "picked",
+  "why": "分词；picked 与 chosen 同义"
+ },
+ {
+  "paper": "2013",
+  "blank": "12",
+  "answer": "conducted",
+  "syn": "held",
+  "why": "动词；interviews held by 与 conducted by 同义"
+ },
+ {
+  "paper": "2013",
+  "blank": "13",
+  "answer": "rated",
+  "syn": "scored",
+  "why": "动词；scored applicants 与 rated 同义"
+ },
+ {
+  "paper": "2013",
+  "blank": "13",
+  "answer": "rated",
+  "syn": "graded",
+  "why": "动词；graded applicants 与 rated 同义"
+ },
+ {
+  "paper": "2013",
+  "blank": "16",
+  "answer": "marked",
+  "syn": "scored",
+  "why": "分词；scored out of 800 与 marked 同义"
+ },
+ {
+  "paper": "2013",
+  "blank": "18",
+  "answer": "drop",
+  "syn": "fall",
+  "why": "动词；fall by 0.075 points 与 drop 同义"
+ },
+ {
+  "paper": "2013",
+  "blank": "18",
+  "answer": "drop",
+  "syn": "decrease",
+  "why": "动词；decrease by 0.075 points 与 drop 同义"
+ },
+ {
+  "paper": "2013",
+  "blank": "19",
+  "answer": "undo",
+  "syn": "reverse",
+  "why": "动词；reverse the effects 与 undo 同义"
+ },
+ {
+  "paper": "2013",
+  "blank": "19",
+  "answer": "undo",
+  "syn": "offset",
+  "why": "动词；offset the effects 与 undo 同义"
+ },
+ {
+  "paper": "2013",
+  "blank": "20",
+  "answer": "necessary",
+  "syn": "required",
+  "why": "形容词；have been required 与 necessary 同义"
+ },
+ {
+  "paper": "2014",
+  "blank": "4",
+  "answer": "damaging",
+  "syn": "harmful",
+  "why": "形容词；harmful impact 与 damaging 同义"
+ },
+ {
+  "paper": "2014",
+  "blank": "4",
+  "answer": "damaging",
+  "syn": "detrimental",
+  "why": "形容词；detrimental impact 与 damaging 同义"
+ },
+ {
+  "paper": "2014",
+  "blank": "7",
+  "answer": "workouts",
+  "syn": "exercises",
+  "why": "名词；mental exercises 与 workouts 同义"
+ },
+ {
+  "paper": "2014",
+  "blank": "11",
+  "answer": "However",
+  "syn": "Nevertheless",
+  "why": "转折连接词；均表转折，语义相同"
+ },
+ {
+  "paper": "2014",
+  "blank": "14",
+  "answer": "sharpness",
+  "syn": "acuity",
+  "why": "名词；mental acuity 与 sharpness 同义"
+ },
+ {
+  "paper": "2014",
+  "blank": "15",
+  "answer": "allows",
+  "syn": "enables",
+  "why": "动词；enables you to 与 allows 同义"
+ },
+ {
+  "paper": "2014",
+  "blank": "17",
+  "answer": "on",
+  "syn": "about",
+  "why": "介词；feedback about performance 与 on 同义"
+ },
+ {
+  "paper": "2014",
+  "blank": "17",
+  "answer": "on",
+  "syn": "regarding",
+  "why": "介词；feedback regarding performance 同义"
+ },
+ {
+  "paper": "2014",
+  "blank": "18",
+  "answer": "constantly",
+  "syn": "continually",
+  "why": "副词；continually modifies 与 constantly 同义"
+ },
+ {
+  "paper": "2015",
+  "blank": "6",
+  "answer": "insignificant",
+  "syn": "negligible",
+  "why": "形容词；1% may seem negligible 同义"
+ },
+ {
+  "paper": "2015",
+  "blank": "10",
+  "answer": "Perhaps",
+  "syn": "Maybe",
+  "why": "副词；Perhaps 与 Maybe 同义"
+ },
+ {
+  "paper": "2015",
+  "blank": "13",
+  "answer": "rather than",
+  "syn": "instead of",
+  "why": "介词短语；instead of 与 rather than 同义"
+ },
+ {
+  "paper": "2015",
+  "blank": "13",
+  "answer": "rather than",
+  "syn": "as opposed to",
+  "why": "介词短语；as opposed to 与 rather than 同义"
+ },
+ {
+  "paper": "2015",
+  "blank": "14",
+  "answer": "benefits",
+  "syn": "advantages",
+  "why": "名词；the advantages of 与 benefits of 同义"
+ },
+ {
+  "paper": "2015",
+  "blank": "15",
+  "answer": "faster",
+  "syn": "quicker",
+  "why": "副词；evolving quicker 与 faster 同义"
+ },
+ {
+  "paper": "2015",
+  "blank": "15",
+  "answer": "faster",
+  "syn": "more rapidly",
+  "why": "副词；more rapidly 与 faster 同义"
+ },
+ {
+  "paper": "2015",
+  "blank": "16",
+  "answer": "understand",
+  "syn": "comprehend",
+  "why": "动词；comprehend why 与 understand 同义"
+ },
+ {
+  "paper": "2015",
+  "blank": "17",
+  "answer": "contributory",
+  "syn": "contributing",
+  "why": "形容词；a major contributing factor 同义"
+ },
+ {
+  "paper": "2015",
+  "blank": "18",
+  "answer": "tendency",
+  "syn": "inclination",
+  "why": "名词；people's inclination 与 tendency 同义"
+ },
+ {
+  "paper": "2015",
+  "blank": "18",
+  "answer": "tendency",
+  "syn": "propensity",
+  "why": "名词；propensity 与 tendency 同义"
+ },
+ {
+  "paper": "2015",
+  "blank": "20",
+  "answer": "see",
+  "syn": "ensure",
+  "why": "动词；ensure that 与 see that 同义"
+ },
+ {
+  "paper": "2016",
+  "blank": "1",
+  "answer": "as well as",
+  "syn": "along with",
+  "why": "介词短语，均表“连同”，句中可无差别替换"
+ },
+ {
+  "paper": "2016",
+  "blank": "2",
+  "answer": "decide on",
+  "syn": "choose",
+  "why": "动词，句中均表“自行选定配偶”"
+ },
+ {
+  "paper": "2016",
+  "blank": "3",
+  "answer": "arrange",
+  "syn": "handle",
+  "why": "动词，句中均表“操办婚事谈判”"
+ },
+ {
+  "paper": "2016",
+  "blank": "4",
+  "answer": "In theory",
+  "syn": "in principle",
+  "why": "介词短语，均表“理论上”，句首可替换"
+ },
+ {
+  "paper": "2016",
+  "blank": "7",
+  "answer": "but",
+  "syn": "yet",
+  "why": "转折连词，可无差别替换且不需逗号"
+ },
+ {
+  "paper": "2016",
+  "blank": "9",
+  "answer": "tying",
+  "syn": "fastening",
+  "why": "动名词，句中均表“系上”棉线"
+ },
+ {
+  "paper": "2016",
+  "blank": "11",
+  "answer": "union",
+  "syn": "marriage",
+  "why": "名词，句中均指“婚姻结合”"
+ },
+ {
+  "paper": "2016",
+  "blank": "12",
+  "answer": "live",
+  "syn": "stay",
+  "why": "动词，句中均表“与岳父母同住”"
+ },
+ {
+  "paper": "2016",
+  "blank": "12",
+  "answer": "live",
+  "syn": "reside",
+  "why": "动词，句中均表“与岳父母同住”"
+ },
+ {
+  "paper": "2016",
+  "blank": "13",
+  "answer": "until",
+  "syn": "till",
+  "why": "连词，与until同义，句中可替换"
+ },
+ {
+  "paper": "2016",
+  "blank": "14",
+  "answer": "obtain",
+  "syn": "get",
+  "why": "动词，句中均表“取得离婚”"
+ },
+ {
+  "paper": "2016",
+  "blank": "15",
+  "answer": "viewed",
+  "syn": "regarded",
+  "why": "动词被动，句中均表“被视为”"
+ },
+ {
+  "paper": "2016",
+  "blank": "18",
+  "answer": "divided",
+  "syn": "split",
+  "why": "动词被动，句中均表“平分”"
+ },
+ {
+  "paper": "2016",
+  "blank": "20",
+  "answer": "while",
+  "syn": "whereas",
+  "why": "连词对比，句中可无差别替换"
+ },
+ {
+  "paper": "2016",
+  "blank": "20",
+  "answer": "while",
+  "syn": "but",
+  "why": "连词对比，句中可无差别替换"
+ },
+ {
+  "paper": "2017",
+  "blank": "2",
+  "answer": "connected",
+  "syn": "attached",
+  "why": "形容词，句中均表“与他人相连亲近”"
+ },
+ {
+  "paper": "2017",
+  "blank": "3",
+  "answer": "host",
+  "syn": "a multitude of",
+  "why": "数量短语，均表“大量”，可无差别替换"
+ },
+ {
+  "paper": "2017",
+  "blank": "3",
+  "answer": "host",
+  "syn": "a large number of",
+  "why": "数量短语，均表“大量”，可无差别替换"
+ },
+ {
+  "paper": "2017",
+  "blank": "4",
+  "answer": "avoid",
+  "syn": "prevent",
+  "why": "动词，句中均表“使不生病”"
+ },
+ {
+  "paper": "2017",
+  "blank": "7",
+  "answer": "exposed",
+  "syn": "subjected",
+  "why": "形容词，be subjected to 与 be exposed to 同义"
+ },
+ {
+  "paper": "2017",
+  "blank": "9",
+  "answer": "calculated",
+  "syn": "found",
+  "why": "动词过去式，句中均表“算出”"
+ },
+ {
+  "paper": "2017",
+  "blank": "9",
+  "answer": "calculated",
+  "syn": "determined",
+  "why": "动词过去式，句中均表“算出”"
+ },
+ {
+  "paper": "2017",
+  "blank": "10",
+  "answer": "explained",
+  "syn": "accounted for",
+  "why": "动词短语，句中均表“占约32%”"
+ },
+ {
+  "paper": "2017",
+  "blank": "10",
+  "answer": "explained",
+  "syn": "made up",
+  "why": "动词短语，句中均表“占约32%”"
+ },
+ {
+  "paper": "2017",
+  "blank": "13",
+  "answer": "increased",
+  "syn": "greater",
+  "why": "形容词，句中均表“更高的患病风险”"
+ },
+ {
+  "paper": "2017",
+  "blank": "13",
+  "answer": "increased",
+  "syn": "elevated",
+  "why": "形容词，句中均表“更高的患病风险”"
+ },
+ {
+  "paper": "2017",
+  "blank": "14",
+  "answer": "associated",
+  "syn": "linked",
+  "why": "形容词，与stress搭配均表“相关”"
+ },
+ {
+  "paper": "2017",
+  "blank": "14",
+  "answer": "associated",
+  "syn": "connected",
+  "why": "形容词，与stress搭配均表“相关”"
+ },
+ {
+  "paper": "2017",
+  "blank": "15",
+  "answer": "generate",
+  "syn": "create",
+  "why": "动词，句中均表“产生”感觉"
+ },
+ {
+  "paper": "2017",
+  "blank": "15",
+  "answer": "generate",
+  "syn": "produce",
+  "why": "动词，句中均表“产生”感觉"
+ },
+ {
+  "paper": "2017",
+  "blank": "17",
+  "answer": "attribute",
+  "syn": "credit",
+  "why": "动词，句中均表“把益处归因于”"
+ },
+ {
+  "paper": "2017",
+  "blank": "17",
+  "answer": "attribute",
+  "syn": "ascribe",
+  "why": "动词，句中均表“把益处归因于”"
+ },
+ {
+  "paper": "2017",
+  "blank": "18",
+  "answer": "because",
+  "syn": "since",
+  "why": "连词，句中均表原因"
+ },
+ {
+  "paper": "2017",
+  "blank": "19",
+  "answer": "remains",
+  "syn": "stays",
+  "why": "动词，句中均表“仍留在”脑中"
+ },
+ {
+  "paper": "2017",
+  "blank": "19",
+  "answer": "remains",
+  "syn": "persists",
+  "why": "动词，句中均表“仍留在”脑中"
+ },
+ {
+  "paper": "2017",
+  "blank": "20",
+  "answer": "influences",
+  "syn": "affects",
+  "why": "动词，句中均表“影响”情绪与行为"
+ },
+ {
+  "paper": "2018",
+  "blank": "2",
+  "answer": "faith",
+  "syn": "trust",
+  "why": "名词，put ... in the wrong place 语境下同义"
+ },
+ {
+  "paper": "2018",
+  "blank": "2",
+  "answer": "faith",
+  "syn": "confidence",
+  "why": "名词，put ... in the wrong place 语境下同义"
+ },
+ {
+  "paper": "2018",
+  "blank": "3",
+  "answer": "price",
+  "syn": "cost",
+  "why": "名词，carry a high price/cost 同义"
+ },
+ {
+  "paper": "2018",
+  "blank": "4",
+  "answer": "Then",
+  "syn": "thus",
+  "why": "连接副词，句首表推论可替换"
+ },
+ {
+  "paper": "2018",
+  "blank": "6",
+  "answer": "produces",
+  "syn": "generates",
+  "why": "动词，句中均表“产生”愉悦感"
+ },
+ {
+  "paper": "2018",
+  "blank": "6",
+  "answer": "produces",
+  "syn": "creates",
+  "why": "动词，句中均表“产生”愉悦感"
+ },
+ {
+  "paper": "2018",
+  "blank": "7",
+  "answer": "connect",
+  "syn": "bond",
+  "why": "动词，句中均表“彼此联结”"
+ },
+ {
+  "paper": "2018",
+  "blank": "9",
+  "answer": "mood",
+  "syn": "frame of mind",
+  "why": "名词短语，句中均指“心理状态”"
+ },
+ {
+  "paper": "2018",
+  "blank": "11",
+  "answer": "Lucky",
+  "syn": "luckily",
+  "why": "副词，句首均表“幸运的是”"
+ },
+ {
+  "paper": "2018",
+  "blank": "12",
+  "answer": "protect",
+  "syn": "shield",
+  "why": "动词，句中均表“保护我们”"
+ },
+ {
+  "paper": "2018",
+  "blank": "12",
+  "answer": "protect",
+  "syn": "safeguard",
+  "why": "动词，句中均表“保护我们”"
+ },
+ {
+  "paper": "2018",
+  "blank": "16",
+  "answer": "discovered",
+  "syn": "saw",
+  "why": "动词过去式，句中均表“看出/发现”"
+ },
+ {
+  "paper": "2018",
+  "blank": "17",
+  "answer": "fooled",
+  "syn": "deceived",
+  "why": "动词过去式，句中均表“欺骗”"
+ },
+ {
+  "paper": "2018",
+  "blank": "18",
+  "answer": "willing",
+  "syn": "ready",
+  "why": "形容词，be willing/ready to do 同义"
+ },
+ {
+  "paper": "2018",
+  "blank": "19",
+  "answer": "In contrast",
+  "syn": "by contrast",
+  "why": "对比短语，句首可无差别替换"
+ },
+ {
+  "paper": "2018",
+  "blank": "20",
+  "answer": "unreliable",
+  "syn": "untrustworthy",
+  "why": "形容词，句中均指“不可靠的”测试者"
+ },
+ {
+  "paper": "2019",
+  "blank": "1",
+  "answer": "Few",
+  "syn": "not many",
+  "why": "数量词，句中均表“很少有人”"
+ },
+ {
+  "paper": "2019",
+  "blank": "2",
+  "answer": "run",
+  "syn": "operate",
+  "why": "动词，run on batteries 同义搭配"
+ },
+ {
+  "paper": "2019",
+  "blank": "2",
+  "answer": "run",
+  "syn": "work",
+  "why": "动词，run on batteries 同义搭配"
+ },
+ {
+  "paper": "2019",
+  "blank": "4",
+  "answer": "literally",
+  "syn": "actually",
+  "why": "强调副词，句中均表“真的不能”"
+ },
+ {
+  "paper": "2019",
+  "blank": "8",
+  "answer": "way",
+  "syn": "direction",
+  "why": "名词，Which way/direction is downhill 同义"
+ },
+ {
+  "paper": "2019",
+  "blank": "9",
+  "answer": "So",
+  "syn": "therefore",
+  "why": "连接副词，句首表推论可替换"
+ },
+ {
+  "paper": "2019",
+  "blank": "9",
+  "answer": "So",
+  "syn": "thus",
+  "why": "连接副词，句首表推论可替换"
+ },
+ {
+  "paper": "2019",
+  "blank": "10",
+  "answer": "eventually",
+  "syn": "ultimately",
+  "why": "副词，句中均表“最终”"
+ },
+ {
+  "paper": "2019",
+  "blank": "10",
+  "answer": "eventually",
+  "syn": "finally",
+  "why": "副词，句中均表“最终”"
+ },
+ {
+  "paper": "2019",
+  "blank": "11",
+  "answer": "surprised",
+  "syn": "amazed",
+  "why": "形容词，be amazed at how 同义"
+ },
+ {
+  "paper": "2019",
+  "blank": "11",
+  "answer": "surprised",
+  "syn": "astonished",
+  "why": "形容词，be amazed at how 同义"
+ },
+ {
+  "paper": "2019",
+  "blank": "12",
+  "answer": "option",
+  "syn": "choice",
+  "why": "名词，句中均指“又一个办法”"
+ },
+ {
+  "paper": "2019",
+  "blank": "12",
+  "answer": "option",
+  "syn": "alternative",
+  "why": "名词，句中均指“又一个办法”"
+ },
+ {
+  "paper": "2019",
+  "blank": "13",
+  "answer": "For example",
+  "syn": "for instance",
+  "why": "例证短语，句首可无差别替换"
+ },
+ {
+  "paper": "2019",
+  "blank": "14",
+  "answer": "spot",
+  "syn": "see",
+  "why": "动词，句中均表“看出”林间空隙"
+ },
+ {
+  "paper": "2019",
+  "blank": "14",
+  "answer": "spot",
+  "syn": "notice",
+  "why": "动词，句中均表“看出”林间空隙"
+ },
+ {
+  "paper": "2019",
+  "blank": "15",
+  "answer": "through",
+  "syn": "across",
+  "why": "介词，carve through/across the woods 同义"
+ },
+ {
+  "paper": "2019",
+  "blank": "16",
+  "answer": "breaks",
+  "syn": "gaps",
+  "why": "名词，the breaks/gaps in the tree line 同义"
+ },
+ {
+  "paper": "2019",
+  "blank": "16",
+  "answer": "breaks",
+  "syn": "openings",
+  "why": "名词，the breaks/gaps in the tree line 同义"
+ },
+ {
+  "paper": "2019",
+  "blank": "17",
+  "answer": "artificial",
+  "syn": "man-made",
+  "why": "形容词，句中均指“人为的”光源"
+ },
+ {
+  "paper": "2019",
+  "blank": "18",
+  "answer": "Finally",
+  "syn": "lastly",
+  "why": "连接副词，句首表最后一点可替换"
+ },
+ {
+  "paper": "2019",
+  "blank": "19",
+  "answer": "marks",
+  "syn": "traces",
+  "why": "名词，句中均指“留在地表的痕迹”"
+ },
+ {
+  "paper": "2019",
+  "blank": "19",
+  "answer": "marks",
+  "syn": "signs",
+  "why": "名词，句中均指“留在地表的痕迹”"
+ },
+ {
+  "paper": "2019",
+  "blank": "20",
+  "answer": "lead",
+  "syn": "guide",
+  "why": "动词，句中均表“引你到”有人处"
+ },
+ {
+  "paper": "2019",
+  "blank": "20",
+  "answer": "lead",
+  "syn": "direct",
+  "why": "动词，句中均表“引你到”有人处"
+ },
+ {
+  "paper": "2021",
+  "blank": "2",
+  "answer": "generally",
+  "syn": "typically",
+  "why": "副词，句中均表“一般而言”"
+ },
+ {
+  "paper": "2021",
+  "blank": "2",
+  "answer": "generally",
+  "syn": "usually",
+  "why": "副词，句中均表“一般而言”"
+ },
+ {
+  "paper": "2021",
+  "blank": "4",
+  "answer": "accumulation",
+  "syn": "buildup",
+  "why": "名词，句中均指“腹部脂肪堆积”"
+ },
+ {
+  "paper": "2021",
+  "blank": "5",
+  "answer": "possibility",
+  "syn": "chance",
+  "why": "名词，the possibility/chance that 同义"
+ },
+ {
+  "paper": "2021",
+  "blank": "5",
+  "answer": "possibility",
+  "syn": "likelihood",
+  "why": "名词，the possibility/chance that 同义"
+ },
+ {
+  "paper": "2021",
+  "blank": "6",
+  "answer": "delay",
+  "syn": "postpone",
+  "why": "动词，句中均表“延缓这种衰退”"
+ },
+ {
+  "paper": "2021",
+  "blank": "7",
+  "answer": "included",
+  "syn": "contained",
+  "why": "动词过去式，句中均表“包含”测量数据"
+ },
+ {
+  "paper": "2021",
+  "blank": "7",
+  "answer": "included",
+  "syn": "comprised",
+  "why": "动词过去式，句中均表“包含”测量数据"
+ },
+ {
+  "paper": "2021",
+  "blank": "8",
+  "answer": "compared",
+  "syn": "matched",
+  "why": "动词过去式，句中均表“与…作比较”"
+ },
+ {
+  "paper": "2021",
+  "blank": "10",
+  "answer": "scored",
+  "syn": "performed",
+  "why": "动词过去式，句中均表“测评成绩更差”"
+ },
+ {
+  "paper": "2021",
+  "blank": "11",
+  "answer": "went by",
+  "syn": "passed",
+  "why": "动词过去式，句中均表“岁月流逝”"
+ },
+ {
+  "paper": "2021",
+  "blank": "12",
+  "answer": "attributable",
+  "syn": "due",
+  "why": "形容词，be attributable/due to 同义"
+ },
+ {
+  "paper": "2021",
+  "blank": "12",
+  "answer": "attributable",
+  "syn": "ascribed",
+  "why": "形容词，be attributable/due to 同义"
+ },
+ {
+  "paper": "2021",
+  "blank": "13",
+  "answer": "involved",
+  "syn": "implicated",
+  "why": "形容词，句中均表“牵涉其中”"
+ },
+ {
+  "paper": "2021",
+  "blank": "14",
+  "answer": "explain",
+  "syn": "account for",
+  "why": "动词，句中均表“解释这些差异”"
+ },
+ {
+  "paper": "2021",
+  "blank": "14",
+  "answer": "explain",
+  "syn": "clarify",
+  "why": "动词，句中均表“解释这些差异”"
+ },
+ {
+  "paper": "2021",
+  "blank": "15",
+  "answer": "treatments",
+  "syn": "therapies",
+  "why": "名词，句中均指“不同的治疗方案”"
+ },
+ {
+  "paper": "2021",
+  "blank": "15",
+  "answer": "treatments",
+  "syn": "remedies",
+  "why": "名词，句中均指“不同的治疗方案”"
+ },
+ {
+  "paper": "2021",
+  "blank": "16",
+  "answer": "Meanwhile",
+  "syn": "in the meantime",
+  "why": "连接副词，句首表同时可替换"
+ },
+ {
+  "paper": "2021",
+  "blank": "16",
+  "answer": "Meanwhile",
+  "syn": "at the same time",
+  "why": "连接副词，句首表同时可替换"
+ },
+ {
+  "paper": "2021",
+  "blank": "17",
+  "answer": "take",
+  "syn": "follow",
+  "why": "动词，take/follow steps 同义"
+ },
+ {
+  "paper": "2021",
+  "blank": "18",
+  "answer": "well-being",
+  "syn": "health",
+  "why": "名词，physical and mental health 同义"
+ },
+ {
+  "paper": "2021",
+  "blank": "18",
+  "answer": "well-being",
+  "syn": "wellness",
+  "why": "名词，physical and mental health 同义"
+ },
+ {
+  "paper": "2021",
+  "blank": "19",
+  "answer": "level",
+  "syn": "amount",
+  "why": "名词，句中均指“运动量”"
+ },
+ {
+  "paper": "2021",
+  "blank": "20",
+  "answer": "diet",
+  "syn": "regimen",
+  "why": "名词，句中均指“饮食方式”"
+ },
+ {
+  "paper": "2022",
+  "blank": "1",
+  "answer": "coined",
+  "syn": "invented",
+  "why": "动词；the term ... was ___ around 可无差别替换"
+ },
+ {
+  "paper": "2022",
+  "blank": "3",
+  "answer": "Though",
+  "syn": "Although",
+  "why": "让步连词；让步句首可互换"
+ },
+ {
+  "paper": "2022",
+  "blank": "7",
+  "answer": "argued",
+  "syn": "asserted",
+  "why": "动词；have argued that 可换 assert"
+ },
+ {
+  "paper": "2022",
+  "blank": "8",
+  "answer": "forming",
+  "syn": "creating",
+  "why": "动词；forming a plant nervous system 等价"
+ },
+ {
+  "paper": "2022",
+  "blank": "9",
+  "answer": "analogous",
+  "syn": "similar",
+  "why": "形容词；___ to that in animals 等价"
+ },
+ {
+  "paper": "2022",
+  "blank": "13",
+  "answer": "However",
+  "syn": "Nevertheless",
+  "why": "句子连接副词；表转折可互换"
+ },
+ {
+  "paper": "2022",
+  "blank": "15",
+  "answer": "level",
+  "syn": "degree",
+  "why": "名词；a threshold ___ of complexity 等价"
+ },
+ {
+  "paper": "2022",
+  "blank": "17",
+  "answer": "chances",
+  "syn": "odds",
+  "why": "名词；the ___ that ... are zero 等价"
+ },
+ {
+  "paper": "2022",
+  "blank": "17",
+  "answer": "chances",
+  "syn": "likelihood",
+  "why": "名词；the ___ that ... is zero 等价"
+ },
+ {
+  "paper": "2022",
+  "blank": "18",
+  "answer": "danger",
+  "syn": "peril",
+  "why": "名词；run away from ___ 等价"
+ },
+ {
+  "paper": "2022",
+  "blank": "20",
+  "answer": "poor",
+  "syn": "bad",
+  "why": "形容词；a very ___ evolutionary strategy 等价"
+ },
+ {
+  "paper": "2023",
+  "blank": "1",
+  "answer": "located",
+  "syn": "situated",
+  "why": "动词；were typically ___ outside 等价"
+ },
+ {
+  "paper": "2023",
+  "blank": "3",
+  "answer": "combination",
+  "syn": "blend",
+  "why": "名词；a ___ of two words 等价"
+ },
+ {
+  "paper": "2023",
+  "blank": "4",
+  "answer": "describe",
+  "syn": "depict",
+  "why": "动词；used to ___ a group 等价"
+ },
+ {
+  "paper": "2023",
+  "blank": "5",
+  "answer": "such as",
+  "syn": "for example",
+  "why": "举例短语；列举例证等价"
+ },
+ {
+  "paper": "2023",
+  "blank": "6",
+  "answer": "construction",
+  "syn": "building",
+  "why": "名词；the ___ of the Caravanserais 等价"
+ },
+ {
+  "paper": "2023",
+  "blank": "7",
+  "answer": "faced",
+  "syn": "confronted",
+  "why": "动词；___ the possibility 等价"
+ },
+ {
+  "paper": "2023",
+  "blank": "8",
+  "answer": "subjected",
+  "syn": "exposed",
+  "why": "动词；be ___ to extreme conditions 等价"
+ },
+ {
+  "paper": "2023",
+  "blank": "9",
+  "answer": "so that",
+  "syn": "in order that",
+  "why": "目的连词；表目的等价"
+ },
+ {
+  "paper": "2023",
+  "blank": "10",
+  "answer": "meeting",
+  "syn": "gathering",
+  "why": "名词；an informal ___ point 等价"
+ },
+ {
+  "paper": "2023",
+  "blank": "11",
+  "answer": "As a result",
+  "syn": "Consequently",
+  "why": "结果连接词；等价"
+ },
+ {
+  "paper": "2023",
+  "blank": "13",
+  "answer": "as well as",
+  "syn": "in addition to",
+  "why": "并列短语；表附加等价"
+ },
+ {
+  "paper": "2023",
+  "blank": "14",
+  "answer": "influencing",
+  "syn": "affecting",
+  "why": "动词；greatly ___ the development 等价"
+ },
+ {
+  "paper": "2023",
+  "blank": "15",
+  "answer": "aided",
+  "syn": "helped",
+  "why": "动词；___ in the trade 等价"
+ },
+ {
+  "paper": "2023",
+  "blank": "18",
+  "answer": "believed",
+  "syn": "thought",
+  "why": "动词；It is ___ that 等价"
+ },
+ {
+  "paper": "2024",
+  "blank": "2",
+  "answer": "improving",
+  "syn": "enhancing",
+  "why": "动词；essential in ___ access 等价"
+ },
+ {
+  "paper": "2024",
+  "blank": "3",
+  "answer": "convenience",
+  "syn": "ease",
+  "why": "名词；provide general ___ 等价"
+ },
+ {
+  "paper": "2024",
+  "blank": "4",
+  "answer": "previously",
+  "syn": "earlier",
+  "why": "副词；six years ___ 等价"
+ },
+ {
+  "paper": "2024",
+  "blank": "5",
+  "answer": "started out",
+  "syn": "began",
+  "why": "动词；They ___ as a novelty 等价"
+ },
+ {
+  "paper": "2024",
+  "blank": "6",
+  "answer": "benefits",
+  "syn": "advantages",
+  "why": "名词；their ___ have extended 等价"
+ },
+ {
+  "paper": "2024",
+  "blank": "7",
+  "answer": "useful",
+  "syn": "helpful",
+  "why": "形容词；在忙碌场所表有用，与 helpful 等价"
+ },
+ {
+  "paper": "2024",
+  "blank": "8",
+  "answer": "act as",
+  "syn": "serve as",
+  "why": "动词；___ crowd management 等价"
+ },
+ {
+  "paper": "2024",
+  "blank": "9",
+  "answer": "As well as",
+  "syn": "Besides",
+  "why": "并列短语；___ making access easier 等价"
+ },
+ {
+  "paper": "2024",
+  "blank": "10",
+  "answer": "occupied",
+  "syn": "used",
+  "why": "动词；the area ___ by them 等价"
+ },
+ {
+  "paper": "2024",
+  "blank": "11",
+  "answer": "allow",
+  "syn": "enable",
+  "why": "动词；___ smaller buildings to do 等价"
+ },
+ {
+  "paper": "2024",
+  "blank": "11",
+  "answer": "allow",
+  "syn": "permit",
+  "why": "动词；___ X to do 等价"
+ },
+ {
+  "paper": "2024",
+  "blank": "13",
+  "answer": "relying on",
+  "syn": "depending on",
+  "why": "动词短语；each ___ specific signals 等价"
+ },
+ {
+  "paper": "2024",
+  "blank": "16",
+  "answer": "analyses",
+  "syn": "examines",
+  "why": "动词；system ___ the light 等价"
+ },
+ {
+  "paper": "2024",
+  "blank": "17",
+  "answer": "complement",
+  "syn": "suit",
+  "why": "动词；chosen to ___ the environments 等价"
+ },
+ {
+  "paper": "2024",
+  "blank": "18",
+  "answer": "For example",
+  "syn": "For instance",
+  "why": "举例短语；可互换"
+ },
+ {
+  "paper": "2024",
+  "blank": "19",
+  "answer": "suit",
+  "syn": "fit",
+  "why": "动词；might not ___ a door 等价"
+ },
+ {
+  "paper": "2024",
+  "blank": "20",
+  "answer": "appropriate",
+  "syn": "suitable",
+  "why": "形容词；more ___ to limit 等价"
+ },
+ {
+  "paper": "2025",
+  "blank": "1",
+  "answer": "prone",
+  "syn": "susceptible",
+  "why": "形容词；is ___ to earthquakes 等价"
+ },
+ {
+  "paper": "2025",
+  "blank": "2",
+  "answer": "gradually",
+  "syn": "slowly",
+  "why": "副词；to ___ sink 等价"
+ },
+ {
+  "paper": "2025",
+  "blank": "3",
+  "answer": "submerged",
+  "syn": "flooded",
+  "why": "动词；sea rise ___ the city 等价"
+ },
+ {
+  "paper": "2025",
+  "blank": "7",
+  "answer": "protected",
+  "syn": "shielded",
+  "why": "动词；barrier that ___ the site 等价"
+ },
+ {
+  "paper": "2025",
+  "blank": "8",
+  "answer": "gathering",
+  "syn": "collecting",
+  "why": "动词；survey was ___ data 等价"
+ },
+ {
+  "paper": "2025",
+  "blank": "11",
+  "answer": "examine",
+  "syn": "inspect",
+  "why": "动词；to ___ the location 等价"
+ },
+ {
+  "paper": "2025",
+  "blank": "12",
+  "answer": "Despite",
+  "syn": "In spite of",
+  "why": "让步介词短语；可互换"
+ },
+ {
+  "paper": "2025",
+  "blank": "13",
+  "answer": "undisturbed",
+  "syn": "untouched",
+  "why": "形容词；lie ___ for decades 等价"
+ },
+ {
+  "paper": "2025",
+  "blank": "14",
+  "answer": "resumed",
+  "syn": "renewed",
+  "why": "动词；___ the excavation 等价"
+ },
+ {
+  "paper": "2025",
+  "blank": "14",
+  "answer": "resumed",
+  "syn": "restarted",
+  "why": "动词；___ the excavation 等价"
+ },
+ {
+  "paper": "2025",
+  "blank": "15",
+  "answer": "techniques",
+  "syn": "methods",
+  "why": "名词；archaeology ___ and tools 等价"
+ },
+ {
+  "paper": "2025",
+  "blank": "16",
+  "answer": "employed",
+  "syn": "used",
+  "why": "动词；team ___ robotics 等价"
+ },
+ {
+  "paper": "2025",
+  "blank": "18",
+  "answer": "connected",
+  "syn": "linked",
+  "why": "动词；roads ___ 50 buildings 等价"
+ },
+ {
+  "paper": "2025",
+  "blank": "19",
+  "answer": "suggesting",
+  "syn": "indicating",
+  "why": "动词；loom weights, ___ ... 等价"
+ },
+ {
+  "paper": "2025",
+  "blank": "20",
+  "answer": "robust",
+  "syn": "strong",
+  "why": "形容词；a ___ textile industry 等价"
+ },
+ {
+  "paper": "2026",
+  "blank": "1",
+  "answer": "Still",
+  "syn": "Yet",
+  "why": "让步副词；句首表仍可换 yet"
+ },
+ {
+  "paper": "2026",
+  "blank": "4",
+  "answer": "Combining",
+  "syn": "merging",
+  "why": "动词；___ human creativity and AI 等价"
+ },
+ {
+  "paper": "2026",
+  "blank": "5",
+  "answer": "outcomes",
+  "syn": "results",
+  "why": "名词；artistic ___ 等价"
+ },
+ {
+  "paper": "2026",
+  "blank": "6",
+  "answer": "For instance",
+  "syn": "For example",
+  "why": "举例短语；可互换"
+ },
+ {
+  "paper": "2026",
+  "blank": "7",
+  "answer": "test",
+  "syn": "try on",
+  "why": "动词短语；virtually ___ makeup 等价"
+ },
+ {
+  "paper": "2026",
+  "blank": "8",
+  "answer": "before",
+  "syn": "prior to",
+  "why": "介词；___ making changes 等价"
+ },
+ {
+  "paper": "2026",
+  "blank": "9",
+  "answer": "explore",
+  "syn": "discover",
+  "why": "动词；___ their preferences 等价"
+ },
+ {
+  "paper": "2026",
+  "blank": "10",
+  "answer": "analyze",
+  "syn": "examine",
+  "why": "动词；___ facial features 等价"
+ },
+ {
+  "paper": "2026",
+  "blank": "12",
+  "answer": "In this way",
+  "syn": "Thus",
+  "why": "连接副词；句首表结果等价"
+ },
+ {
+  "paper": "2026",
+  "blank": "13",
+  "answer": "concerns",
+  "syn": "issues",
+  "why": "名词；raises ethical ___ 等价"
+ },
+ {
+  "paper": "2026",
+  "blank": "15",
+  "answer": "Additionally",
+  "syn": "Furthermore",
+  "why": "副词；句首递进等价"
+ },
+ {
+  "paper": "2026",
+  "blank": "15",
+  "answer": "Additionally",
+  "syn": "Moreover",
+  "why": "副词；句首递进等价"
+ },
+ {
+  "paper": "2026",
+  "blank": "17",
+  "answer": "relying",
+  "syn": "depending",
+  "why": "动词；___ on this technology 等价"
+ },
+ {
+  "paper": "2026",
+  "blank": "20",
+  "answer": "replace",
+  "syn": "supersede",
+  "why": "动词；not ___ the human experience 等价"
+ }
+]

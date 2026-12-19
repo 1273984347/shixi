@@ -1,0 +1,871 @@
+/* ========== 地图视图 ========== */
+.view-header {
+  padding: 16px;
+}
+.view-title {
+  font-size: calc(22px*var(--fz,1));
+  font-weight: 800;
+  margin: 0 0 4px;
+}
+.view-subtitle {
+  font-size: calc(14px*var(--fz,1));
+  color: var(--theme-text-secondary);
+  margin: 0;
+}
+
+/* ========== Hero 横幅轮播（v3.72.0） ==========
+   素材：assets/banners/light/zk-hero-{shigang,mayuan,xigai,yishit,yigai}.jpg（21:9 学科化主视觉；主体在右侧 40%，左侧 55% 留白给文案）。
+   文案层绝对定位压进左侧留白区；窄屏改 16:9 并把主体右对齐（object-position 78%）——
+   21:9 素材在窄屏必然要裁，偏右裁才切的是留白而不是主体。 */
+.hero {
+  margin: 12px 16px 0;
+  border-radius: 16px;
+  overflow: hidden;
+  position: relative;
+  background: var(--hero-bg);
+  border: 1px solid var(--theme-border);
+}
+.hero__stage { position: relative; aspect-ratio: 21 / 9; background: var(--hero-bg); }
+
+/* v4.3.0（P2-2）：桌面端**限高 Hero** ⇒ 让知识树进首屏。
+ * ⚠️ 实测：680px 宽的 Hero 按 21:9 算高 293px；连同 4 张配额卡（531→352px）+ 功能芯片行，
+ *   知识树落在 1134px ⇒ 900px 首屏里**一个知识节点都看不到**。
+ * ⇒ 桌面端把 Hero 限高 180px（主体在右侧 40% ⇒ 裁切后主体仍完整，露出的是左侧留白区，
+ *   视觉重心不变）；移动端不动（21:9 全幅是手机端的主视觉价值所在）。
+ * ⚠️ 验收标准是「**第一个知识节点完整落在首屏内**」（不是「容器顶部进首屏」——
+ *   后者只露出 46px 树顶，视觉上仍等于看不到节点）。
+ */
+@media (min-width: 900px) {
+  .hero__stage { aspect-ratio: auto; height: 180px; }
+  .hero__img { object-position: 78% center; }
+  /* 标题区压缩：桌面端副标题与标题同行，省一行高度 */
+  .view-header { padding: 12px 16px 6px; }
+  .view-header .view-title { font-size: calc(20px*var(--fz,1)); }
+  .view-header .view-subtitle { font-size: calc(12px*var(--fz,1)); margin-top: 2px; }
+}
+.hero__slide {
+  position: absolute; inset: 0;
+  opacity: 0; visibility: hidden;
+  transition: opacity .45s ease;
+}
+.hero__slide.is-active { opacity: 1; visibility: visible; }
+/* 渐变遮罩：浅色下几乎无感（素材左侧本就留白），深色下把浅底压成主题底。
+   v3.111.0：右端补 --hero-veil-right（浅色透明 / 深色薄压）——原先 74% 之后完全无遮罩，
+   深色下右侧主体区是一整块刺眼白矩形；压后插画仍可辨，但与深底协调。 */
+.hero__slide::before {
+  content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none;
+  background: linear-gradient(100deg, var(--hero-veil) 0%, var(--hero-veil) 36%, var(--hero-veil-right) 100%);
+}
+.hero__img {
+  display: block; width: 100%; height: 100%;
+  object-fit: cover; object-position: 65% center;
+}
+html.dark .hero__img { filter: brightness(.72) saturate(.88) contrast(1.04); }
+.hero__copy {
+  position: absolute; z-index: 2; left: 0; top: 0; height: 100%; width: 54%;
+  display: flex; flex-direction: column; justify-content: center;
+  padding: 0 5% 0 5.5%;
+}
+.hero__title {
+  margin: 0 0 6px;
+  font-size: calc(21px * var(--fz, 1));
+  font-weight: 800; line-height: 1.25;
+  color: var(--hero-ink);
+}
+.hero__sub {
+  margin: 0;
+  font-size: calc(13px * var(--fz, 1));
+  color: var(--hero-ink-2);
+}
+.hero__dots {
+  position: absolute; z-index: 3; right: 14px; bottom: 12px;
+  display: flex; gap: 6px;
+}
+.hero__dot {
+  width: 7px; height: 7px; padding: 0; border: none; border-radius: 999px;
+  background: var(--hero-dot); cursor: pointer;
+  transition: width .25s ease, background .25s ease;
+}
+.hero__dot.is-active { width: 18px; background: var(--theme-primary); }
+.hero__dot:focus-visible { outline: 2px solid var(--theme-primary); outline-offset: 2px; }
+
+@media (max-width: 640px) {
+  /* v3.103.0（C4）：圆角档位收口 —— 14px 是既有两档（8/12/20/9999）之外的孤儿档
+     ⇒ 归入 --radius-md(12px)，视觉差异 2px 不可察。
+     ⚠️ 理由：圆角档位越少，按钮/卡片/胶囊之间的层级越靠「形状+描边+阴影」表达而非圆角数值。 */
+  .hero { margin: 10px 12px 0; border-radius: var(--radius-md); }
+  .hero__stage { aspect-ratio: 16 / 9; }
+  .hero__img { object-position: 78% center; }
+  .hero__copy { width: 60%; padding-left: 6%; }
+  .hero__title { font-size: calc(16px * var(--fz, 1)); margin-bottom: 4px; }
+  .hero__sub { font-size: calc(11.5px * var(--fz, 1)); }
+  .hero__dots { right: 10px; bottom: 8px; gap: 5px; }
+  .hero__dot { width: 6px; height: 6px; }
+  .hero__dot.is-active { width: 15px; }
+}
+.tree-toggle {
+  display: flex;
+  gap: 8px;
+  padding: 0 16px 12px;
+}
+.tree-tab {
+  flex: 1;
+  padding: 12px;
+  border-radius: var(--radius-md);
+  font-weight: 600;
+  font-size: calc(14px*var(--fz,1));
+  background: var(--theme-surface);
+  color: var(--theme-text-secondary);
+  border: 2px solid transparent;
+  transition: all .2s;
+}
+.tree-tab.active {
+  background: var(--theme-bg);
+  border-color: var(--theme-primary-deep-text);
+  color: var(--theme-primary-deep-text);
+}
+.tree-container {
+  padding: 8px 16px 24px;
+}
+.tree-node {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px;
+  margin-bottom: 10px;
+  border-radius: var(--radius-md);
+  background: var(--theme-surface);
+  border: 2px solid transparent;
+  transition: all .2s;
+  position: relative;
+}
+.tree-node.unlocked {
+  cursor: pointer;
+  border-color: var(--theme-border);
+}
+.tree-node.unlocked:active {
+  transform: scale(.98);
+}
+.tree-node.locked {
+  opacity: .5;
+  cursor: not-allowed;
+}
+.tree-node.completed {
+  border-color: var(--theme-primary);
+  background: var(--theme-success-soft);
+}
+/* 知识树当前节点脉冲（v3.28.0，多邻国候选落地：激活节点 1.6s 周期 1.0→1.05 缩放，吸引点击）。
+   只脉冲 node-icon 圆标+accent 行框，整行缩放在列表里有晃眼感；
+   prefers-reduced-motion 用户被全局动画钳制自动停用 */
+@keyframes nodePulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.05); }
+}
+.tree-node-current {
+  border-color: var(--theme-accent);
+}
+.tree-node-current .node-icon {
+  animation: nodePulse 1.6s ease-in-out infinite;
+  box-shadow: var(--shadow-sm), 0 0 0 4px rgba(var(--theme-accent-rgb),.15);
+}
+.node-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: calc(22px*var(--fz,1));
+  flex-shrink: 0;
+  background: var(--theme-bg);
+  box-shadow: var(--shadow-sm);
+}
+.tree-node.completed .node-icon {
+  background: var(--theme-primary);
+  color: #fff;
+  box-shadow: 0 2px 8px rgba(var(--theme-primary-rgb),.3);
+}
+.tree-node.locked .node-icon {
+  background: var(--theme-surface);
+  color: var(--theme-text-light);
+}
+.node-info { flex: 1; min-width: 0; }
+.essay-btn {
+  margin-top: 6px;
+  /* v3.21.0 触控目标：视觉加大一档 + ::before 扩命中区到 ≈46px。
+     此前 76×24 嵌在整行可点的 tree-node（107px 高）里，瞄准此钮偏 1mm
+     就直接开始整套答题——全应用最典型的胖手指陷阱 */
+  padding: 6px 12px;
+  font-size: calc(12px*var(--fz,1));
+  font-weight: 700;
+  color: #fff;
+  background: var(--theme-primary-cta);
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  position: relative;
+}
+.essay-btn::before {
+  content: "";
+  position: absolute;
+  top: -10px; right: -6px; bottom: -10px; left: -6px;
+}
+.node-name {
+  font-weight: 700;
+  font-size: calc(15px*var(--fz,1));
+  margin: 0 0 4px;
+  color: var(--theme-text);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.tree-node.completed .node-name { color: var(--theme-primary-dark); }
+.node-meta {
+  font-size: calc(12px*var(--fz,1));
+  color: var(--theme-text-secondary);
+  margin: 0;
+}
+.node-stars {
+  font-size: calc(16px*var(--fz,1));
+  color: var(--theme-warning);
+  flex-shrink: 0;
+}
+.node-stars.empty { color: var(--theme-text-light); }
+
+/* ========== 答题视图 ========== */
+.quiz-view {
+  display: flex;
+  flex-direction: column;
+  /* min-height 而非 height：答错反馈卡（引用完整选项文本）可把内容撑到超出可视区，
+     height:100% 会把溢出压进 .app-main 的底部内边距区——那里被固定底栏盖住且不产生
+     滚动量，"下一题/提交"按钮会被整体遮住且无法滚出（v3.20.2 现场复现）。
+     v3.21.0：主操作按钮改 sticky 固定槽位（永远钉在可视区底部、不随内容移动）后，
+     本视图不再需要为底栏留大 padding——会话中底栏已隐藏；反馈长时按钮盖在内容上，
+     依赖自身背景分层。 */
+  min-height: 100%;
+  padding: 16px;
+  padding-bottom: 4px;
+}
+/* v4.3.0（P2-1）：桌面端**短内容垂直居中** ——
+ * ⚠️ 旧形态：题干一行 + 4 选项，下面 500+ px 全空 ⇒ 视觉重心漂在顶部（实测桌面 1280×900）。
+ * ⚠️ **不能用 justify-content:center** —— 反馈卡（引用完整选项文本）会把内容撑到超出一屏
+ *   ⇒ 居中后**顶部被裁且无法滚上去**（内容溢出且容器不滚动）⇒ 又是「按钮/题干看不见」的老坑。
+ * ⇒ 用 **margin: auto 0** 的安全写法：内容短 ⇒ 上下 auto margin 把它推到视觉中心；
+ *   内容长 ⇒ auto margin 归零、正常从上往下排（不裁切、不阻断滚动）。
+ * ⚠️ 只在桌面端生效：窄屏是单列长滚动，居中反而怪。
+ */
+@media (min-width: 560px) {
+  .quiz-view > .quiz-progress { margin-top: auto; }
+  .quiz-view > .quiz-footer { margin-bottom: auto; }
+}
+.quiz-progress {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+/* v3.30.2: 答题页顶行(多邻国 lesson 同款)——✕退出居左/进度条居中/连击居右 */
+.quiz-exit {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--theme-text-secondary);
+  flex-shrink: 0;
+}
+.quiz-exit:hover { color: var(--theme-text); background: var(--theme-surface); }
+.quiz-exit svg { width: 20px; height: 20px; display: block; }
+.progress-bar {
+  flex: 1;
+  height: 14px;
+  background: var(--theme-surface);
+  border-radius: 999px;
+  overflow: hidden;
+}
+.progress-fill {
+  height: 100%;
+  background: var(--theme-primary);
+  border-radius: 999px;
+  transition: width .3s ease;
+}
+.progress-text {
+  font-size: calc(14px*var(--fz,1));
+  font-weight: 600;
+  color: var(--theme-text-secondary);
+  white-space: nowrap;
+}
+.quiz-hearts { font-size: calc(18px*var(--fz,1)); }
+.quiz-combo {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 8px;
+  border-radius: 12px;
+  background: var(--theme-warning-soft);
+  color: var(--theme-warning-deep);   /* v3.63.0 V1：奶黄底上橙字 2.1:1 → deep 4.7:1 */
+  font-weight: 700;
+  font-size: calc(14px*var(--fz,1));
+}
+.quiz-stem {
+  font-size: calc(18px*var(--fz,1));
+  font-weight: 700;
+  line-height: 1.6;
+  margin-bottom: 28px;
+  padding: 0 4px;
+}
+/* 空括号"（ ）"整体断行：过半题干以空括号收尾，浏览器在括号内空格处拆行会把"）"孤悬行首
+   （违反 CJK 行首禁则，line-break:strict 管不到空格断点），nowrap 令括号对作为整体换行 */
+.stem-paren { white-space: nowrap; }
+/* v3.97.0：填空选词（00504 新题型）的挖空占位 —— 与普通题干里的下划线区分开，醒目且不断行 */
+.stem-blank { color: var(--theme-primary); font-weight: 700; white-space: nowrap; }
+.quiz-difficulty {
+  display: inline-block;
+  font-size: calc(12px*var(--fz,1));
+  color: var(--theme-text-secondary);
+  margin-bottom: 6px;
+}
+/* 跨科清到期会话（v3.27.0）：全科错题混排时标注每题归属科目（新语义区块勿复用既有类名） */
+.quiz-course-tag {
+  display: inline-block;
+  font-size: calc(12px*var(--fz,1));
+  font-weight: 600;
+  color: var(--theme-accent-deep);   /* v3.63.0 V1：蓝 tint 上亮蓝字 2.4:1 → deep 4.6:1 */
+  background: rgba(var(--theme-accent-rgb),.1);   /* v3.65.0 V7 收敛 */
+  border-radius: 6px;
+  padding: 1px 8px;
+  margin-right: 8px;
+  vertical-align: 1px;
+}
+.quiz-options {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  flex: 1;
+}
+.quiz-option {
+  padding: 18px 20px;
+  border-radius: var(--radius-md);
+  border: 2px solid var(--theme-border);
+  background: var(--theme-bg);
+  font-size: calc(16px*var(--fz,1));
+  font-weight: 500;
+  text-align: left;
+  transition: all .15s;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+}
+.quiz-option:active { transform: scale(.99); }
+/* v3.29.0 D5：选中态改中性底——未判分的选择不该穿「正确色」（success-soft），
+   且该 token 不随三科主题换色，此前跨主题语义错位 */
+.quiz-option.selected {
+  border-color: var(--theme-primary);
+  background: var(--theme-surface);
+}
+.quiz-option.correct {
+  border-color: var(--theme-success);
+  background: var(--theme-success-strong);
+  color: var(--theme-success-deep);   /* v3.63.0 V1：判分正文改 deep——绿字/浅绿底 1.76:1 → 5.4:1（每题必看的反馈面） */
+  /* v3.98.0：判分动效改由 GSAP 时间轴统一编排（src/js/23-motion.js）。
+     ⇒ 摘掉此处的 animation: bounce —— CSS animation 与 GSAP 同抢同一个 transform 会双驱打架
+       （CSS animation 优先级高于 inline style ⇒ GSAP 写什么都会被 keyframes 覆盖，反之亦然）。
+     ⚠️ 无 GSAP 环境（vendor 缺失 / 脚本加载失败）⇒ html.no-gsap ⇒ 回退到原 keyframes 动效，
+       观感降级但功能不破。 */
+}
+.quiz-option.wrong {
+  border-color: var(--theme-error);
+  background: var(--theme-error-strong);
+  color: var(--theme-error-deep);   /* v3.63.0 V1：红字/浅红底 2.67:1 → 5.3:1 */
+  /* v3.98.0：同上（shake 交由 GSAP 时间轴） */
+}
+/* v3.98.0：GSAP 缺席时的 CSS 兜底（Motion.init() 检测不到 window.gsap 时给 html 加 .no-gsap） */
+.no-gsap .quiz-option.correct { animation: bounce .4s; }
+.no-gsap .quiz-option.wrong { animation: shake .4s; }
+.quiz-option.pending {
+  border-color: var(--theme-warning);
+  background: var(--theme-warning-soft);
+  color: var(--theme-warning-deep);
+}
+.quiz-noans {
+  display: inline-block;
+  margin-left: 8px;
+  padding: 1px 8px;
+  border-radius: 999px;
+  font-size: calc(12px*var(--fz,1));
+  font-weight: 700;
+  color: var(--theme-warning-deep);
+  background: var(--theme-warning-wash);
+  border: 1px solid var(--theme-warning-line);
+}
+.quiz-option.disabled {
+  pointer-events: none;
+  opacity: .6;
+}
+.option-letter {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--theme-surface);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: calc(14px*var(--fz,1));
+  flex-shrink: 0;
+}
+.quiz-option.selected .option-letter {
+  background: var(--theme-primary-deep);   /* v3.63.0 V1：字母圈白字走 deep（三态同口径） */
+  color: #fff;
+}
+.quiz-option.correct .option-letter {
+  background: var(--theme-success-deep);
+  color: #fff;
+}
+.quiz-option.wrong .option-letter {
+  background: var(--theme-error-deep);
+  color: #fff;
+}
+/* v3.29.0 D3：字母徽标常驻——A–D 是反馈文案与键盘键位的对照锚点（多邻国实测数字角标
+   任何状态不消失）；状态只靠描边/底色/字母圈配色表达，行尾不放图标（多邻国同款降噪） */
+.option-text { flex: 1; }
+
+.quiz-footer {
+  margin-top: 16px;
+  /* v3.21.0 固定槽位（Duolingo 式）：提交答案 → 下一题 永远钉在同一底部拇指位，
+     不再随反馈卡长度被顶出可视区（v3.20.2/3 整族"按钮被顶进底栏/需滚动"问题的根治形态）。
+     sticky 相对 #app-main 滚动窗定位；会话中底栏已隐藏，底部空间归本按钮所有。
+     v3.29.0 多邻国式反馈条：判分后反馈进驻本槽（.answered 整条语义变色，实测形态：
+     底条高 140px 级、CTA 随语义变色），不再往页面流插反馈卡——「解析被按钮盖住 /
+     bottom:8px 底缝漏字」整族几何问题从结构上消失 */
+  position: sticky;
+  bottom: 0;
+  z-index: 5;
+}
+/* 未判分态（提交答案 / 自评 / 主观阶段共用本类）：白底分层条，内容从下方滚过 */
+.quiz-footer:not(.answered) {
+  background: var(--theme-bg);
+  padding: 10px 0 calc(8px + env(safe-area-inset-bottom, 0px));
+  border-top: 1px solid var(--theme-border);   /* v3.30.2: 与顶栏 border-bottom 同款 1px 分隔线(原为模糊阴影,两处分隔语言不一致) */
+}
+/* 判分反馈条：通底语义色，解析区 34vh 内自滚动（长解析安全阀），按钮零滚动可见。
+   v3.29.1 去廉价感：条底用多邻国实测档位（strong 浅彩），语义只落在**字**上（deep 深色
+   标题/强调，禁中性灰标题），图标一律粗描 SVG 禁字符/emoji */
+.quiz-footer.answered {
+  margin-left: -16px;
+  margin-right: -16px;
+  padding: 16px 16px calc(12px + env(safe-area-inset-bottom, 0px));
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.quiz-footer.answered.fb-wrong { background: var(--theme-error-strong); }
+.quiz-footer.answered.fb-correct { background: var(--theme-success-strong); }
+.quiz-footer.answered.fb-pending { background: var(--theme-warning-soft); }
+.fb-head { display: flex; align-items: center; gap: 12px; }
+.fb-head-text { min-width: 0; flex: 1; }
+.fb-icon {
+  /* v3.30.2: 多邻国浅色口径——大圆 + 语义色粗图形（圆底 v3.69.0 V9 阶段二走变量，SVG 色已令牌化跟随） */
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--theme-surface-2);
+}
+.fb-icon svg { width: 24px; height: 24px; display: block; }
+.fb-wrong .fb-icon { color: var(--theme-error); }   /* v3.65.0 V7：#ea2b2b 收敛 danger 系，SVG 改 currentColor 后跟随 */
+.fb-correct .fb-icon { color: var(--theme-success); }   /* v3.65.0 V7：#58cc02 即令牌原值 */
+.fb-pending .fb-icon { background: var(--theme-warning); color: #fff; }
+.fb-title { font-weight: 800; font-size: calc(18px*var(--fz,1)); line-height: 1.25; }
+.fb-wrong .fb-title { color: var(--theme-error-deep); }
+.fb-correct .fb-title { color: var(--theme-success-deep); }
+.fb-pending .fb-title { color: var(--theme-warning-deep); }
+.fb-sub { margin-top: 3px; font-size: calc(14px*var(--fz,1)); color: var(--theme-text); line-height: 1.5; }
+.fb-sub .d { color: var(--theme-error-deep); }
+.fb-sub .s { color: var(--theme-success-deep); }
+.fb-note { margin-top: 2px; font-size: calc(14px*var(--fz,1)); line-height: 1.5; color: var(--theme-error-deep); }
+.fb-note.ok { color: var(--theme-success-deep); }
+.fb-hint {
+  font-size: calc(14px*var(--fz,1));
+  line-height: 1.65;
+  color: var(--theme-text);
+  max-height: 34vh;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  white-space: pre-line;   /* v3.30.2: 解析支持换行分段（正确依据 + 【辨析】） */
+}
+/* v3.30.2 桌面端显示区域大，解析区相应放大（调研口径：容器 max 1080px、桌面 gutter 24px） */
+@media (min-width: 900px) {
+  .fb-hint { max-height: 46vh; font-size: calc(15px*var(--fz,1)); }
+  .fb-icon { width: 80px; height: 80px; }
+  .fb-icon svg { width: 34px; height: 34px; }
+}
+/* ===== v3.30.2 桌面适配：全宽外壳 + 居中内容列 + 通栏语义反馈条（多邻国 web 实测口径） =====
+   多邻国 lesson 页：顶栏/反馈条全宽通底、内容列居中、页面底色与卡片有对比；
+   手机端样式一字不动，仅 ≥900px 生效。color-mix 不支持时优雅回退旧观感。 */
+@media (min-width: 900px) {
+  body { background: color-mix(in srgb, var(--theme-bg) 90%, #000); }
+  #app-root { max-width: none; box-shadow: none; }
+  .app-header { padding: 12px max(16px, calc((100% - 680px) / 2)) 8px; }
+  .app-main { overflow-x: hidden; }
+  .app-main > * { max-width: 680px; margin-left: auto; margin-right: auto; }
+  /* v3.39.5 桌面居中守卫：.stats-due 自带 margin:0 16px（声明位置在本块之后，同特异性
+     把 auto 覆盖成 16px），地图页考期横幅（T-30/T-14 档，app-main 直接子元素）会贴窗口
+     左缘——2026-09-24 距考 30 天横幅首次出现即被用户报障。648=680-2×16，与同列卡片
+     边缘对齐。学情页同名横幅嵌在 .keypoints-view 内不受影响，别扩成后代选择器。 */
+  .app-main > .stats-due { max-width: 648px; margin-left: auto; margin-right: auto; }
+  .quiz-view { padding-bottom: 0; }   /* 桌面通栏条需与主区底缘齐平(4px 内边距会形成底缝) */
+  .app-tabbar {
+    max-width: none;                    /* 底栏通栏,1px 分隔线与顶栏贯通(多邻国桌面口径) */
+    justify-content: center;
+  }
+  .app-tabbar .tab-item { flex: 0 0 340px; }   /* 入口收中,不随全宽拉伸 */
+  /* v3.30.2 桌面反馈条横排加高(多邻国同位):图标左/标题+存疑/解析中(滚动)/按钮右(150×50)。
+     v3.33.2 三态统一槽高 160px：答题中/答对/答错同高（原"条高随解析 150~200px 自适应"
+     导致状态切换跳变、无解析时按钮漂移），解析超一槽内部滚动，按钮恒驻条中线。
+     min-height 而非 height：常态恒 160，极端内容（最大字号+存疑文案）放行不裁字 */
+  .quiz-footer.answered {
+    width: 100vw;
+    min-height: 160px;
+    border-top: 1px solid transparent;   /* 与未判分态(1px 分隔线)盒模型一致,按钮几何逐像素对齐 */
+    margin-left: calc(50% - 50vw);
+    margin-right: calc(50% - 50vw);
+    border-radius: 0;
+    display: flex;
+    flex-direction: row;   /* 基础规则为 column(移动端堆叠),桌面显式横排 */
+    align-items: center;
+    gap: 18px;
+    padding: 16px max(16px, calc(50vw - 460px));
+  }
+  .quiz-footer.answered .fb-head { flex: 0 0 auto; }
+  .quiz-footer.answered .fb-hint { flex: 1 1 auto; align-self: stretch; max-height: none; min-height: 0; }
+  /* margin-left:auto 与解析有无解耦：无解析题 fb-hint 不渲染，横排 flex 无弹性项，
+     按钮靠 auto 外边距自吸剩余空间保持右置（否则紧贴标题漂到左侧） */
+  .quiz-footer.answered .btn-primary { width: 150px; height: 50px; flex: 0 0 auto; margin: 0 0 0 auto; padding: 0 12px; border-radius: 16px; align-self: center; }
+  .quiz-footer:not(.answered) {
+    width: 100vw;
+    min-height: 160px;   /* 与反馈条同高(含 1px 分隔线,border-box),状态切换零跳变 */
+    display: flex;
+    align-items: center;
+    margin-left: calc(50% - 50vw);
+    margin-right: calc(50% - 50vw);
+    padding: 0 max(16px, calc(50vw - 460px));
+  }
+  /* v3.30.2: 会话中隐藏应用顶栏(课程条+学情),答题页顶行=✕退出+进度+连击(多邻国 lesson 同款) */
+  #app-root.session-live .app-header { display: none; }
+  .quiz-footer:not(.answered) .btn-primary { display: block; width: 150px; height: 50px; margin: 0 0 0 auto; align-self: center; }
+  .modal-overlay { align-items: center; }
+  .modal-sheet { max-width: 480px; border-radius: var(--radius-lg); animation: fadeIn .2s; }
+  .toast { top: 14px; right: 16px; left: auto; transform: none; animation-name: fadeIn; }   /* v3.63.0 V2：桌面改 fadeIn——popIn 烘死的中点位移会闪现 */
+  .quiz-option:not(.correct):not(.wrong):not(.disabled):hover {
+    border-color: var(--theme-primary);
+    background: color-mix(in srgb, var(--theme-primary) 6%, var(--theme-bg));
+  }
+  .course-tab:not(.active):hover {
+    background: color-mix(in srgb, var(--theme-primary) 10%, var(--theme-surface));
+    color: var(--theme-text);
+  }
+  .btn-primary:hover { filter: brightness(1.05); }
+  /* 题干桌面加大(多邻国实测 32px/700;折中 26px 适配长题干解析场景) */
+  .quiz-stem { font-size: calc(26px*var(--fz,1)); line-height: 1.5; margin-bottom: 24px; }
+  /* 反馈标题桌面加大(多邻国实测 24px) */
+  .fb-title { font-size: calc(24px*var(--fz,1)); }
+  /* 答题页顶行高度(✕退出/进度/连击行);进度胶囊轨道向两侧各扩 120px(多邻国 886px 口径) */
+  .quiz-progress { min-height: 55px; width: calc(100% + 240px); margin-left: -120px; }
+}
+.fb-head .quiz-flag-btn { margin: 6px 0 0; flex-shrink: 0; background: transparent; }
+/* v3.30.2 桌面:存疑链接在文字列内自然宽度(多邻国小链接口径),不占独立行、不撑宽文字列 */
+@media (min-width: 900px) {
+  .fb-head .quiz-flag-btn { margin: 4px 0 0; padding: 0; border: none; background: transparent; }
+  .fb-head .quiz-flag-btn:hover { color: var(--theme-text); }
+  .fb-head .quiz-flag-btn.flagged { color: var(--theme-success-deep); }
+  .fb-head .quiz-flag-btn svg { width: 15px; height: 15px; display: block; }
+}
+/* 答错时主按钮随语义变红（多邻国实测：判分后 CTA 颜色跟随反馈语义） */
+/* v3.107.0：答错态 CTA 降档到**语义深红** --theme-error-cta（白字 ≈6.5:1 ✅）。
+   ⚠️ v3.104.0 曾主动回退过（保留鲜红 #ff4b4b 3.3:1），三条理由里只有第②③需要处理：
+   ② --theme-error-deep 深色模式下是亮色 ⇒ 改为**独立令牌**（浅深两态同值）⇒ 反白问题消除；
+   ③ 「答错」语义信号改由**反馈条**承担（浅红底 + 深红字 + 鲜红图标）⇒ 信号未丢；
+   ① W90 判据改为「CTA 底色 == 语义令牌」+「白字对比度 ≥4.5」⇒ 仍具鉴别力且不写死颜色值。 */
+.fb-wrong .btn-primary { background: var(--theme-error-cta); box-shadow: 0 4px 0 var(--theme-error-cta-dark); }
+.fb-wrong .btn-primary:active { box-shadow: 0 0 0 var(--theme-error-cta-dark); }
+.btn-primary {
+  width: 100%;
+  padding: 16px;
+  border-radius: var(--radius-md);
+  /* v3.104.0（C1-③）：CTA 底色走 **--theme-primary-cta**（默认绿 #3b8200，白字 ≈4.7:1 ✅）；
+     品牌鲜绿 #58cc02 仍用于进度条/强调/图形 ⇒ 多邻国鲜绿观感保留，**只有白字压底的 CTA 降档**。
+     各科目主题（深红/藏蓝/正红/紫）的 primary 白字本就 ≥5:1 ⇒ CTA 沿用原色不降档（令牌随主题切换）。 */
+  background: var(--theme-primary-cta);
+  color: #fff;
+  font-weight: 800;
+  font-size: calc(16px*var(--fz,1));
+  /* v3.26.0 多邻国式 3D 底边（D1）：零模糊实底阴影，替代原 rgba 模糊光晕；
+     底边色随 --theme-primary-cta-dark（v3.104.0：CTA 专用深档），主题自动跟随 */
+  box-shadow: 0 4px 0 var(--theme-primary-cta-dark);
+  /* D1+：180ms + 轻回弹曲线，按下到位微弹、松手微弹回；reduced-motion 下被全局钳为即时切换 */
+  transition: transform .18s cubic-bezier(.34,1.56,.64,1), box-shadow .18s cubic-bezier(.34,1.56,.64,1);
+}
+.btn-primary:active {
+  transform: translateY(4px);
+  box-shadow: 0 0 0 var(--theme-primary-cta-dark);
+}
+.btn-primary:disabled {
+  /* v3.30.2: 禁用态改多邻国浅色口径——浅灰胶囊+灰字,替代深灰实心大块 */
+  background: var(--theme-border);
+  color: var(--theme-text-light);
+  box-shadow: none;
+  cursor: not-allowed;
+}
+
+/* v3.65.0 V6：.quiz-feedback/.feedback-title 家族整块删除——v3.29.0 反馈进驻底部语义条
+   （.quiz-footer.answered）后全文件零 JS 引用，死规则只会污染「类名是选择器契约」的回归命中。 */
+
+/* ========== 结果弹层 ========== */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,.5);
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  z-index: 100;
+  animation: fadeIn .2s;
+}
+.modal-sheet {
+  background: var(--theme-bg);
+  width: 100%;
+  max-width: 600px;
+  border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+  padding: 24px;
+  animation: slideUp .3s cubic-bezier(.2,.9,.3,1.2);
+}
+/* 退出挽留弹层（v3.29.0 D5）：留下大按钮 / 离开文字链 */
+.quit-sheet { text-align: center; max-width: 420px; }
+.quit-title { font-weight: 800; font-size: calc(20px*var(--fz,1)); margin: 4px 0 8px; }
+.quit-body { font-size: calc(14px*var(--fz,1)); color: var(--theme-text-secondary); line-height: 1.6; margin-bottom: 16px; }
+.quit-leave {
+  margin-top: 4px;
+  width: 100%;
+  padding: 14px;
+  background: none;
+  border: none;
+  color: var(--theme-error);
+  font-weight: 700;
+  font-size: calc(14px*var(--fz,1));
+}
+/* 数据损坏告警条（v3.18.0）：置顶常驻直至用户处置；层级低于弹层 .modal-overlay(100) */
+.corrupt-banner {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 90;
+  background: var(--theme-danger); color: #fff;   /* v3.65.0 V7：#e5484d 与令牌 #ff4b4b 不同源，收敛 danger 系 */
+  font-size: calc(12px*var(--fz,1)); line-height: 1.5;
+  padding: 8px 12px; display: flex; gap: 8px; align-items: center; flex-wrap: wrap;
+}
+.corrupt-btn {
+  background: rgba(255,255,255,.18); color: #fff; border: 1px solid rgba(255,255,255,.5);
+  border-radius: 8px; padding: 6px 10px; font-size: calc(12px*var(--fz,1)); cursor: pointer;
+  position: relative;
+}
+.corrupt-btn::before {
+  content: ""; position: absolute;
+  top: -9px; right: -4px; bottom: -9px; left: -4px;
+}
+.modal-header {
+  text-align: center;
+  margin-bottom: 20px;
+}
+.modal-emoji {
+  font-size: calc(56px*var(--fz,1));
+  margin-bottom: 8px;
+  display: block;
+  animation: bounce .6s cubic-bezier(.2,.9,.3,1.3);
+}
+.modal-title {
+  font-size: calc(22px*var(--fz,1));
+  font-weight: 800;
+  margin: 0;
+}
+.modal-stars {
+  font-size: calc(40px*var(--fz,1));
+  margin-top: 8px;
+  letter-spacing: 4px;
+}
+.modal-stars .star {
+  display: inline-block;
+  animation: starPop .5s cubic-bezier(.2,.9,.3,1.3) backwards;
+}
+.modal-stars .star:nth-child(1) { animation-delay: .1s; }
+.modal-stars .star:nth-child(2) { animation-delay: .25s; }
+.modal-stars .star:nth-child(3) { animation-delay: .4s; }
+.modal-stars .star.empty { color: var(--theme-border); }
+.modal-stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin-bottom: 20px;
+}
+.modal-stat {
+  text-align: center;
+  padding: 12px;
+  border-radius: var(--radius-md);
+  background: var(--theme-surface);
+  border: 1px solid var(--theme-border);   /* v3.65.0 V6：卡片两派统一 */
+}
+.modal-stat-value {
+  font-size: calc(20px*var(--fz,1));
+  font-weight: 800;
+  color: var(--theme-primary);
+}
+.modal-stat-label {
+  font-size: calc(12px*var(--fz,1));
+  color: var(--theme-text-secondary);
+  margin-top: 2px;
+}
+.modal-actions {
+  display: flex;
+  gap: 12px;
+}
+.btn-secondary {
+  flex: 1;
+  padding: 14px;
+  border-radius: var(--radius-md);
+  background: var(--theme-surface);
+  color: var(--theme-text);
+  font-weight: 600;
+  font-size: calc(15px*var(--fz,1));
+  border: 2px solid var(--theme-border);
+  transition: all .15s;
+}
+.btn-secondary:active { transform: scale(.98); background: var(--theme-border); }
+/* v3.63.0 V5：禁用态统一走 CSS（此前 JS 内联 opacity .4/.5 三处三值、btn-secondary 无 disabled 规则） */
+.btn-secondary:disabled, .exam-exit:disabled { opacity: .45; cursor: not-allowed; }
+/* v3.63.0 V5：危险操作按钮——重置全部数据/清空错题本此前与普通描边款同视觉权重，仅靠 ⚠️ 文案区分 */
+.btn-danger {
+  flex: 1;
+  padding: 14px;
+  border-radius: var(--radius-md);
+  background: var(--theme-bg);
+  color: var(--theme-error-deep);   /* 白底压 deep 红 5.3:1（原 #ff4b4b 仅 3.3:1） */
+  font-weight: 700;
+  font-size: calc(15px*var(--fz,1));
+  border: 2px solid var(--theme-error);
+  transition: all .15s;
+}
+.btn-danger:active { transform: scale(.98); background: var(--theme-error-soft); }
+/* v3.63.0 V5：15+ 个按钮类过半零按压反馈——群组规则补齐（btn-*/quiz-option/deck-row/
+   stats-row/spell-tile/feature-chip/tree-node 等已有各自 :active 的不在此列） */
+.course-tab:active, .tree-tab:active, .kf-opt:active, .pn-chip:active, .quiz-flag-btn:active,
+.theme-opt:active, .fs-opt:active, .rep-opt:active, .score-btn:active, .fe-score-btn:active,
+.cz-chip:active, .quit-leave:active, .tpl-tab:active, .exam-exit:active, .essay-btn:active,
+.corrupt-btn:active { transform: scale(.97); }
+
+/* ========== 自评视图 ========== */
+.eval-view {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: 16px;
+}
+.eval-question {
+  font-size: calc(17px*var(--fz,1));
+  font-weight: 700;
+  line-height: 1.6;
+  margin-bottom: 16px;
+}
+.eval-body {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  flex: 1;
+  overflow-y: auto;
+}
+.eval-section {
+  border: 1px solid var(--theme-border);
+  border-radius: var(--radius-md);
+  padding: 14px;
+}
+.eval-section-title {
+  font-size: calc(14px*var(--fz,1));
+  font-weight: 700;
+  color: var(--theme-text-secondary);
+  text-transform: uppercase;
+  letter-spacing: .5px;
+  margin: 0 0 10px;
+}
+.eval-textarea {
+  width: 100%;
+  min-height: 140px;
+  border: 1px solid var(--theme-border);
+  border-radius: var(--radius-sm);
+  padding: 12px;
+  resize: vertical;
+  font-size: calc(14px*var(--fz,1));
+  line-height: 1.6;
+  background: var(--theme-bg);
+  color: var(--theme-text);
+  outline: none;
+  transition: border-color .15s;
+}
+.eval-textarea:focus { border-color: var(--theme-primary); }
+.answer-display {
+  font-size: calc(14px*var(--fz,1));
+  line-height: 1.8;
+  color: var(--theme-text);
+  white-space: pre-wrap;
+  background: var(--theme-surface);
+  padding: 12px;
+  border-radius: var(--radius-sm);
+}
+.keyword-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 10px;
+}
+.keyword {
+  font-size: calc(12px*var(--fz,1));
+  padding: 4px 10px;
+  border-radius: 12px;
+  background: var(--theme-surface-2);   /* v3.69.0 V9 阶段二：写死白底走变量（浅色同值，深色自动跟随） */
+  border: 1px solid var(--theme-border);
+}
+.keyword.found {
+  background: var(--theme-success-strong);
+  border-color: var(--theme-success);
+  color: var(--theme-success);
+}
+.keyword.missing {
+  color: var(--theme-text-light);
+}
+.eval-score {
+  margin-top: 12px;
+}
+.score-options {
+  display: flex;
+  gap: 8px;
+}
+.score-btn {
+  flex: 1;
+  padding: 12px;
+  border-radius: var(--radius-sm);
+  border: 2px solid var(--theme-border);
+  background: var(--theme-bg);
+  font-weight: 700;
+  font-size: calc(14px*var(--fz,1));
+  transition: all .15s;
+}
+.score-btn.selected {
+  border-color: var(--theme-primary);
+  background: var(--theme-success-soft);
+  color: var(--theme-primary);
+}
+.eval-actions {
+  margin-top: 14px;
+  display: flex;
+  gap: 10px;
+}

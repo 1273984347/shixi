@@ -1,0 +1,448 @@
+{
+  "thresholds": {
+    "clsMax": 0.005,
+    "lcpMaxMs": 2500,
+    "inpMaxMs": 200,
+    "firstMainContentMaxMs": 2000,
+    "viewSwitchMaxMs": 200,
+    "byteBudget": {
+      "index.html": 3200000,
+      "bank-ext.js": 6700000,
+      "templates-book.js": 60000,
+      "shixi-mobile.html": 10300000
+    },
+    "tolerance": {
+      "lcpAbsMs": 150,
+      "fcpAbsMs": 120,
+      "clsAbs": 0.02,
+      "inpAbsMs": 80,
+      "longTaskAbsMs": 150,
+      "longTaskCountAbs": 0,
+      "viewSwitchAbsMs": 60
+    }
+  },
+  "notes": "基线水位 = 本机（win32 x64）3 次采样中位数；主口径 = no-preference（默认用户的动效上下文），reduce 为降级通道对照（同样查门槛）。\n⚠️ **已知超标项（待优化，本门禁不因此判红）**：no-preference 启动期有 1 个 ~160ms 长任务（>50ms 阈值），reduce 上下文 2 个 ~83ms ⇒ 启动期长任务是下一批「拆启动长任务」的目标。\n⚠️ B 层相对漂移**默认只告警**：时间类指标跨机器不可比（本机 / 托管 Linux / 自托管 Windows 三种机器）⇒ 要收紧成判红，须先在两条 CI 路径各实测一次水位。\n⚠️ A 层硬失败项全是**跨机器稳定**的量（CWV 阈值 + 字节预算 + 页面健康）⇒ 本地与 CI 的判红口径一致。\n⚠️ 本文件是**判据源**（不是构建产物）⇒ 门禁读工作区版本，不比对 git HEAD（避免「提交前必红」）。",
+  "meta": {
+    "capturedAt": "2026-11-28T05:20:48.699Z",
+    "target": "index.html",
+    "samples": 3,
+    "switchSamples": 2,
+    "contexts": [
+      "no-preference",
+      "reduce"
+    ],
+    "primaryContext": "no-preference",
+    "viewport": {
+      "width": 412,
+      "height": 915
+    },
+    "fixedNow": "2026-03-15T08:00:00.000Z",
+    "node": "v24.14.0",
+    "platform": "win32 x64",
+    "pageErrors": []
+  },
+  "contexts": {
+    "no-preference": {
+      "metrics": {
+        "fcpMs": 48,
+        "lcpMs": 260,
+        "cls": 0.00253,
+        "dclMs": 272,
+        "loadMs": 272,
+        "firstMainContentMs": 276,
+        "longTaskCount": 2,
+        "longTaskMaxMs": 76,
+        "bootLongTaskCount": 2,
+        "bootLongTaskMaxMs": 76,
+        "quizLongTaskCount": 0,
+        "quizLongTaskMaxMs": 0,
+        "optionClickMs": 16,
+        "submitClickMs": 16,
+        "submitProcessingMs": 8,
+        "submitPresentationMs": 7,
+        "viewSwitchMs": 80,
+        "viewSwitchProcessingMs": 20,
+        "viewSwitchPresentationMs": 59,
+        "viewSwitchLongTaskCount": 0,
+        "viewSwitchLongTaskMaxMs": 0
+      },
+      "lcpTags": [
+        "IMG.hero__img"
+      ],
+      "sampleSpread": {
+        "lcpMs": [
+          260,
+          252,
+          268
+        ],
+        "cls": [
+          0.00253,
+          0.00253,
+          0.00253
+        ],
+        "bootLongTaskMaxMs": [
+          76,
+          74,
+          78
+        ],
+        "submitClickMs": [
+          16,
+          16,
+          16
+        ],
+        "viewSwitchMs": [
+          80,
+          80
+        ]
+      },
+      "samples": [
+        {
+          "index": 0,
+          "context": "no-preference",
+          "fcpMs": 48,
+          "lcpMs": 260,
+          "lcpTag": "IMG.hero__img",
+          "cls": 0.00253,
+          "clsTop": [
+            {
+              "v": 0.00253,
+              "t": 271,
+              "src": [
+                "DIV.quota-card",
+                "SECTION.hero",
+                "SPAN.chip-sub",
+                "SPAN.stat-item"
+              ]
+            }
+          ],
+          "longTaskCount": 2,
+          "longTaskMaxMs": 76,
+          "bootLongTaskCount": 2,
+          "bootLongTaskMaxMs": 76,
+          "quizLongTaskCount": 0,
+          "quizLongTaskMaxMs": 0,
+          "dclMs": 272,
+          "loadMs": 272,
+          "firstMainContentMs": 276,
+          "mainLen": 24008,
+          "optionClickMs": 16,
+          "submitClickMs": 16,
+          "submitProcessingMs": 10,
+          "submitPresentationMs": 6,
+          "quizEntered": true,
+          "feedbackShown": true,
+          "tabbarMinHeight": "72px",
+          "pageErrors": []
+        },
+        {
+          "index": 1,
+          "context": "no-preference",
+          "fcpMs": 48,
+          "lcpMs": 252,
+          "lcpTag": "IMG.hero__img",
+          "cls": 0.00253,
+          "clsTop": [
+            {
+              "v": 0.00253,
+              "t": 265,
+              "src": [
+                "DIV.quota-card",
+                "SECTION.hero",
+                "SPAN.chip-sub",
+                "SPAN.stat-item"
+              ]
+            }
+          ],
+          "longTaskCount": 2,
+          "longTaskMaxMs": 74,
+          "bootLongTaskCount": 2,
+          "bootLongTaskMaxMs": 74,
+          "quizLongTaskCount": 0,
+          "quizLongTaskMaxMs": 0,
+          "dclMs": 265,
+          "loadMs": 266,
+          "firstMainContentMs": 268,
+          "mainLen": 24008,
+          "optionClickMs": 16,
+          "submitClickMs": 16,
+          "submitProcessingMs": 8,
+          "submitPresentationMs": 7,
+          "quizEntered": true,
+          "feedbackShown": true,
+          "tabbarMinHeight": "72px",
+          "pageErrors": []
+        },
+        {
+          "index": 2,
+          "context": "no-preference",
+          "fcpMs": 48,
+          "lcpMs": 268,
+          "lcpTag": "IMG.hero__img",
+          "cls": 0.00253,
+          "clsTop": [
+            {
+              "v": 0.00253,
+              "t": 282,
+              "src": [
+                "DIV.quota-card",
+                "SECTION.hero",
+                "SPAN.chip-sub",
+                "SPAN.stat-item"
+              ]
+            }
+          ],
+          "longTaskCount": 2,
+          "longTaskMaxMs": 78,
+          "bootLongTaskCount": 2,
+          "bootLongTaskMaxMs": 78,
+          "quizLongTaskCount": 0,
+          "quizLongTaskMaxMs": 0,
+          "dclMs": 282,
+          "loadMs": 283,
+          "firstMainContentMs": 285,
+          "mainLen": 24008,
+          "optionClickMs": 16,
+          "submitClickMs": 16,
+          "submitProcessingMs": 8,
+          "submitPresentationMs": 7,
+          "quizEntered": true,
+          "feedbackShown": true,
+          "tabbarMinHeight": "72px",
+          "pageErrors": []
+        }
+      ],
+      "switchSamples": [
+        {
+          "index": 0,
+          "context": "no-preference",
+          "switchMs": 80,
+          "switchProcessingMs": 20,
+          "switchPresentationMs": 58,
+          "switchLongTaskCount": 0,
+          "switchLongTaskMaxMs": 0,
+          "profileSectionCount": 11,
+          "profileContentVisibility": "auto",
+          "switched": true,
+          "pageErrors": []
+        },
+        {
+          "index": 1,
+          "context": "no-preference",
+          "switchMs": 80,
+          "switchProcessingMs": 20,
+          "switchPresentationMs": 59,
+          "switchLongTaskCount": 0,
+          "switchLongTaskMaxMs": 0,
+          "profileSectionCount": 11,
+          "profileContentVisibility": "auto",
+          "switched": true,
+          "pageErrors": []
+        }
+      ]
+    },
+    "reduce": {
+      "metrics": {
+        "fcpMs": 44,
+        "lcpMs": 256,
+        "cls": 0.00253,
+        "dclMs": 270,
+        "loadMs": 270,
+        "firstMainContentMs": 274,
+        "longTaskCount": 2,
+        "longTaskMaxMs": 76,
+        "bootLongTaskCount": 2,
+        "bootLongTaskMaxMs": 76,
+        "quizLongTaskCount": 0,
+        "quizLongTaskMaxMs": 0,
+        "optionClickMs": 16,
+        "submitClickMs": 16,
+        "submitProcessingMs": 2,
+        "submitPresentationMs": 13,
+        "viewSwitchMs": 76,
+        "viewSwitchProcessingMs": 6,
+        "viewSwitchPresentationMs": 69,
+        "viewSwitchLongTaskCount": 0,
+        "viewSwitchLongTaskMaxMs": 0
+      },
+      "lcpTags": [
+        "IMG.hero__img"
+      ],
+      "sampleSpread": {
+        "lcpMs": [
+          264,
+          256,
+          256
+        ],
+        "cls": [
+          0.00253,
+          0.00253,
+          0.00253
+        ],
+        "bootLongTaskMaxMs": [
+          78,
+          76,
+          75
+        ],
+        "submitClickMs": [
+          16,
+          16,
+          16
+        ],
+        "viewSwitchMs": [
+          72,
+          80
+        ]
+      },
+      "samples": [
+        {
+          "index": 0,
+          "context": "reduce",
+          "fcpMs": 44,
+          "lcpMs": 264,
+          "lcpTag": "IMG.hero__img",
+          "cls": 0.00253,
+          "clsTop": [
+            {
+              "v": 0.00253,
+              "t": 277,
+              "src": [
+                "DIV.quota-card",
+                "SECTION.hero",
+                "SPAN.chip-sub",
+                "SPAN.stat-item"
+              ]
+            }
+          ],
+          "longTaskCount": 2,
+          "longTaskMaxMs": 78,
+          "bootLongTaskCount": 2,
+          "bootLongTaskMaxMs": 78,
+          "quizLongTaskCount": 0,
+          "quizLongTaskMaxMs": 0,
+          "dclMs": 278,
+          "loadMs": 278,
+          "firstMainContentMs": 288,
+          "mainLen": 24008,
+          "optionClickMs": 16,
+          "submitClickMs": 16,
+          "submitProcessingMs": 2,
+          "submitPresentationMs": 13,
+          "quizEntered": true,
+          "feedbackShown": true,
+          "tabbarMinHeight": "72px",
+          "pageErrors": []
+        },
+        {
+          "index": 1,
+          "context": "reduce",
+          "fcpMs": 48,
+          "lcpMs": 256,
+          "lcpTag": "IMG.hero__img",
+          "cls": 0.00253,
+          "clsTop": [
+            {
+              "v": 0.00253,
+              "t": 269,
+              "src": [
+                "DIV.quota-card",
+                "SECTION.hero",
+                "SPAN.chip-sub",
+                "SPAN.stat-item"
+              ]
+            }
+          ],
+          "longTaskCount": 2,
+          "longTaskMaxMs": 76,
+          "bootLongTaskCount": 2,
+          "bootLongTaskMaxMs": 76,
+          "quizLongTaskCount": 0,
+          "quizLongTaskMaxMs": 0,
+          "dclMs": 270,
+          "loadMs": 270,
+          "firstMainContentMs": 274,
+          "mainLen": 24008,
+          "optionClickMs": 16,
+          "submitClickMs": 16,
+          "submitProcessingMs": 2,
+          "submitPresentationMs": 13,
+          "quizEntered": true,
+          "feedbackShown": true,
+          "tabbarMinHeight": "72px",
+          "pageErrors": []
+        },
+        {
+          "index": 2,
+          "context": "reduce",
+          "fcpMs": 44,
+          "lcpMs": 256,
+          "lcpTag": "IMG.hero__img",
+          "cls": 0.00253,
+          "clsTop": [
+            {
+              "v": 0.00253,
+              "t": 267,
+              "src": [
+                "DIV.quota-card",
+                "SECTION.hero",
+                "SPAN.chip-sub",
+                "SPAN.stat-item"
+              ]
+            }
+          ],
+          "longTaskCount": 2,
+          "longTaskMaxMs": 75,
+          "bootLongTaskCount": 2,
+          "bootLongTaskMaxMs": 75,
+          "quizLongTaskCount": 0,
+          "quizLongTaskMaxMs": 0,
+          "dclMs": 268,
+          "loadMs": 268,
+          "firstMainContentMs": 270,
+          "mainLen": 24008,
+          "optionClickMs": 16,
+          "submitClickMs": 16,
+          "submitProcessingMs": 2,
+          "submitPresentationMs": 13,
+          "quizEntered": true,
+          "feedbackShown": true,
+          "tabbarMinHeight": "72px",
+          "pageErrors": []
+        }
+      ],
+      "switchSamples": [
+        {
+          "index": 0,
+          "context": "reduce",
+          "switchMs": 72,
+          "switchProcessingMs": 6,
+          "switchPresentationMs": 65,
+          "switchLongTaskCount": 0,
+          "switchLongTaskMaxMs": 0,
+          "profileSectionCount": 11,
+          "profileContentVisibility": "auto",
+          "switched": true,
+          "pageErrors": []
+        },
+        {
+          "index": 1,
+          "context": "reduce",
+          "switchMs": 80,
+          "switchProcessingMs": 6,
+          "switchPresentationMs": 73,
+          "switchLongTaskCount": 0,
+          "switchLongTaskMaxMs": 0,
+          "profileSectionCount": 11,
+          "profileContentVisibility": "auto",
+          "switched": true,
+          "pageErrors": []
+        }
+      ]
+    }
+  },
+  "bytes": {
+    "index.html": 2901151,
+    "bank-ext.js": 6066016,
+    "templates-book.js": 38361,
+    "shixi-mobile.html": 9322015
+  }
+}

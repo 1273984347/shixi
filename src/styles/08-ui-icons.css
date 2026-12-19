@@ -1,0 +1,185 @@
+/* ============ 界面图标样式（v4.2.0 · F 档）============
+ * 用户 2026-11-28 明令：全站禁用 emoji 作为图标 ⇒ 图标位一律插画 PNG。
+ *
+ * ⚠️ **尺寸口径**：图标是 <img>，不是字符 ⇒ 尺寸由 CSS 定（原 emoji 位靠 font-size 定）。
+ *    一律用 calc(px*var(--fz,1)) 跟随字号缩放档（与既有排版口径一致）。
+ * ⚠️ **object-fit: contain**：插画 PNG 有透明边距 ⇒ contain 才能完整显示主体不被裁。
+ * ⚠️ **flex-shrink: 0**：flex 容器里 <img> 默认会被压缩（emoji 是字符不会）⇒ 显式锁宽高。
+ * ⚠️ **vertical-align: middle**：inline 排版里 <img> 底部会留空隙（行盒基线对齐）。
+ */
+
+/* ---- 通用图标基类 ---- */
+.ui-icon {
+  width: calc(16px * var(--fz, 1));
+  height: calc(16px * var(--fz, 1));
+  object-fit: contain;
+  flex-shrink: 0;
+  vertical-align: middle;
+  display: inline-block;
+}
+
+/* ---- 顶栏 HUD ---- */
+.stat-item .ui-icon { width: calc(15px * var(--fz, 1)); height: calc(15px * var(--fz, 1)); }
+
+/* ---- 底栏 tab ---- */
+.tab-icon { font-size: calc(22px*var(--fz,1)); }
+.tab-icon .ui-icon,
+.tab-item > .ui-icon { width: calc(24px * var(--fz, 1)); height: calc(24px * var(--fz, 1)); }
+
+/* ---- 顶栏科目条 ----
+ * ⚠️ 科目条位只有 ~13px（.course-tab .course-icon 是 .95em）⇒ **不能放精细插画**
+ *   （128×128 插画缩到 13px 只剩色块，肉眼不可辨 —— 实测确认过）。
+ * ⇒ 小尺寸位改用 COURSES[cid].iconKey 的简洁语义图标，并放大到 16px 才看得清。 */
+.course-tab-icon {
+  width: calc(16px * var(--fz, 1));
+  height: calc(16px * var(--fz, 1));
+  margin-right: 4px;
+  vertical-align: -2px;
+}
+
+/* ---- 知识树节点徽标 ---- */
+/* 章节级：科目色圆底 + 白色序号（零素材成本；序号由节点在树中的位置现算） */
+.node-seq {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: calc(24px * var(--fz, 1));
+  height: calc(24px * var(--fz, 1));
+  border-radius: 50%;
+  background: var(--theme-primary);
+  color: #fff;
+  font-size: calc(13px * var(--fz, 1));
+  font-weight: 700;
+  line-height: 1;
+  flex-shrink: 0;
+}
+/* 题型级：插画徽标（套在 .node-icon 的圆形底里） */
+.node-icon .ui-icon {
+  width: calc(26px * var(--fz, 1));
+  height: calc(26px * var(--fz, 1));
+}
+/* 已完成态：徽标底转主题色 ⇒ 插画在绿底上要压暗才看得清 */
+.tree-node.completed .node-icon .ui-icon { filter: brightness(0) invert(1); opacity: .92; }
+/* 锁定态：插画淡出（原来靠 emoji 的 color 变淡） */
+.tree-node.locked .node-icon .ui-icon { opacity: .35; filter: grayscale(1); }
+
+/* ---- 功能芯片 / 配额行 / 说明行 ---- */
+.chip-top .ui-icon,
+.quota-line .ui-icon,
+.quota-sub .ui-icon,
+.pn-chip .ui-icon,
+.feature-chip .ui-icon,
+.kf-label .ui-icon {
+  width: calc(14px * var(--fz, 1));
+  height: calc(14px * var(--fz, 1));
+}
+.profile-section-title .ui-icon {
+  width: calc(17px * var(--fz, 1));
+  height: calc(17px * var(--fz, 1));
+}
+
+/* ---- 按钮行内图标 ---- */
+.btn-primary .ui-icon,
+.btn-secondary .ui-icon,
+.btn-danger .ui-icon,
+.essay-btn .ui-icon,
+.exam-exit .ui-icon,
+.quiz-exit .ui-icon,
+.review-flag-btn .ui-icon,
+.tp-check .ui-icon,
+.card-label .ui-icon {
+  width: calc(15px * var(--fz, 1));
+  height: calc(15px * var(--fz, 1));
+  margin-right: 4px;
+}
+
+/* ---- 弹层大图标 ---- */
+.modal-emoji .ui-icon,
+.empty-icon .ui-icon {
+  width: calc(48px * var(--fz, 1));
+  height: calc(48px * var(--fz, 1));
+}
+/* 弹层大图标容器（原是装 emoji 的字符位 ⇒ 改 flex 居中） */
+.modal-emoji {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: calc(56px*var(--fz,1));
+}
+
+/* ---- 成就徽章 / 牌组图标 / 头像 ---- */
+.achievement-emoji .ui-icon { width: calc(28px * var(--fz, 1)); height: calc(28px * var(--fz, 1)); }
+.deck-icon .ui-icon { width: calc(22px * var(--fz, 1)); height: calc(22px * var(--fz, 1)); }
+.profile-avatar .ui-icon { width: calc(40px * var(--fz, 1)); height: calc(40px * var(--fz, 1)); }
+
+/* ---- 统计行 / 考点卡 ---- */
+.stats-row-emoji .ui-icon { width: calc(15px * var(--fz, 1)); height: calc(15px * var(--fz, 1)); }
+.keypoint-emoji .ui-icon { width: calc(20px * var(--fz, 1)); height: calc(20px * var(--fz, 1)); }
+.keypoint-freq .ui-icon { width: calc(13px * var(--fz, 1)); height: calc(13px * var(--fz, 1)); }
+
+/* ---- 风险徽标 ---- */
+.rk-badge .ui-icon { width: calc(11px * var(--fz, 1)); height: calc(11px * var(--fz, 1)); }
+
+/* ---- 彩色底上的图标（浅色 accent 底 + 深色文字的场景）----
+ * ⚠️ 插画 PNG 是**固定深绿**（不是 currentColor）⇒ 摆到浅青蓝底上会糊成一团
+ *   （实测：「考前一页纸」按钮浅蓝底 + 深绿打印图标 ⇒ 几乎看不见）。
+  * ⇒ 这类底色下把图标转成**深色**（跟随按钮文字色）。
+ * ⚠️ **v4.2.1 修正**：先前写成 brightness(0) invert(1) ⇒ 变**白** ⇒ 浅底上照样看不见（实测截图确认）。
+ *   ⇒ 正确做法是压成黑（brightness(0)）⇒ 纯黑图标在浅色底上对比度最高。
+ * ⚠️ 仅用于**深色文字 + 浅色底**的按钮 —— 普通白底 chip 上**不要**加（会丢掉插画配色）。 */
+.feature-chip[style*="--theme-accent-rgb"] .ui-icon,
+#onepager-btn .ui-icon,
+#tplbook-btn .ui-icon {
+  filter: brightness(0);
+  opacity: .68;
+}
+
+/* ---- 暗色模式适配（v4.2.1 视觉审查发现）----
+ * ⚠️ **问题**：插画 PNG 的主体是**固定深绿**（#317d00 / #58cc02），不是 currentColor
+ *   ⇒ 摆在暗色底（--theme-bg #121216 / --theme-surface #1c1c22）上几乎不可见
+ *   （实测：深色模式个人页的导航芯片、科目条图标只剩暗色轮廓；对比度 ratio ≈ 1.0）。
+ * ⇒ 暗色下把图标**整体反相**（brightness(0) invert(1)）⇒ 变成纯白 ⇒ 任何暗底上都清晰。
+ * ⚠️ 白色图标在**深绿底**（已选中态的 chip）上同样清晰 ⇒ 一条规则覆盖两种底色。
+ * ⚠️ 不影响浅色模式（默认仍是有彩插画，保持「纸感轻 3D」风格）。
+ * ⚠️ 徽章类（achievement-emoji / deck-icon / profile-avatar）已自带彩色底或独立场景，
+ *    同样需要反相才看得清 ⇒ 一并纳入。
+ */
+/* v4.3.0（P1-5）：暗色下**保留配色**（不再是纯白）。
+ * ⚠️ v4.2.1 用的 `brightness(0) invert(1)` ⇒ 纯白 ⇒ 深底上清晰但**丢掉全部色彩信息**
+ *   （原图是深绿主体 + 暖橙点缀，暖橙高光在纯白下完全消失 ⇒ 图标「失去语义」）。
+ * ⇒ 改用 `invert(1) hue-rotate(180deg)`：反相后把色相转回来
+ *   （反相把 34° 的绿变 214° 的蓝 ⇒ 转 180° 回到 34°）⇒ **色相保持、明度提高**。
+ *   实测（量化主色的 H/S/V）：原图绿 H=34 S=89 V=92 → 改后 H=31 S=90 V=90（≈色相不变、提亮到能在深底上看清）。
+ *   ⚠️ 饱和度会略降（高光区被反相压平）⇒ 补一点 saturate 找回观感。
+ */
+html.dark .ui-icon,
+html.dark .course-icon,
+html.dark .achievement-emoji .ui-icon,
+html.dark .deck-icon .ui-icon {
+  filter: invert(1) hue-rotate(180deg) saturate(1.35) brightness(1.06);
+}
+/* 彩色底上的图标（浅色 accent 底 + 深色文字）：反相后是白字，在浅底上反而看不清
+   ⇒ 这类保持原色，但压暗一点提升对比（浅底上的深绿本来就清晰，勿动）。 */
+html.dark .feature-chip[style*="--theme-accent-rgb"] .ui-icon,
+html.dark #onepager-btn .ui-icon,
+html.dark #tplbook-btn .ui-icon {
+  filter: none;
+}
+
+/* ---- 视图大标题 ---- */
+.view-title .ui-icon {
+  width: calc(24px * var(--fz, 1));
+  height: calc(24px * var(--fz, 1));
+}
+
+/* ---- 难度星级（数据层已数字化 ⇒ 显示层用 SVG 星形，不用 emoji） ---- */
+.star {
+  display: inline-block;
+  width: calc(14px * var(--fz, 1));
+  height: calc(14px * var(--fz, 1));
+  vertical-align: middle;
+}
+.star svg { width: 100%; height: 100%; display: block; }
+.star.empty { opacity: .28; }
+.node-stars .star { width: calc(11px * var(--fz, 1)); height: calc(11px * var(--fz, 1)); }
+.diff-legend .star { width: calc(11px * var(--fz, 1)); height: calc(11px * var(--fz, 1)); }
