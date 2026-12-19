@@ -11,8 +11,6 @@
   真实题库 / 教材资料因版权原因不随公开仓发布。
 - **在线演示**：<https://1273984347.github.io/shixi/> （GitHub Pages，用 `sample/` 示例数据运行）
 
-![界面横幅预览](assets/banners/zk-hero-mayuan.jpg)
-
 ## 功能
 
 - **学**：知识树 / 年份树、整卷模考（按科目卷面结构组卷、限时判分）、背卡牌组（要点卡 / 讲义卡 / 时政卡等）。
@@ -20,8 +18,19 @@
 - **补**：错题本与复习排期（FSRS 遗忘曲线，稳定性达标毕业）、考前总扫荡、学情面板（掌握热力 / 弱项）。
 - **进度**：练习热力图、每日配额、考试倒计时、多考期管理、周报 / 月报 / 年报、进度备份导入导出。
 
-> 公开仓库里的 `index.html` / `shixi-mobile.html` 是用 `sample/` 最小示例数据构建的演示版本（约 30 道示例题），
+> 公开仓库里的 `index.html` / `shixi-mobile.html` 是用 `sample/` 自编示例数据构建的演示版本
+> （覆盖 15043 / 15044 / 15040 / 101 / 201 与 808·00504 讲义卡，含单选 / 多选 / 匹配 / 完形 / 主观题），
 > 用于验证构建链与体验交互；接入自己的题库方式见 [DEVELOPMENT.md](DEVELOPMENT.md)。
+
+## 界面预览
+
+| 首页（学习地图 · 今日计划） | 答题与即时反馈 |
+|---|---|
+| ![首页](assets/screenshots/home-desktop.png) | ![答题反馈](assets/screenshots/quiz-feedback.png) |
+
+| 手机首页 | 手机答题 |
+|---|---|
+| ![手机首页](assets/screenshots/mobile-home.png) | ![手机答题](assets/screenshots/mobile-quiz.png) |
 
 ## 快速开始
 

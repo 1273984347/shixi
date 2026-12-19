@@ -83,6 +83,13 @@ node scripts/export-public.js --out <new-dir>
 脚本流程：检查工作区干净 → 按白名单复制跟踪文件 → 用 `sample/` 重建 demo 产物 → 临时 git 提交并跑
 `check-generated.js`（不通过即中止）→ 同步到目标克隆。发布时在公开仓打 tag 并创建 Release（附 demo 单文件 `shixi-mobile.html`）。
 
+更新 README 截图（需先导出公开快照，避免截到私有真实题库内容）：
+
+```bash
+node scripts/export-public.js --out <public-snapshot-dir>
+node scripts/capture-screenshots.js --base <public-snapshot-dir> --out assets/screenshots
+```
+
 ## 界面与产物约束
 
 - `index.html` 必须是**单文件**：CSS/JS/字体/GSAP 全部内联、无外部请求、`file://` 双击可用。
