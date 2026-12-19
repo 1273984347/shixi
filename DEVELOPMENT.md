@@ -69,6 +69,20 @@ node scripts/check-perf-budget.js # 性能预算与基线守卫
 - 公开快照不含内部任务清单/变更日志时，`scripts/check-todos.js` 与 `scripts/check-generated.js`
   的版本段闸门会自动跳过并打印提示（本地开发若需要这些闸门，请保留自己的任务清单与更新日志）。
 
+## 维护者：导出公开快照
+
+公开仓是私有开发仓的过滤快照（不含 `资料/`、内部工作文档与真实题库产物）。维护者在私有仓提交后执行：
+
+```bash
+# 同步进已有的公开仓本地克隆（保留其历史并提交）
+node scripts/export-public.js --out <public-clone-dir> --commit --msg "release: ..."
+# 或导出到新目录（含初始提交）
+node scripts/export-public.js --out <new-dir>
+```
+
+脚本流程：检查工作区干净 → 按白名单复制跟踪文件 → 用 `sample/` 重建 demo 产物 → 临时 git 提交并跑
+`check-generated.js`（不通过即中止）→ 同步到目标克隆。发布时在公开仓打 tag 并创建 Release（附 demo 单文件 `shixi-mobile.html`）。
+
 ## 界面与产物约束
 
 - `index.html` 必须是**单文件**：CSS/JS/字体/GSAP 全部内联、无外部请求、`file://` 双击可用。

@@ -9,6 +9,9 @@
 - **手机版**：`shixi-mobile.html` 把题库与图片一并内联成一个文件，传到手机浏览器直接打开。
 - **公开仓库范围**：代码 + 构建工具链 + **最小示例数据**（`sample/`，自编演示题，非真实真题）。
   真实题库 / 教材资料因版权原因不随公开仓发布。
+- **在线演示**：<https://1273984347.github.io/shixi/> （GitHub Pages，用 `sample/` 示例数据运行）
+
+![界面横幅预览](assets/banners/zk-hero-mayuan.jpg)
 
 ## 功能
 
