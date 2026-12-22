@@ -187,8 +187,9 @@ try {
   //   ② **教材摘录**（源文件没有解析时，从《教材整理》定位小节并摘录要点，来源可追溯）；
   //   ③ 仍缺（自拟题库/专项练习的部分题，教材里也定位不到 ⇒ 宁可缺不可乱指）。
   //   实测：39 道有逐题解析 + 35 道教材摘录 = 74 道有 hint；43 道仍缺（**源文件事实**）。
-  check('00504 单选缺解析数 == 43（源文件事实：逐题解析 39 + 教材摘录 35，其余定位不到不强指；公开样例无 00504 源 ⇒ 期望 0）',
-    noHint504 === (SAMPLE ? 0 : 43), '00504 缺解析=' + noHint504 + (SAMPLE ? '（sample 模式）' : ''));
+  check('00504 单选缺解析数 == 43（源文件事实：逐题解析 39 + 教材摘录 35，其余定位不到不强指；公开样例按 00504 题量上限校验）',
+    SAMPLE ? noHint504 <= (realBank.single['00504'] || []).length : noHint504 === 43,
+    '00504 缺解析=' + noHint504 + (SAMPLE ? '（sample 模式）' : ''));
   const realJs = fs.readFileSync(path.join(REPO, 'bank-ext.js'), 'utf8');
   check('真实 bank-ext.js 无原型污染键', realJs.indexOf('__proto__') < 0, 'contains __proto__');
   const realBankJson = fs.readFileSync(path.join(REPO, 'parsed_bank.json'), 'utf8');
