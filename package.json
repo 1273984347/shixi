@@ -51,6 +51,6 @@
     "build:optimize-materials": "node scripts/run-python.js scripts/optimize-materials.py"
   },
   "devDependencies": {
-    "playwright": "1.66.0"
+    "playwright": "1.66.1"
   }
 }
