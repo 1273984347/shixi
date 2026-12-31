@@ -371,18 +371,31 @@ module.exports = async ({ browser, page, checks, errors, APP_URL }) => {
   // 全部用独立 newPage：真实交互 + 各自 context 零共享。
 
   // W123：考期设过去日期必须弹确认（取消则不落盘）
+  // ⚠️ 时间炸弹修（2027-01-01 实锤）：原硬编码 fill '2026-01-05' 依赖真实时钟——I10 滚动窗口
+  //   y0 = 真实时钟年份，2027-01-01 起 2026 < y0 ⇒ 被「请选择 2027—2029 年内的日期」早退，
+  //   confirm 不弹（W123=false；与 playwright 1.66.1 升级无关，跨年即红）。
+  //   根因修 = 场景与真实日历解耦：注入内核固定时钟（唯一合法注入槽 Clock.setNow），
+  //   fill 日期按注入时钟取「今年内早于今天」；用完立即复位（内核口径：用完必须复位）。
+  const NOW_W123 = Date.parse('2027-06-15T08:00:00');   // 注入「今天」= 2027-06-15
+  const dW123 = new Date(NOW_W123 - 86400000);          // 注入昨天 = 2027-06-14（年份 = y0 ✓ 且 < today ✓）
+  const yW123 = dW123.getFullYear(), mW123 = String(dW123.getMonth() + 1).padStart(2, '0'), ddW123 = String(dW123.getDate()).padStart(2, '0');
   const f1msgs = [];
   const pF1 = await openProbe(browser, { errs: errors, tag: 'pF1', settleMs: 600,
     dialog: d => { f1msgs.push(d.message()); d.dismiss(); } });   // 取消
   await pF1.evaluate(() => { App.currentView = 'profile'; renderMain(); renderTabbar(); });
   await pF1.waitForTimeout(300);
+  await pF1.evaluate((now) => window.ShixiCore.Clock.setNow(now), NOW_W123);
   const f1before = await pF1.evaluate(() => Store.data.user.examDay ? Store.data.user.examDay.slice() : null);
-  await pF1.fill('#exam-day-input', '2026-01-05');
+  await pF1.fill('#exam-day-input', yW123 + '-' + mW123 + '-' + ddW123);
   await pF1.click('#exam-day-save');
   await pF1.waitForTimeout(400);
-  const f1 = await pF1.evaluate(() => ({ examDay: Store.data.user.examDay ? Store.data.user.examDay.slice() : null }));
+  const f1 = await pF1.evaluate(() => {
+    const r = { examDay: Store.data.user.examDay ? Store.data.user.examDay.slice() : null };
+    window.ShixiCore.Clock.setNow(null);   // 用完立即复位（唯一合法注入槽口径）
+    return r;
+  });
   const f1asked = f1msgs.some(m => m.indexOf('已经过去') >= 0 || m.indexOf('考后') >= 0);
-  console.log('W123 raw:', JSON.stringify({ asked: f1asked, before: f1before, after: f1.examDay, msgs: f1msgs.length }));
+  console.log('W123 raw:', JSON.stringify({ asked: f1asked, before: f1before, after: f1.examDay, msgs: f1msgs.length, injected: yW123 + '-' + mW123 + '-' + ddW123 }));
   checks.W123_examDayPastConfirm = f1asked === true && JSON.stringify(f1.examDay) === JSON.stringify(f1before);
   await pF1.close();
 

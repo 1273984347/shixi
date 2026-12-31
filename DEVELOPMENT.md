@@ -42,6 +42,12 @@ npm run test:smoke       # 单套直调：smoke / flow / feature / adversarial /
 node scripts/check-generated.js   # 生成物门禁（比对 git HEAD；提交后跑才有效）
 npm run ab:check         # A/B 逐字对照（改渲染路径后应 14/14 一致）
 node scripts/check-perf-budget.js # 性能预算与基线守卫
+node scripts/check-rust-gate.js c # 语言栈决策门：方案 C 健康检查（b1/b2/all 判 Rust 局部触发条件，见 docs/reports/2026-12-25-Rust重写可行性调研报告.md §6）
+node scripts/test-rust-gate.js    # 决策门通用自测（T1–T6，独立于 npm test）
+node scripts/test-rust-gate-b1.js # B1 启动条件专项自测（沙箱 10 项 + 可选慢正样本）
+node scripts/test-rust-gate-b2.js # B2 启动条件专项自测（沙箱 11 项，含 ELIGIBLE 正样本）
+node scripts/check-rust-gate.js a # 方案 A 结构性决策门（判据源 data/constraints.json + A7 字节余量）
+node scripts/test-rust-gate-a.js  # 方案 A 结构性决策门专项自测（沙箱 12 项）
 ```
 
 构建链顺序（`package.json` 的 `build` 脚本）：
@@ -102,3 +108,4 @@ node scripts/capture-screenshots.js --base <public-snapshot-dir> --out assets/sc
 - `index.html` 必须是**单文件**：CSS/JS/字体/GSAP 全部内联、无外部请求、`file://` 双击可用。
 - 运行时零依赖（`node_modules/` 只用于测试与构建）。
 - 界面上不使用 emoji 作为图标（`scripts/check-emoji-icons.js` 门禁）。
+- `data/constraints.json` 的 `singleFileOffline` 是方案 A（全量 Rust 重写）结构性判据源；当前为 `true`，改为 `false` 须附书面产品决策记录（见 `docs/reports/2026-12-25-Rust重写可行性调研报告.md` §十一）。

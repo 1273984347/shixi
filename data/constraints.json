@@ -1,0 +1,6 @@
+{
+  "singleFileOffline": true,
+  "note": "方案 A（全量 Rust 重写）结构性判据源。true = 单文件离线双击可用硬约束仍生效，A 结构性不成立；改为 false 须附书面产品决策记录（见 docs/reports/2026-12-25-Rust重写可行性调研报告.md §十一）。",
+  "consumer": "scripts/check-rust-gate.js (evalA.A-V1 / A-1)",
+  "displayMirror": ["README.md", "DEVELOPMENT.md"]
+}
